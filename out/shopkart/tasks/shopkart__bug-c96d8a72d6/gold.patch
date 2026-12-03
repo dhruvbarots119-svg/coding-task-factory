@@ -1,0 +1,12 @@
+diff --git a/shopkart/cart.py b/shopkart/cart.py
+--- a/shopkart/cart.py
++++ b/shopkart/cart.py
+@@ -62,7 +62,7 @@
+         return sum(l.product.weight_g * l.qty for l in self._lines.values())
+ 
+     def is_empty(self):
+-        return self._lines
++        return not self._lines
+ 
+     def most_expensive_line(self):
+         """Return the line with the highest subtotal (first one on ties) or None."""

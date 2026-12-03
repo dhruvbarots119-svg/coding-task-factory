@@ -1,0 +1,16 @@
+diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -26,7 +26,11 @@
+     def add(self, product):
+         """Add a product. Raises ValueError if the SKU already exists or the
+         price is not a positive integer."""
+-        raise NotImplementedError("TODO: implement Catalog.add")
++        if product.sku in self._items:
++            raise ValueError(f"duplicate sku {product.sku}")
++        if not isinstance(product.price, int) or product.price <= 0:
++            raise ValueError("price must be a positive integer number of paise")
++        self._items[product.sku] = product
+ 
+     def get(self, sku):
+         """Return the product for `sku` or raise KeyError."""

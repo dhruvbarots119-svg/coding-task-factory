@@ -1,0 +1,15 @@
+diff --git a/shopkart/orders.py b/shopkart/orders.py
+--- a/shopkart/orders.py
++++ b/shopkart/orders.py
+@@ -46,7 +46,10 @@
+         """Move to `new_status` if the transition is allowed, else ValueError.
+         Every successful transition is appended to `history` as
+         (old_status, new_status)."""
+-        raise NotImplementedError("TODO: implement Order.advance")
++        if new_status not in ALLOWED[self.status]:
++            raise ValueError(f"cannot go from {self.status.value} to {new_status.value}")
++        self.history.append((self.status, new_status))
++        self.status = new_status
+ 
+     def can_cancel(self):
+         return OrderStatus.CANCELLED in ALLOWED[self.status]

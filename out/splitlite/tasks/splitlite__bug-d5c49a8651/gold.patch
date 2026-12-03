@@ -1,0 +1,12 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -98,7 +98,7 @@
+         sorted by total descending then name."""
+         totals = {}
+         for e in self.expenses:
+-            totals[e.category] = totals.get(e.category, 0) - e.amount
++            totals[e.category] = totals.get(e.category, 0) + e.amount
+         return sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+ 
+     def search(self, text):

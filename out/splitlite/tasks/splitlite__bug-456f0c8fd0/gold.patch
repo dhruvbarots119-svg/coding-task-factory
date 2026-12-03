@@ -1,0 +1,11 @@
+diff --git a/splitlite/settle.py b/splitlite/settle.py
+--- a/splitlite/settle.py
++++ b/splitlite/settle.py
+@@ -30,6 +30,6 @@
+     return [p for p in simplify_debts(ledger.balances()) if p[2] >= min_amount]
+ 
+ 
+-def describe(plan, fmt=lambda p: f"₹{p // 100}.{p % 101:02d}"):
++def describe(plan, fmt=lambda p: f"₹{p // 100}.{p % 100:02d}"):
+     """Human readable lines like 'bob pays alice ₹12.50'."""
+     return [f"{a} pays {b} {fmt(amt)}" for a, b, amt in plan]

@@ -1,0 +1,12 @@
+diff --git a/shopkart/cart.py b/shopkart/cart.py
+--- a/shopkart/cart.py
++++ b/shopkart/cart.py
+@@ -37,7 +37,7 @@
+     def remove(self, sku, qty=None):
+         """Remove `qty` units of `sku`, or the whole line if qty is None.
+         Removing the last unit deletes the line. Unknown SKUs raise KeyError."""
+-        if sku in self._lines:
++        if sku not in self._lines:
+             raise KeyError(sku)
+         line = self._lines[sku]
+         if qty is None or qty >= line.qty:

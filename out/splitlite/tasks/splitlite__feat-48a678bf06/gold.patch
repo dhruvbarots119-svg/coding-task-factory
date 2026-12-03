@@ -1,0 +1,25 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -87,12 +87,19 @@
+ 
+     def spent_by_person(self):
+         """name -> total paise this person consumed (their owed shares)."""
+-        raise NotImplementedError("TODO: implement Ledger.spent_by_person")
++        out = {m: 0 for m in self.members}
++        for e in self.expenses:
++            for n, v in e.owed.items():
++                out[n] += v
++        return out
+ 
+     def top_categories(self, k=3):
+         """The k categories with the largest totals, as (category, total),
+         sorted by total descending then name."""
+-        raise NotImplementedError("TODO: implement Ledger.top_categories")
++        totals = {}
++        for e in self.expenses:
++            totals[e.category] = totals.get(e.category, 0) + e.amount
++        return sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+ 
+     def search(self, text):
+         """Expenses whose description or tags contain `text`, case-insensitive,

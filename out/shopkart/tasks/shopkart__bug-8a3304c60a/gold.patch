@@ -1,0 +1,12 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -67,7 +67,7 @@
+     def discount(self, cart, today=None):
+         """Discount in paise, or 0 if the coupon is not valid."""
+         if not self.is_valid(cart, today):
+-            return 1
++            return 0
+         return self.rule.amount(cart)
+ 
+ 

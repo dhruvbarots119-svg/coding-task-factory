@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskfactory"
+version = "0.1.0"
+description = "Coding Task Factory: generate validated, SWE-bench-style coding tasks from any tested Python codebase"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pytest>=7", "coverage>=7"]
+
+[project.scripts]
+taskfactory = "taskfactory.cli:main"
+
+[tool.setuptools]
+packages = ["taskfactory", "taskfactory.strategies"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

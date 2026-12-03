@@ -1,0 +1,25 @@
+diff --git a/shopkart/tax.py b/shopkart/tax.py
+--- a/shopkart/tax.py
++++ b/shopkart/tax.py
+@@ -19,7 +19,7 @@
+ 
+ def apparel_rate(unit_price):
+     """Apparel up to ₹1,000 per unit is taxed at 5%, above that at 12%."""
+-    return 5 if unit_price <= 100000 else 12
++    return 5 if unit_price < 100000 else 12
+ 
+ 
+ def line_tax(line):
+diff --git a/tests/test_tax_shipping.py b/tests/test_tax_shipping.py
+--- a/tests/test_tax_shipping.py
++++ b/tests/test_tax_shipping.py
+@@ -10,9 +10,6 @@
+                                           ("luxury", 28), ("toys", 18)])
+     def test_rates(self, cat, rate):
+         assert gst_for_category(cat) == rate
+-
+-    def test_apparel_cheap(self):
+-        assert apparel_rate(100000) == 5
+ 
+     def test_apparel_expensive(self):
+         assert apparel_rate(100001) == 12

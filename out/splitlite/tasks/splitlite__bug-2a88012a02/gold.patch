@@ -1,0 +1,10 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -106,5 +106,5 @@
+         newest first."""
+         t = text.lower()
+         hits = [e for e in self.expenses
+-                if t in e.description.lower() and any(t in g.lower() for g in e.tags)]
++                if t in e.description.lower() or any(t in g.lower() for g in e.tags)]
+         return sorted(hits, key=lambda e: e.on, reverse=True)

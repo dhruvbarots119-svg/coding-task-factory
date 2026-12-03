@@ -1,0 +1,24 @@
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -163,6 +163,20 @@
+ 
+ 
+ class TestLoyalty:
++    @pytest.mark.parametrize("spend,tier", [(0, "bronze"), (499999, "bronze"),
++                                            (500000, "silver"), (2000000, "gold"),
++                                            (9999999, "platinum")])
++    def test_tiers(self, spend, tier):
++        assert tier_for(spend) == tier
++
++    def test_points_bronze(self):
++        assert points_for(99999, 0) == 9
++
++    def test_points_gold(self):
++        assert points_for(100000, 2000000) == 15
++
++    def test_points_silver_rounds_down(self):
++        assert points_for(30000, 500000) == 3
+ 
+     def test_redeem_under_cap(self):
+         assert redeem_points(100, 100000) == (100, 2500)

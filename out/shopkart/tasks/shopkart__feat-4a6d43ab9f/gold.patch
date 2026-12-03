@@ -1,0 +1,34 @@
+diff --git a/shopkart/shipping.py b/shopkart/shipping.py
+--- a/shopkart/shipping.py
++++ b/shopkart/shipping.py
+@@ -18,16 +18,27 @@
+ 
+ def weight_fee(weight_g):
+     """₹15 for every started kilogram above the first one."""
+-    raise NotImplementedError("TODO: implement weight_fee")
++    if weight_g <= 1000:
++        return 0
++    extra_kg = -(-(weight_g - 1000) // 1000)
++    return extra_kg * PER_KG_FEE
+ 
+ 
+ def shipping_cost(subtotal, weight_g, express=False):
+     """Standard shipping is free at or above FREE_SHIPPING_THRESHOLD (the
+     weight fee still applies). Express always pays the base fee plus surcharge."""
+-    raise NotImplementedError("TODO: implement shipping_cost")
++    if express:
++        return BASE_FEE + EXPRESS_SURCHARGE + weight_fee(weight_g)
++    base = 0 if subtotal >= FREE_SHIPPING_THRESHOLD else BASE_FEE
++    return base + weight_fee(weight_g)
+ 
+ 
+ def delivery_days(pincode, express=False):
+     """Metro pincodes: 2 days (1 with express). Other serviceable: 5 days
+     (3 with express). Raises ValueError if not serviceable."""
+-    raise NotImplementedError("TODO: implement delivery_days")
++    if not is_serviceable(pincode):
++        raise ValueError(f"pincode {pincode} not serviceable")
++    metro = pincode.startswith(METRO_PREFIXES)
++    if express:
++        return 1 if metro else 3
++    return 2 if metro else 5

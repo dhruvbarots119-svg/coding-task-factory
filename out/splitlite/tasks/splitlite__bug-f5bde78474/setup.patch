@@ -1,0 +1,23 @@
+diff --git a/splitlite/budget.py b/splitlite/budget.py
+--- a/splitlite/budget.py
++++ b/splitlite/budget.py
+@@ -12,7 +12,7 @@
+     def __init__(self, limits):
+         """`limits` maps category -> monthly limit in paise (positive)."""
+         for cat, lim in limits.items():
+-            if lim <= 0:
++            if lim < 0:
+                 raise ValueError(f"limit for {cat} must be positive")
+         self.limits = dict(limits)
+ 
+diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -164,7 +164,3 @@
+     def test_alerts(self, ledger):
+         b = Budget({"food": 2000, "travel": 500, "rent": 100})
+         assert b.alerts(ledger, "2026-11") == [("travel", "over")]
+-
+-    def test_invalid_limit(self):
+-        with pytest.raises(ValueError):
+-            Budget({"food": 0})

@@ -1,0 +1,15 @@
+diff --git a/splitlite/budget.py b/splitlite/budget.py
+--- a/splitlite/budget.py
++++ b/splitlite/budget.py
+@@ -11,7 +11,10 @@
+ 
+     def __init__(self, limits):
+         """`limits` maps category -> monthly limit in paise (positive)."""
+-        raise NotImplementedError("TODO: implement Budget.__init__")
++        for cat, lim in limits.items():
++            if lim <= 0:
++                raise ValueError(f"limit for {cat} must be positive")
++        self.limits = dict(limits)
+ 
+     def spent(self, ledger, category, month):
+         return sum(e.amount for e in ledger.expenses

@@ -1,0 +1,26 @@
+diff --git a/shopkart/inventory.py b/shopkart/inventory.py
+--- a/shopkart/inventory.py
++++ b/shopkart/inventory.py
+@@ -23,7 +23,7 @@
+ 
+     def restock(self, sku, qty):
+         """Add stock. qty must be positive."""
+-        if qty <= 0:
++        if qty < 0:
+             raise ValueError("qty must be positive")
+         self._stock[sku] = self.on_hand(sku) + qty
+ 
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -31,10 +31,6 @@
+     def test_restock(self, inventory):
+         inventory.restock("JKT", 3)
+         assert inventory.on_hand("JKT") == 5
+-
+-    def test_restock_invalid(self, inventory):
+-        with pytest.raises(ValueError):
+-            inventory.restock("JKT", 0)
+ 
+     def test_release(self, inventory):
+         inventory.reserve("TEE", 3)

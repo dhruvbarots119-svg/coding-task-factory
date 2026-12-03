@@ -1,0 +1,42 @@
+diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -30,9 +30,37 @@
+         with pytest.raises(ValueError):
+             Catalog().add(Product("F", "Float", 10.5))
+ 
++    def test_get(self, catalog):
++        assert catalog.get("PEN").name == "Blue Gel Pen"
++
++    def test_get_unknown(self, catalog):
++        with pytest.raises(KeyError):
++            catalog.get("NOPE")
++
+ 
+ class TestSearch:
+-    pass
++    def test_by_name(self, catalog):
++        assert [p.sku for p in catalog.search("pen")] == ["PEN"]
++
++    def test_case_insensitive(self, catalog):
++        assert [p.sku for p in catalog.search("PYTHON")] == ["BOOK"]
++
++    def test_by_tag(self, catalog):
++        assert [p.sku for p in catalog.search("winter")] == ["JKT"]
++
++    def test_all_words_must_match(self, catalog):
++        assert catalog.search("cotton winter") == []
++
++    def test_sorted_by_price(self, catalog):
++        skus = [p.sku for p in catalog.search("")]
++        assert skus == ["PEN", "BOOK", "TEE", "RICE", "JKT", "PHN", "WTC"]
++
++    def test_category_filter(self, catalog):
++        assert [p.sku for p in catalog.search("", category="apparel")] == ["TEE", "JKT"]
++
++    def test_tie_broken_by_name(self):
++        c = Catalog([Product("B", "Bravo", 100), Product("A", "Alpha", 100)])
++        assert [p.sku for p in c.search("")] == ["A", "B"]
+ 
+ 
+ class TestRangesAndCategories:

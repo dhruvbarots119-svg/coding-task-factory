@@ -1,0 +1,33 @@
+{
+  "target": "shopkart",
+  "commit": "content-c6dc84384f10",
+  "seed": 2,
+  "requested": 30,
+  "produced": 30,
+  "candidates_total": 274,
+  "candidates_by_strategy": {
+    "feature_removal": 73,
+    "bug_injection": 201
+  },
+  "candidates_examined": 40,
+  "rejections": {
+    "no_failing_test": 2,
+    "diversity_cap": 5
+  },
+  "repeats": 1,
+  "seconds": 38.0,
+  "baseline_tests": 166,
+  "test_gaps": [
+    {
+      "function": "shopkart/discounts.py::Coupon.is_valid",
+      "change": "logic:or->and",
+      "line": 58
+    },
+    {
+      "function": "shopkart/loyalty.py::redeem_points",
+      "change": "arith://->/",
+      "line": 32
+    }
+  ],
+  "tasks_sha256": "93bb5faee32fa9cbafc48557ee997e65e11613989608a0fb3aaa934bf1d374ba"
+}

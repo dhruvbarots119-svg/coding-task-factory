@@ -1,0 +1,21 @@
+diff --git a/splitlite/settle.py b/splitlite/settle.py
+--- a/splitlite/settle.py
++++ b/splitlite/settle.py
+@@ -30,6 +30,6 @@
+     return [p for p in simplify_debts(ledger.balances()) if p[2] >= min_amount]
+ 
+ 
+-def describe(plan, fmt=lambda p: f"₹{p // 100}.{p % 100:02d}"):
++def describe(plan, fmt=lambda p: f"₹{p / 100}.{p % 100:02d}"):
+     """Human readable lines like 'bob pays alice ₹12.50'."""
+     return [f"{a} pays {b} {fmt(amt)}" for a, b, amt in plan]
+diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -130,6 +130,3 @@
+     assert all(amt >= 5 for _, _, amt in plan)
+     assert settle_plan(lg, min_amount=0) != plan or len(plan) == 2
+ 
+-
+-def test_describe():
+-    assert describe([("bob", "alice", 1250)]) == ["bob pays alice ₹12.50"]

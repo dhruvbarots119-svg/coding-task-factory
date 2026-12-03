@@ -1,0 +1,13 @@
+diff --git a/tests/test_tax_shipping.py b/tests/test_tax_shipping.py
+--- a/tests/test_tax_shipping.py
++++ b/tests/test_tax_shipping.py
+@@ -66,6 +66,9 @@
+     def test_below_threshold(self):
+         assert shipping_cost(49899, 500) == 4000
+ 
++    def test_at_threshold_free(self):
++        assert shipping_cost(49900, 500) == 0
++
+     def test_free_but_heavy(self):
+         assert shipping_cost(100000, 2500) == 3000
+ 

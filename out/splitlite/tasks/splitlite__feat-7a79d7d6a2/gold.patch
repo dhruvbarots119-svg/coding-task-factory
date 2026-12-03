@@ -1,0 +1,12 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -104,4 +104,7 @@
+     def search(self, text):
+         """Expenses whose description or tags contain `text`, case-insensitive,
+         newest first."""
+-        raise NotImplementedError("TODO: implement Ledger.search")
++        t = text.lower()
++        hits = [e for e in self.expenses
++                if t in e.description.lower() or any(t in g.lower() for g in e.tags)]
++        return sorted(hits, key=lambda e: e.on, reverse=True)

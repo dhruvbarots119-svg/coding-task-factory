@@ -1,0 +1,12 @@
+diff --git a/shopkart/orders.py b/shopkart/orders.py
+--- a/shopkart/orders.py
++++ b/shopkart/orders.py
+@@ -52,7 +52,7 @@
+         self.status = new_status
+ 
+     def can_cancel(self):
+-        return OrderStatus.CANCELLED not in ALLOWED[self.status]
++        return OrderStatus.CANCELLED in ALLOWED[self.status]
+ 
+     def refund_amount(self):
+         """Cancelled before shipping: full total. Otherwise nothing."""

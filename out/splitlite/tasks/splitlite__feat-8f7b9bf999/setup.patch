@@ -1,0 +1,38 @@
+diff --git a/splitlite/split.py b/splitlite/split.py
+--- a/splitlite/split.py
++++ b/splitlite/split.py
+@@ -20,11 +20,7 @@
+ 
+ def split_exact(amount, parts):
+     """Use the given exact parts; they must add up to the amount."""
+-    if sum(parts.values()) != amount:
+-        raise ValueError(f"parts add up to {sum(parts.values())}, expected {amount}")
+-    if any(v < 0 for v in parts.values()):
+-        raise ValueError("parts must be non-negative")
+-    return dict(parts)
++    raise NotImplementedError("TODO: implement split_exact")
+ 
+ 
+ def split_shares(amount, shares):
+diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -36,18 +36,7 @@
+         split_equal(-1, ["a"])
+ 
+ 
+-def test_exact_ok():
+-    assert split_exact(500, {"a": 200, "b": 300}) == {"a": 200, "b": 300}
+ 
+-
+-def test_exact_mismatch():
+-    with pytest.raises(ValueError):
+-        split_exact(500, {"a": 200, "b": 299})
+-
+-
+-def test_exact_negative_part():
+-    with pytest.raises(ValueError):
+-        split_exact(100, {"a": 150, "b": -50})
+ 
+ 
+ def test_shares_basic():

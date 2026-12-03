@@ -1,0 +1,13 @@
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -87,6 +87,9 @@
+ class TestOrder:
+     def test_total(self):
+         assert _order().total == 14800
++
++    def test_total_never_negative(self):
++        assert _order(discount=99999).total == 0
+ 
+     def test_happy_path(self):
+         o = _order()

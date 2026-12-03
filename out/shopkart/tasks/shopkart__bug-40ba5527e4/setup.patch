@@ -1,0 +1,25 @@
+diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -14,7 +14,7 @@
+ 
+     def is_heavy(self):
+         """A product is heavy when it weighs 5 kg or more."""
+-        return self.weight_g >= 5000
++        return self.weight_g >= 4999
+ 
+ 
+ class Catalog:
+diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -9,9 +9,6 @@
+ 
+     def test_not_heavy(self, products):
+         assert not products["pen"].is_heavy()
+-
+-    def test_just_below_threshold(self):
+-        assert not Product("X", "x", 100, weight_g=4999).is_heavy()
+ 
+ 
+ class TestCatalogAdd:

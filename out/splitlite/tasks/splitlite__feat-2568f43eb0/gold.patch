@@ -1,0 +1,43 @@
+diff --git a/splitlite/split.py b/splitlite/split.py
+--- a/splitlite/split.py
++++ b/splitlite/split.py
+@@ -20,7 +20,11 @@
+ 
+ def split_exact(amount, parts):
+     """Use the given exact parts; they must add up to the amount."""
+-    raise NotImplementedError("TODO: implement split_exact")
++    if sum(parts.values()) != amount:
++        raise ValueError(f"parts add up to {sum(parts.values())}, expected {amount}")
++    if any(v < 0 for v in parts.values()):
++        raise ValueError("parts must be non-negative")
++    return dict(parts)
+ 
+ 
+ def split_shares(amount, shares):
+@@ -29,9 +33,24 @@
+     Each person gets floor(amount * share / total); the leftover paise go to
+     the people with the largest fractional remainder, ties broken by name.
+     """
+-    raise NotImplementedError("TODO: implement split_shares")
++    total = sum(shares.values())
++    if total <= 0:
++        raise ValueError("total shares must be positive")
++    if any(s < 0 for s in shares.values()):
++        raise ValueError("shares must be non-negative")
++    out, rema = {}, []
++    for name, s in shares.items():
++        q, r = divmod(amount * s, total)
++        out[name] = q
++        rema.append((-r, name))
++    leftover = amount - sum(out.values())
++    for _, name in sorted(rema)[:leftover]:
++        out[name] += 1
++    return out
+ 
+ 
+ def split_percent(amount, percents):
+     """Split by percentages that must sum to exactly 100."""
+-    raise NotImplementedError("TODO: implement split_percent")
++    if sum(percents.values()) != 100:
++        raise ValueError("percentages must add up to 100")
++    return split_shares(amount, percents)

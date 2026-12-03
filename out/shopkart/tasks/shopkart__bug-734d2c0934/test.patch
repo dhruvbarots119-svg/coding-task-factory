@@ -1,0 +1,11 @@
+diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -72,3 +72,7 @@
+ 
+     def test_price_range_empty(self, catalog):
+         assert catalog.price_range("toys") is None
++
++    def test_categories(self, catalog):
++        assert catalog.categories() == [("apparel", 2), ("books", 1), ("electronics", 1),
++                                        ("general", 1), ("grocery", 1), ("luxury", 1)]

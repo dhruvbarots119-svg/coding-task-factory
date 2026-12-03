@@ -1,0 +1,44 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -61,16 +61,37 @@
+ 
+     def balances(self):
+         """name -> net balance. Positive means the group owes this person."""
+-        raise NotImplementedError("TODO: implement Ledger.balances")
++        bal = {m: 0 for m in self.members}
++        for e in self.expenses:
++            bal[e.paid_by] += e.amount
++            for n, v in e.owed.items():
++                bal[n] -= v
++        for payer, payee, amt in self.payments:
++            bal[payer] += amt
++            bal[payee] -= amt
++        return bal
+ 
+     def total_spent(self, category=None, since=None, until=None):
+         """Sum of expense amounts, optionally filtered by category and an
+         inclusive date range."""
+-        raise NotImplementedError("TODO: implement Ledger.total_spent")
++        total = 0
++        for e in self.expenses:
++            if category is not None and e.category != category:
++                continue
++            if since is not None and e.on < since:
++                continue
++            if until is not None and e.on > until:
++                continue
++            total += e.amount
++        return total
+ 
+     def spent_by_person(self):
+         """name -> total paise this person consumed (their owed shares)."""
+-        raise NotImplementedError("TODO: implement Ledger.spent_by_person")
++        out = {m: 0 for m in self.members}
++        for e in self.expenses:
++            for n, v in e.owed.items():
++                out[n] += v
++        return out
+ 
+     def top_categories(self, k=3):
+         """The k categories with the largest totals, as (category, total),

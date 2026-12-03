@@ -1,0 +1,25 @@
+diff --git a/shopkart/inventory.py b/shopkart/inventory.py
+--- a/shopkart/inventory.py
++++ b/shopkart/inventory.py
+@@ -15,7 +15,7 @@
+         self._reserved = {}
+ 
+     def on_hand(self, sku):
+-        return self._stock.get(sku, 0)
++        return self._stock.get(sku, 1)
+ 
+     def available(self, sku):
+         """Units on hand minus units reserved, never below zero."""
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -10,9 +10,6 @@
+ class TestInventory:
+     def test_available(self, inventory):
+         assert inventory.available("TEE") == 5
+-
+-    def test_unknown_sku(self, inventory):
+-        assert inventory.available("NOPE") == 0
+ 
+     def test_reserve_reduces_available(self, inventory):
+         inventory.reserve("TEE", 2)

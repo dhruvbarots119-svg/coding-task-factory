@@ -1,0 +1,12 @@
+diff --git a/shopkart/shipping.py b/shopkart/shipping.py
+--- a/shopkart/shipping.py
++++ b/shopkart/shipping.py
+@@ -20,7 +20,7 @@
+     """₹15 for every started kilogram above the first one."""
+     if weight_g <= 1000:
+         return 0
+-    extra_kg = -(-(weight_g - 1000) / 1000)
++    extra_kg = -(-(weight_g - 1000) // 1000)
+     return extra_kg * PER_KG_FEE
+ 
+ 

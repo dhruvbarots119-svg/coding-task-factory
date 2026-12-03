@@ -1,0 +1,14 @@
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -31,6 +31,10 @@
+     def test_restock(self, inventory):
+         inventory.restock("JKT", 3)
+         assert inventory.on_hand("JKT") == 5
++
++    def test_restock_invalid(self, inventory):
++        with pytest.raises(ValueError):
++            inventory.restock("JKT", 0)
+ 
+     def test_release(self, inventory):
+         inventory.reserve("TEE", 3)

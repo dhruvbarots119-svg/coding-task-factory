@@ -1,0 +1,442 @@
+{
+  "summary": {
+    "solver": "null",
+    "tasks": 40,
+    "resolved": 0,
+    "resolve_rate": 0.0,
+    "breakdown": {
+      "all": {
+        "resolved": 0,
+        "total": 40,
+        "rate": 0.0
+      },
+      "difficulty:easy": {
+        "resolved": 0,
+        "total": 5,
+        "rate": 0.0
+      },
+      "difficulty:hard": {
+        "resolved": 0,
+        "total": 18,
+        "rate": 0.0
+      },
+      "difficulty:medium": {
+        "resolved": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "strategy:bug_injection": {
+        "resolved": 0,
+        "total": 20,
+        "rate": 0.0
+      },
+      "strategy:feature_removal": {
+        "resolved": 0,
+        "total": 20,
+        "rate": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "splitlite__bug-8ee9eb7f27",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/11",
+      "p2p": "84/84",
+      "patch_lines": 0,
+      "seconds": 0.48
+    },
+    {
+      "id": "splitlite__feat-fc5f0568b7",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/11",
+      "p2p": "84/84",
+      "patch_lines": 0,
+      "seconds": 0.48
+    },
+    {
+      "id": "splitlite__bug-2438dee5ba",
+      "strategy": "bug_injection",
+      "difficulty": "easy",
+      "resolved": false,
+      "f2p": "0/6",
+      "p2p": "89/89",
+      "patch_lines": 0,
+      "seconds": 0.45
+    },
+    {
+      "id": "splitlite__feat-2568f43eb0",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/10",
+      "p2p": "85/85",
+      "patch_lines": 0,
+      "seconds": 0.46
+    },
+    {
+      "id": "splitlite__feat-40f3acbac3",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.58
+    },
+    {
+      "id": "splitlite__bug-b5a518b276",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/4",
+      "p2p": "91/91",
+      "patch_lines": 0,
+      "seconds": 0.37
+    },
+    {
+      "id": "splitlite__feat-0fe6640d23",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.61
+    },
+    {
+      "id": "splitlite__bug-d5c49a8651",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/2",
+      "p2p": "93/93",
+      "patch_lines": 0,
+      "seconds": 0.4
+    },
+    {
+      "id": "splitlite__feat-eecff0d74d",
+      "strategy": "feature_removal",
+      "difficulty": "easy",
+      "resolved": false,
+      "f2p": "0/7",
+      "p2p": "88/88",
+      "patch_lines": 0,
+      "seconds": 0.44
+    },
+    {
+      "id": "splitlite__bug-2f0c101414",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.61
+    },
+    {
+      "id": "splitlite__feat-14c0141d06",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/8",
+      "p2p": "87/87",
+      "patch_lines": 0,
+      "seconds": 0.45
+    },
+    {
+      "id": "splitlite__bug-cc055d9c41",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/4",
+      "p2p": "91/91",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__feat-c9f40d3b21",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/10",
+      "p2p": "85/85",
+      "patch_lines": 0,
+      "seconds": 0.47
+    },
+    {
+      "id": "splitlite__bug-b00d32ab8a",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.42
+    },
+    {
+      "id": "splitlite__feat-d0ef1736e2",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/18",
+      "p2p": "77/77",
+      "patch_lines": 0,
+      "seconds": 0.48
+    },
+    {
+      "id": "splitlite__bug-2ce6107208",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/4",
+      "p2p": "91/91",
+      "patch_lines": 0,
+      "seconds": 0.44
+    },
+    {
+      "id": "splitlite__bug-bbe04efafc",
+      "strategy": "bug_injection",
+      "difficulty": "easy",
+      "resolved": false,
+      "f2p": "0/2",
+      "p2p": "93/93",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__feat-7d295c8db6",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/7",
+      "p2p": "88/88",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__bug-7016e9fa9a",
+      "strategy": "bug_injection",
+      "difficulty": "easy",
+      "resolved": false,
+      "f2p": "0/5",
+      "p2p": "90/90",
+      "patch_lines": 0,
+      "seconds": 0.39
+    },
+    {
+      "id": "splitlite__feat-662669cab7",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/12",
+      "p2p": "83/83",
+      "patch_lines": 0,
+      "seconds": 0.44
+    },
+    {
+      "id": "splitlite__feat-9a0ca59950",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/8",
+      "p2p": "87/87",
+      "patch_lines": 0,
+      "seconds": 0.43
+    },
+    {
+      "id": "splitlite__feat-dd3038aca8",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/6",
+      "p2p": "89/89",
+      "patch_lines": 0,
+      "seconds": 0.49
+    },
+    {
+      "id": "splitlite__feat-a8d7e1147b",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/11",
+      "p2p": "84/84",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__bug-93c813463e",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/9",
+      "p2p": "86/86",
+      "patch_lines": 0,
+      "seconds": 0.47
+    },
+    {
+      "id": "splitlite__feat-48a678bf06",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/3",
+      "p2p": "92/92",
+      "patch_lines": 0,
+      "seconds": 0.37
+    },
+    {
+      "id": "splitlite__bug-88c66df763",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__feat-7a79d7d6a2",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/3",
+      "p2p": "92/92",
+      "patch_lines": 0,
+      "seconds": 0.4
+    },
+    {
+      "id": "splitlite__bug-0ef497b355",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/5",
+      "p2p": "90/90",
+      "patch_lines": 0,
+      "seconds": 0.5
+    },
+    {
+      "id": "splitlite__bug-823490afc5",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.56
+    },
+    {
+      "id": "splitlite__bug-6693e23f5a",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/8",
+      "p2p": "87/87",
+      "patch_lines": 0,
+      "seconds": 0.5
+    },
+    {
+      "id": "splitlite__bug-54c88c2bc1",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.38
+    },
+    {
+      "id": "splitlite__feat-8f7b9bf999",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/3",
+      "p2p": "92/92",
+      "patch_lines": 0,
+      "seconds": 0.41
+    },
+    {
+      "id": "splitlite__feat-0fb31e7488",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.58
+    },
+    {
+      "id": "splitlite__bug-2a88012a02",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/3",
+      "p2p": "92/92",
+      "patch_lines": 0,
+      "seconds": 0.37
+    },
+    {
+      "id": "splitlite__feat-c8fcfdc4e3",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/5",
+      "p2p": "90/90",
+      "patch_lines": 0,
+      "seconds": 0.44
+    },
+    {
+      "id": "splitlite__bug-f5bde78474",
+      "strategy": "bug_injection",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.4
+    },
+    {
+      "id": "splitlite__feat-b2885734a2",
+      "strategy": "feature_removal",
+      "difficulty": "hard",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.54
+    },
+    {
+      "id": "splitlite__feat-4032f1df45",
+      "strategy": "feature_removal",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.51
+    },
+    {
+      "id": "splitlite__bug-456f0c8fd0",
+      "strategy": "bug_injection",
+      "difficulty": "easy",
+      "resolved": false,
+      "f2p": "0/1",
+      "p2p": "94/94",
+      "patch_lines": 0,
+      "seconds": 0.37
+    },
+    {
+      "id": "splitlite__bug-04b926c268",
+      "strategy": "bug_injection",
+      "difficulty": "medium",
+      "resolved": false,
+      "f2p": "0/31",
+      "p2p": "64/64",
+      "patch_lines": 0,
+      "seconds": 0.59
+    }
+  ]
+}

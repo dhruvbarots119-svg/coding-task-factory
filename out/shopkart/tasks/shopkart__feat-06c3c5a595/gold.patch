@@ -1,0 +1,27 @@
+diff --git a/shopkart/inventory.py b/shopkart/inventory.py
+--- a/shopkart/inventory.py
++++ b/shopkart/inventory.py
+@@ -37,11 +37,21 @@
+     def reserve_cart(self, cart):
+         """Reserve every line of the cart atomically: if any line is short,
+         nothing is reserved and OutOfStock is raised for the first short line."""
+-        raise NotImplementedError("TODO: implement Inventory.reserve_cart")
++        for line in cart.lines():
++            avail = self.available(line.product.sku)
++            if line.qty > avail:
++                raise OutOfStock(line.product.sku, line.qty, avail)
++        for line in cart.lines():
++            self.reserve(line.product.sku, line.qty)
+ 
+     def release(self, sku, qty):
+         """Release a reservation; releasing more than reserved releases all."""
+-        raise NotImplementedError("TODO: implement Inventory.release")
++        current = self._reserved.get(sku, 0)
++        remaining = max(0, current - qty)
++        if remaining:
++            self._reserved[sku] = remaining
++        else:
++            self._reserved.pop(sku, None)
+ 
+     def commit(self, sku, qty):
+         """Ship reserved units: reduce both reservation and stock."""

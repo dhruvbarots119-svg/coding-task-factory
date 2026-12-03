@@ -1,0 +1,24 @@
+diff --git a/tests/test_cart.py b/tests/test_cart.py
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -36,6 +36,20 @@
+ 
+ 
+ class TestRemove:
++    def test_remove_some(self, cart, products):
++        cart.add(products["pen"], 4)
++        cart.remove("PEN", 1)
++        assert cart.item_count() == 3
++
++    def test_remove_all_units_deletes_line(self, cart, products):
++        cart.add(products["pen"], 2)
++        cart.remove("PEN", 2)
++        assert cart.is_empty()
++
++    def test_remove_whole_line(self, cart, products):
++        cart.add(products["pen"], 2)
++        cart.remove("PEN")
++        assert cart.is_empty()
+ 
+     def test_remove_unknown(self, cart):
+         with pytest.raises(KeyError):

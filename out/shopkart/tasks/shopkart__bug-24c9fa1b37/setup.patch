@@ -1,0 +1,30 @@
+diff --git a/shopkart/orders.py b/shopkart/orders.py
+--- a/shopkart/orders.py
++++ b/shopkart/orders.py
+@@ -52,7 +52,7 @@
+         self.status = new_status
+ 
+     def can_cancel(self):
+-        return OrderStatus.CANCELLED in ALLOWED[self.status]
++        return OrderStatus.CANCELLED not in ALLOWED[self.status]
+ 
+     def refund_amount(self):
+         """Cancelled before shipping: full total. Otherwise nothing."""
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -102,14 +102,6 @@
+         with pytest.raises(ValueError):
+             _order().advance(OrderStatus.DELIVERED)
+ 
+-    def test_cannot_cancel_after_shipping(self):
+-        o = _order()
+-        o.advance(OrderStatus.PACKED)
+-        o.advance(OrderStatus.SHIPPED)
+-        assert not o.can_cancel()
+-        with pytest.raises(ValueError):
+-            o.advance(OrderStatus.CANCELLED)
+-
+     def test_refund_when_cancelled(self):
+         o = _order()
+         o.advance(OrderStatus.CANCELLED)

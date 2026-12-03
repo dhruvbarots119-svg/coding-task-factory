@@ -1,0 +1,36 @@
+diff --git a/shopkart/cart.py b/shopkart/cart.py
+--- a/shopkart/cart.py
++++ b/shopkart/cart.py
+@@ -75,9 +75,4 @@
+     def merge(self, other):
+         """Add every line of `other` into this cart, respecting the per-line cap.
+         Lines that would exceed the cap are clamped to MAX_QTY_PER_LINE."""
+-        for line in other.lines():
+-            current = self._lines.get(line.product.sku)
+-            qty = line.qty + (current.qty if current else 0)
+-            qty = min(qty, MAX_QTY_PER_LINE)
+-            self._lines[line.product.sku] = CartLine(line.product, qty)
+-        return self
++        raise NotImplementedError("TODO: implement Cart.merge")
+diff --git a/tests/test_cart.py b/tests/test_cart.py
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -95,17 +95,4 @@
+ 
+ 
+ class TestMergeCarts:
+-    def test_merge(self, cart, products):
+-        other = Cart()
+-        cart.add(products["pen"], 2)
+-        other.add(products["pen"], 3)
+-        other.add(products["book"])
+-        cart.merge(other)
+-        assert {l.product.sku: l.qty for l in cart.lines()} == {"PEN": 5, "BOOK": 1}
+-
+-    def test_merge_clamps(self, cart, products):
+-        other = Cart()
+-        cart.add(products["pen"], 8)
+-        other.add(products["pen"], 8)
+-        cart.merge(other)
+-        assert cart.lines()[0].qty == MAX_QTY_PER_LINE
++    pass

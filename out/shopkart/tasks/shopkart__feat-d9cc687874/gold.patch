@@ -1,0 +1,32 @@
+diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -34,7 +34,10 @@
+ 
+     def get(self, sku):
+         """Return the product for `sku` or raise KeyError."""
+-        raise NotImplementedError("TODO: implement Catalog.get")
++        try:
++            return self._items[sku]
++        except KeyError:
++            raise KeyError(f"unknown sku {sku}") from None
+ 
+     def __len__(self):
+         return len(self._items)
+@@ -45,7 +48,15 @@
+         Every word in `query` must appear in the name or in a tag. Results are
+         sorted by price ascending, then by name.
+         """
+-        raise NotImplementedError("TODO: implement Catalog.search")
++        words = [w.lower() for w in query.split() if w]
++        out = []
++        for p in self._items.values():
++            if category and p.category != category:
++                continue
++            hay = [p.name.lower(), *[t.lower() for t in p.tags]]
++            if all(any(w in h for h in hay) for w in words):
++                out.append(p)
++        return sorted(out, key=lambda p: (p.price, p.name))
+ 
+     def price_range(self, category=None):
+         """Return (min_price, max_price) for the category, or None if empty."""

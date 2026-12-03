@@ -1,0 +1,11 @@
+diff --git a/shopkart/tax.py b/shopkart/tax.py
+--- a/shopkart/tax.py
++++ b/shopkart/tax.py
+@@ -45,6 +45,6 @@
+     """
+     if intra_state:
+         sgst = tax_paise // 2
+-        cgst = tax_paise + sgst
++        cgst = tax_paise - sgst
+         return {"cgst": cgst, "sgst": sgst, "igst": 0}
+     return {"cgst": 0, "sgst": 0, "igst": tax_paise}

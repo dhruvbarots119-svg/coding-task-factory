@@ -1,0 +1,12 @@
+diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -64,7 +64,7 @@
+                   if category is None or p.category == category]
+         if not prices:
+             return None
+-        return min(prices), min(prices)
++        return min(prices), max(prices)
+ 
+     def categories(self):
+         """Sorted list of distinct categories with their product counts."""

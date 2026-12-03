@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coding Task Factory report - shopkart</title><style>
+.viz-root{color-scheme:light;--surface-1:#fff;--surface-2:#f6f6f4;--border:#e3e3df;
+--text-primary:#191919;--text-secondary:#666;--series-1:#257de0;--good:#008a17;--bad:#ec4647;
+font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--surface-1);
+color:var(--text-primary);max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{
+color-scheme:dark;--surface-1:#191919;--surface-2:#222;--border:#333;--text-primary:#efefef;
+--text-secondary:#9c9c9c;--series-1:#338ced;--good:#0aac23;--bad:#eb6263}}
+body{margin:0;background:var(--surface-1)}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:40px 0 12px;padding-top:8px;
+border-top:1px solid var(--border)}h3{font-size:15px;margin:0 0 10px}
+.sub{color:var(--text-secondary);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--surface-2);border-radius:10px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--text-secondary);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.chart{background:var(--surface-2);border-radius:10px;padding:16px}
+.row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:8px;
+margin:5px 0;font-size:13px;position:relative}
+.row .lab{color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .track{height:14px}
+.row .bar{height:14px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.row .num{font-variant-numeric:tabular-nums;text-align:right}
+.row:hover .bar{filter:brightness(1.15)}
+.row .tip{display:none;position:absolute;left:160px;top:-30px;background:var(--text-primary);
+color:var(--surface-1);padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:2}
+.row:hover .tip{display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{background:var(--surface-2);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;
+white-space:pre-wrap}
+details{background:var(--surface-2);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--border);
+font-size:12px;color:var(--text-secondary)}
+input{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);
+color:var(--text-primary);width:260px;margin-bottom:8px}
+</style></head><body><main class="viz-root"><h1>Coding Task Factory - run report</h1><p class="sub">Target <b>shopkart</b> @ <code>content-c6dc84384f10</code> · seed 42 · 166 tests in target suite · generated in 166.8 s</p><div class="tiles"><div class="tile"><div class="v">60</div><div class="l">validated tasks</div></div><div class="tile"><div class="v">44</div><div class="l">distinct functions targeted</div></div><div class="tile"><div class="v">9</div><div class="l">modules covered</div></div><div class="tile"><div class="v">60/60</div><div class="l">stable across 3 repeated runs</div></div><div class="tile"><div class="v">60/60</div><div class="l">solver&#x27;s visible suite is green (no answer leak)</div></div><div class="tile"><div class="v">100%</div><div class="l">reference solutions pass (oracle)</div></div><div class="tile"><div class="v">0%</div><div class="l">unchanged code passes (null) - must be 0</div></div><div class="tile"><div class="v">yes</div><div class="l">same seed → byte-identical tasks</div></div></div><h2>What was generated</h2><div class='grid'><div class="chart"><h3>Tasks by strategy</h3><div class="row"><span class="lab" title="bug_injection">bug_injection</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">32</span><span class="tip">bug_injection: 32 tasks</span></div><div class="row"><span class="lab" title="feature_removal">feature_removal</span><span class="track"><div class="bar" style="width:87.5%"></div></span><span class="num">28</span><span class="tip">feature_removal: 28 tasks</span></div></div><div class="chart"><h3>Tasks by type (bug family / feature size)</h3><div class="row"><span class="lab" title="single">single</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">15</span><span class="tip">single: 15 tasks</span></div><div class="row"><span class="lab" title="multi-2">multi-2</span><span class="track"><div class="bar" style="width:60.0%"></div></span><span class="num">9</span><span class="tip">multi-2: 9 tasks</span></div><div class="row"><span class="lab" title="const">const</span><span class="track"><div class="bar" style="width:46.7%"></div></span><span class="num">7</span><span class="tip">const: 7 tasks</span></div><div class="row"><span class="lab" title="arith">arith</span><span class="track"><div class="bar" style="width:40.0%"></div></span><span class="num">6</span><span class="tip">arith: 6 tasks</span></div><div class="row"><span class="lab" title="minmax">minmax</span><span class="track"><div class="bar" style="width:33.3%"></div></span><span class="num">5</span><span class="tip">minmax: 5 tasks</span></div><div class="row"><span class="lab" title="boundary">boundary</span><span class="track"><div class="bar" style="width:26.7%"></div></span><span class="num">4</span><span class="tip">boundary: 4 tasks</span></div><div class="row"><span class="lab" title="multi-3">multi-3</span><span class="track"><div class="bar" style="width:26.7%"></div></span><span class="num">4</span><span class="tip">multi-3: 4 tasks</span></div><div class="row"><span class="lab" title="not">not</span><span class="track"><div class="bar" style="width:26.7%"></div></span><span class="num">4</span><span class="tip">not: 4 tasks</span></div><div class="row"><span class="lab" title="logic">logic</span><span class="track"><div class="bar" style="width:20.0%"></div></span><span class="num">3</span><span class="tip">logic: 3 tasks</span></div><div class="row"><span class="lab" title="negate">negate</span><span class="track"><div class="bar" style="width:20.0%"></div></span><span class="num">3</span><span class="tip">negate: 3 tasks</span></div></div><div class="chart"><h3>Tasks by difficulty tier</h3><div class="row"><span class="lab" title="easy">easy</span><span class="track"><div class="bar" style="width:83.3%"></div></span><span class="num">20</span><span class="tip">easy: 20 tasks</span></div><div class="row"><span class="lab" title="medium">medium</span><span class="track"><div class="bar" style="width:66.7%"></div></span><span class="num">16</span><span class="tip">medium: 16 tasks</span></div><div class="row"><span class="lab" title="hard">hard</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">24</span><span class="tip">hard: 24 tasks</span></div></div><div class="chart"><h3>Tasks by module</h3><div class="row"><span class="lab" title="shopkart/catalog.py">shopkart/catalog.py</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">9</span><span class="tip">shopkart/catalog.py: 9 tasks</span></div><div class="row"><span class="lab" title="shopkart/discounts.py">shopkart/discounts.py</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">9</span><span class="tip">shopkart/discounts.py: 9 tasks</span></div><div class="row"><span class="lab" title="shopkart/inventory.py">shopkart/inventory.py</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">9</span><span class="tip">shopkart/inventory.py: 9 tasks</span></div><div class="row"><span class="lab" title="shopkart/cart.py">shopkart/cart.py</span><span class="track"><div class="bar" style="width:88.9%"></div></span><span class="num">8</span><span class="tip">shopkart/cart.py: 8 tasks</span></div><div class="row"><span class="lab" title="shopkart/orders.py">shopkart/orders.py</span><span class="track"><div class="bar" style="width:77.8%"></div></span><span class="num">7</span><span class="tip">shopkart/orders.py: 7 tasks</span></div><div class="row"><span class="lab" title="shopkart/shipping.py">shopkart/shipping.py</span><span class="track"><div class="bar" style="width:66.7%"></div></span><span class="num">6</span><span class="tip">shopkart/shipping.py: 6 tasks</span></div><div class="row"><span class="lab" title="shopkart/tax.py">shopkart/tax.py</span><span class="track"><div class="bar" style="width:55.6%"></div></span><span class="num">5</span><span class="tip">shopkart/tax.py: 5 tasks</span></div><div class="row"><span class="lab" title="shopkart/money.py">shopkart/money.py</span><span class="track"><div class="bar" style="width:44.4%"></div></span><span class="num">4</span><span class="tip">shopkart/money.py: 4 tasks</span></div><div class="row"><span class="lab" title="shopkart/loyalty.py">shopkart/loyalty.py</span><span class="track"><div class="bar" style="width:33.3%"></div></span><span class="num">3</span><span class="tip">shopkart/loyalty.py: 3 tasks</span></div></div><div class="chart"><h3>Bug reports by disclosure level</h3><div class="row"><span class="lab" title="pinpointed">pinpointed</span><span class="track"><div class="bar" style="width:91.7%"></div></span><span class="num">11</span><span class="tip">pinpointed: 11 tasks</span></div><div class="row"><span class="lab" title="module">module</span><span class="track"><div class="bar" style="width:75.0%"></div></span><span class="num">9</span><span class="tip">module: 9 tasks</span></div><div class="row"><span class="lab" title="symptom">symptom</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">12</span><span class="tip">symptom: 12 tasks</span></div></div><div class="chart"><h3>Hidden failing tests per task (FAIL_TO_PASS)</h3><div class="row"><span class="lab" title="1">1</span><span class="track"><div class="bar" style="width:65.0%"></div></span><span class="num">13</span><span class="tip">1: 13 tasks</span></div><div class="row"><span class="lab" title="2-3">2-3</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">20</span><span class="tip">2-3: 20 tasks</span></div><div class="row"><span class="lab" title="4-10">4-10</span><span class="track"><div class="bar" style="width:70.0%"></div></span><span class="num">14</span><span class="tip">4-10: 14 tasks</span></div><div class="row"><span class="lab" title="11+">11+</span><span class="track"><div class="bar" style="width:65.0%"></div></span><span class="num">13</span><span class="tip">11+: 13 tasks</span></div></div></div><h2>Validation funnel</h2><p class='sub'>Every candidate runs the full test suite in a throw-away sandbox. Survivors are rebuilt from their exported patch files alone and re-run 3× to prove the contract and catch flakiness.</p><div class='grid'><div class="chart"><h3>Funnel</h3><div class="row"><span class="lab" title="candidates proposed">candidates proposed</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">274</span><span class="tip">candidates proposed: 274 candidates</span></div><div class="row"><span class="lab" title="candidates examined">candidates examined</span><span class="track"><div class="bar" style="width:47.4%"></div></span><span class="num">130</span><span class="tip">candidates examined: 130 candidates</span></div><div class="row"><span class="lab" title="accepted as tasks">accepted as tasks</span><span class="track"><div class="bar" style="width:21.9%"></div></span><span class="num">60</span><span class="tip">accepted as tasks: 60 candidates</span></div></div><div class="chart"><h3>Rejection reasons</h3><div class="row"><span class="lab" title="diversity_cap">diversity_cap</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">65</span><span class="tip">diversity_cap: 65 candidates</span></div><div class="row"><span class="lab" title="no_failing_test">no_failing_test</span><span class="track"><div class="bar" style="width:4.6%"></div></span><span class="num">3</span><span class="tip">no_failing_test: 3 candidates</span></div></div></div><h2>Bonus: gaps found in the target's test suite</h2><p class='sub'>These injected bugs were not caught by any existing test, so they could not become tasks. Each one is a concrete place where the project's tests should be strengthened.</p><table><thead><tr><th>Function</th><th>Line</th><th>Undetected change</th></tr></thead><tbody><tr><td><code>shopkart/money.py::format_inr</code></td><td>40</td><td><code>const:2-&gt;1</code></td></tr><tr><td><code>shopkart/discounts.py::BuyXGetY.amount</code></td><td>42</td><td><code>arith:*-&gt;//</code></td></tr><tr><td><code>shopkart/inventory.py::Inventory.release</code></td><td>49</td><td><code>const:0-&gt;1</code></td></tr></tbody></table><h2>Solver evaluation</h2><table><thead><tr><th>Solver</th><th>Slice</th><th class='n'>Resolved</th><th class='n'>Total</th><th class='n'>Rate</th></tr></thead><tbody><tr><td>null</td><td>all</td><td class='n'>0</td><td class='n'>60</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:easy</td><td class='n'>0</td><td class='n'>20</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:hard</td><td class='n'>0</td><td class='n'>24</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:medium</td><td class='n'>0</td><td class='n'>16</td><td class='n'>0%</td></tr><tr><td>null</td><td>strategy:bug_injection</td><td class='n'>0</td><td class='n'>32</td><td class='n'>0%</td></tr><tr><td>null</td><td>strategy:feature_removal</td><td class='n'>0</td><td class='n'>28</td><td class='n'>0%</td></tr><tr><td>oracle</td><td>all</td><td class='n'>60</td><td class='n'>60</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:easy</td><td class='n'>20</td><td class='n'>20</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:hard</td><td class='n'>24</td><td class='n'>24</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:medium</td><td class='n'>16</td><td class='n'>16</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>strategy:bug_injection</td><td class='n'>32</td><td class='n'>32</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>strategy:feature_removal</td><td class='n'>28</td><td class='n'>28</td><td class='n'>100%</td></tr></tbody></table><h2>Repeatability and variety</h2><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Same seed, two runs</td><td class='ok'>identical (sha256 9e4fcc37da397bf5…)</td></tr><tr><td>Overlap seed1_a vs seed2 (Jaccard)</td><td>0.18</td></tr><tr><td>Overlap seed1_a vs seed3 (Jaccard)</td><td>0.20</td></tr><tr><td>Overlap seed2 vs seed3 (Jaccard)</td><td>0.11</td></tr><tr><td>Distinct tasks across all runs</td><td>68 (runs of 30)</td></tr></tbody></table><h2>All tasks</h2><input id='q' placeholder='Filter tasks…'><table id='tasktable'><thead><tr><th>Task</th><th>Title</th><th>Type</th><th>Difficulty</th><th class='n'>F2P</th><th class='n'>P2P</th><th class='n'>Gold +/-</th></tr></thead><tbody><tr><td><code>shopkart__feat-aeb1efaf8a</code></td><td>Implement 2 missing pieces of `shopkart.money`: `format_inr`, `allocate`</td><td>multi-2</td><td>hard (7.75)</td><td class='n'>11</td><td class='n'>155</td><td class='n'>+26/-2</td></tr><tr><td><code>shopkart__bug-cef4c52022</code></td><td>Bug report: &quot;catalog add: zero price rejected&quot; no longer works</td><td>logic:or-&gt;and</td><td>hard (4.0)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-71338e0743</code></td><td>Implement 3 missing pieces of `shopkart.money`: `to_paise`, `format_inr`, `allocate`</td><td>multi-3</td><td>hard (9.72)</td><td class='n'>18</td><td class='n'>148</td><td class='n'>+30/-3</td></tr><tr><td><code>shopkart__feat-ee3b6b9b9b</code></td><td>Implement `redeem_points` in `shopkart.loyalty`</td><td>single</td><td>easy (1.33)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__bug-8a3304c60a</code></td><td>Bug in discounts: &quot;coupon validity: invalid coupon gives zero&quot; fails</td><td>const:0-&gt;1</td><td>easy (1.3)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-387c155f12</code></td><td>Implement 2 missing pieces of `Cart`: `Cart.add`, `Cart.remove`</td><td>multi-2</td><td>hard (6.32)</td><td class='n'>52</td><td class='n'>114</td><td class='n'>+15/-2</td></tr><tr><td><code>shopkart__bug-39c24481f6</code></td><td>Bug in catalog: &quot;product: heavy at five kg&quot; fails</td><td>const:5000-&gt;5001</td><td>medium (2.85)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-b4c0e1f089</code></td><td>Implement `line_tax` in `shopkart.tax`</td><td>single</td><td>easy (1.94)</td><td class='n'>6</td><td class='n'>160</td><td class='n'>+5/-1</td></tr><tr><td><code>shopkart__bug-bbca93b63b</code></td><td>Bug report: &quot;order: total&quot; no longer works</td><td>minmax:max-&gt;min</td><td>medium (3.15)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-de9a69a1e6</code></td><td>Implement 3 missing pieces of `shopkart.loyalty`: `tier_for`, `points_for`, `redeem_points`</td><td>multi-3</td><td>hard (5.25)</td><td class='n'>11</td><td class='n'>155</td><td class='n'>+11/-3</td></tr><tr><td><code>shopkart__bug-049dc5196f</code></td><td>Bug in shipping: &quot;shipping: weight fee started kg&quot; fails</td><td>arith://-&gt;/</td><td>medium (2.1)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-4a6d43ab9f</code></td><td>Implement 3 missing pieces of `shopkart.shipping`: `weight_fee`, `shipping_cost`, `delivery_days`</td><td>multi-3</td><td>hard (7.01)</td><td class='n'>16</td><td class='n'>150</td><td class='n'>+14/-3</td></tr><tr><td><code>shopkart__bug-1be19c6d1c</code></td><td>Bug in shipping: &quot;serviceable: ok (700091)&quot; fails</td><td>const:0-&gt;1</td><td>medium (2.05)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-06c3c5a595</code></td><td>Implement 2 missing pieces of `Inventory`: `Inventory.reserve_cart`, `Inventory.release`</td><td>multi-2</td><td>hard (4.69)</td><td class='n'>8</td><td class='n'>158</td><td class='n'>+12/-2</td></tr><tr><td><code>shopkart__bug-5a431640e2</code></td><td>Bug in inventory: &quot;inventory: restock invalid&quot; fails</td><td>boundary:&lt;=-&gt;&lt;</td><td>medium (2.9)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-5e99d4ae6b</code></td><td>Implement 2 missing pieces of `shopkart.loyalty`: `tier_for`, `points_for`</td><td>multi-2</td><td>hard (3.59)</td><td class='n'>8</td><td class='n'>158</td><td class='n'>+7/-2</td></tr><tr><td><code>shopkart__feat-6fb63b5343</code></td><td>Implement 2 missing pieces of `Order`: `Order.advance`, `Order.refund_amount`</td><td>multi-2</td><td>hard (4.1)</td><td class='n'>6</td><td class='n'>160</td><td class='n'>+8/-2</td></tr><tr><td><code>shopkart__bug-32f82d8a4a</code></td><td>Bug report: &quot;delivery: metro&quot; no longer works</td><td>not:drop</td><td>hard (3.55)</td><td class='n'>12</td><td class='n'>154</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-5520e6c42e</code></td><td>Implement `Catalog.add` in `shopkart.catalog`</td><td>single</td><td>medium (2.85)</td><td class='n'>17</td><td class='n'>149</td><td class='n'>+5/-1</td></tr><tr><td><code>shopkart__bug-546103959b</code></td><td>Bug in discounts: &quot;coupon validity: category missing&quot; fails</td><td>negate:==-&gt;!=</td><td>easy (1.95)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-c9922f03e0</code></td><td>Implement `OutOfStock.__init__` in `shopkart.inventory`</td><td>single</td><td>easy (1.21)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__bug-325baf7d29</code></td><td>Bug in shipping: &quot;shipping: at threshold free&quot; fails</td><td>boundary:&gt;=-&gt;&gt;</td><td>easy (1.85)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-0db760ff68</code></td><td>Bug in discounts: &quot;rules: percent cap&quot; fails</td><td>minmax:min-&gt;max</td><td>medium (2.1)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-2a76813201</code></td><td>Bug in inventory: &quot;inventory: unknown sku&quot; fails</td><td>const:0-&gt;1</td><td>medium (2.85)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-9bdd23edb7</code></td><td>Bug in cart: &quot;most expensive: tie keeps first&quot; fails</td><td>boundary:&gt;-&gt;&gt;=</td><td>medium (3.4)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-a92c2a2fd6</code></td><td>Implement 2 missing pieces of `shopkart.tax`: `line_tax`, `split_gst`</td><td>multi-2</td><td>hard (4.0)</td><td class='n'>9</td><td class='n'>157</td><td class='n'>+10/-2</td></tr><tr><td><code>shopkart__bug-23b9cfe3d3</code></td><td>Bug in tax: &quot;split: intra even&quot; fails</td><td>arith:--&gt;+</td><td>medium (2.1)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-d9cc687874</code></td><td>Implement 2 missing pieces of `Catalog`: `Catalog.get`, `Catalog.search`</td><td>multi-2</td><td>hard (6.36)</td><td class='n'>9</td><td class='n'>157</td><td class='n'>+13/-2</td></tr><tr><td><code>shopkart__bug-415c1d4123</code></td><td>Bug in inventory: &quot;inventory: reserve exact&quot; fails</td><td>arith:+-&gt;-</td><td>easy (0.8)</td><td class='n'>6</td><td class='n'>160</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-d5d59e59d0</code></td><td>Bug in orders: &quot;order: total never negative&quot; fails</td><td>const:0-&gt;1</td><td>medium (2.85)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-eeeb119014</code></td><td>Bug report: &quot;ranges and categories: price range empty&quot; no longer works</td><td>not:drop</td><td>hard (3.8)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-942810f2c3</code></td><td>Implement 3 missing pieces of `Inventory`: `Inventory.restock`, `Inventory.reserve`, `Inventory.reserve_cart`</td><td>multi-3</td><td>hard (6.3)</td><td class='n'>13</td><td class='n'>153</td><td class='n'>+13/-3</td></tr><tr><td><code>shopkart__bug-2737a7d3eb</code></td><td>Bug report: &quot;remove: remove whole line&quot; no longer works</td><td>negate:not in-&gt;in</td><td>hard (3.8)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-02cc53d488</code></td><td>Implement `best_coupon` in `shopkart.discounts`</td><td>single</td><td>medium (2.07)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+6/-1</td></tr><tr><td><code>shopkart__bug-734d2c0934</code></td><td>Bug in catalog: &quot;ranges and categories: categories&quot; fails</td><td>arith:+-&gt;-</td><td>easy (1.3)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-d53c19ede4</code></td><td>Bug report: &quot;inventory: available&quot; no longer works</td><td>minmax:max-&gt;min</td><td>medium (3.15)</td><td class='n'>15</td><td class='n'>151</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-b48786a306</code></td><td>Implement `Cart.add` in `shopkart.cart`</td><td>single</td><td>hard (3.67)</td><td class='n'>51</td><td class='n'>115</td><td class='n'>+8/-1</td></tr><tr><td><code>shopkart__feat-10ed52cbcc</code></td><td>Implement 2 missing pieces of `shopkart.discounts`: `apply_coupons`, `best_coupon`</td><td>multi-2</td><td>hard (7.31)</td><td class='n'>12</td><td class='n'>154</td><td class='n'>+20/-2</td></tr><tr><td><code>shopkart__feat-46e158ca70</code></td><td>Implement `place_order` in `shopkart.orders`</td><td>single</td><td>medium (2.48)</td><td class='n'>5</td><td class='n'>161</td><td class='n'>+10/-1</td></tr><tr><td><code>shopkart__bug-24c9fa1b37</code></td><td>Bug in orders: &quot;order: cannot cancel after shipping&quot; fails</td><td>negate:in-&gt;not in</td><td>easy (0.95)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-c9ca4a3185</code></td><td>Bug report: &quot;apply coupons: best single&quot; no longer works</td><td>not:drop</td><td>hard (5.05)</td><td class='n'>3</td><td class='n'>163</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-686306c31f</code></td><td>Bug in cart: &quot;most expensive: picks highest subtotal&quot; fails</td><td>logic:or-&gt;and</td><td>easy (1.4)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-2452b804d2</code></td><td>Bug report: &quot;merge carts: merge clamps&quot; no longer works</td><td>minmax:min-&gt;max</td><td>hard (3.65)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-d2cf39fdac</code></td><td>Bug report: &quot;gst: apparel cheap&quot; no longer works</td><td>const:100000-&gt;99999</td><td>hard (4.4)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-4aad4d1f3f</code></td><td>Bug in money: &quot;percent of: rounding&quot; fails</td><td>arith:*-&gt;//</td><td>easy (0.55)</td><td class='n'>17</td><td class='n'>149</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-52f714d172</code></td><td>Bug report: &quot;coupon validity: valid&quot; no longer works</td><td>logic:and-&gt;or</td><td>hard (4.75)</td><td class='n'>17</td><td class='n'>149</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-a8d6fcd0fa</code></td><td>Bug report: &quot;ranges and categories: price range all&quot; no longer works</td><td>minmax:max-&gt;min</td><td>hard (3.9)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-2bcbddf733</code></td><td>Implement `Catalog.categories` in `shopkart.catalog`</td><td>single</td><td>easy (1.28)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__feat-dcd268724e</code></td><td>Implement `Inventory.commit` in `shopkart.inventory`</td><td>single</td><td>easy (1.46)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__feat-108acd38b8</code></td><td>Implement `to_paise` in `shopkart.money`</td><td>single</td><td>easy (1.88)</td><td class='n'>7</td><td class='n'>159</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__bug-3fed375bd0</code></td><td>Bug in tax: &quot;gst: apparel cheap&quot; fails</td><td>boundary:&lt;=-&gt;&lt;</td><td>easy (1.6)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-0bc424149f</code></td><td>Implement `delivery_days` in `shopkart.shipping`</td><td>single</td><td>medium (2.97)</td><td class='n'>9</td><td class='n'>157</td><td class='n'>+6/-1</td></tr><tr><td><code>shopkart__bug-c96d8a72d6</code></td><td>Bug in cart: &quot;totals: empty subtotal&quot; fails</td><td>not:drop</td><td>easy (0.45)</td><td class='n'>7</td><td class='n'>159</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__bug-97c131c07e</code></td><td>Bug in discounts: &quot;rules: bogo&quot; fails</td><td>arith:+-&gt;-</td><td>medium (2.35)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-b5f9ca5599</code></td><td>Implement `Cart.merge` in `shopkart.cart`</td><td>single</td><td>easy (1.95)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+6/-1</td></tr><tr><td><code>shopkart__bug-40ba5527e4</code></td><td>Bug report: &quot;product: just below threshold&quot; no longer works</td><td>const:5000-&gt;4999</td><td>hard (4.15)</td><td class='n'>1</td><td class='n'>165</td><td class='n'>+1/-1</td></tr><tr><td><code>shopkart__feat-6a6b21e334</code></td><td>Implement `Order.refund_amount` in `shopkart.orders`</td><td>single</td><td>easy (1.96)</td><td class='n'>2</td><td class='n'>164</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__feat-01d2002bf6</code></td><td>Implement 2 missing pieces of `Inventory`: `Inventory.release`, `Inventory.commit`</td><td>multi-2</td><td>hard (3.7)</td><td class='n'>4</td><td class='n'>162</td><td class='n'>+10/-2</td></tr><tr><td><code>shopkart__feat-b2fe341790</code></td><td>Implement `PercentOff.amount` in `shopkart.discounts`</td><td>single</td><td>easy (1.98)</td><td class='n'>9</td><td class='n'>157</td><td class='n'>+4/-1</td></tr><tr><td><code>shopkart__feat-2d98a1b100</code></td><td>Implement `Order.advance` in `shopkart.orders`</td><td>single</td><td>easy (1.76)</td><td class='n'>5</td><td class='n'>161</td><td class='n'>+4/-1</td></tr></tbody></table><h2>Sample tasks</h2><details><summary>Bug in discounts: &quot;coupon validity: invalid coupon gives zero&quot; fails <span class='pill'>bug_injection</span> <span class='pill'>easy</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug in discounts: &quot;coupon validity: invalid coupon gives zero&quot; fails
+
+`Coupon.discount` in `shopkart/discounts.py` does not behave as documented.
+
+Documented contract:
+
+&gt; Discount in paise, or 0 if the coupon is not valid.
+
+### Steps to reproduce
+
+```python
+def test_invalid_coupon_gives_zero(self, full_cart):
+    c = Coupon(&quot;BK&quot;, FlatOff(100), category=&quot;books&quot;)
+    assert c.discount(full_cart, TODAY) == 0
+```
+
+_(`full_cart` is a pytest fixture defined in the project&#x27;s test suite)_
+
+### Actual result
+
+```
+AssertionError: assert 1 == 0
+ +  where 1 = discount(&lt;shopkart.cart.Cart object&gt;, datetime.date(2026, 12, 3))
+ +    where discount = Coupon(code=&#x27;BK&#x27;, rule=FlatOff(amount_paise=100), min_subtotal=0, expires=None, category=&#x27;books&#x27;).discount
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+
+### Other scenarios reported as failing
+
+- best coupon: none valid
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -67,7 +67,7 @@
+     def discount(self, cart, today=None):
+         &quot;&quot;&quot;Discount in paise, or 0 if the coupon is not valid.&quot;&quot;&quot;
+         if not self.is_valid(cart, today):
+-            return 1
++            return 0
+         return self.rule.amount(cart)
+ 
+ 
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_discounts.py b/tests/test_discounts.py
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -72,6 +72,10 @@
+     def test_category_missing(self, full_cart):
+         assert not Coupon(&quot;BK&quot;, FlatOff(100), category=&quot;books&quot;).is_valid(full_cart, TODAY)
+ 
++    def test_invalid_coupon_gives_zero(self, full_cart):
++        c = Coupon(&quot;BK&quot;, FlatOff(100), category=&quot;books&quot;)
++        assert c.discount(full_cart, TODAY) == 0
++
+ 
+ class TestNormalize:
+     def test_normalize(self):
+@@ -125,3 +129,7 @@
+     def test_tie_alphabetical(self, full_cart):
+         coupons = [Coupon(&quot;ZED&quot;, FlatOff(1000)), Coupon(&quot;ABC&quot;, FlatOff(1000))]
+         assert best_coupon(full_cart, coupons, TODAY) == &quot;ABC&quot;
++
++    def test_none_valid(self, full_cart):
++        coupons = [Coupon(&quot;BK&quot;, FlatOff(1000), category=&quot;books&quot;)]
++        assert best_coupon(full_cart, coupons, TODAY) is None
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (2):
+tests/test_discounts.py::TestBestCoupon::test_none_valid
+tests/test_discounts.py::TestCouponValidity::test_invalid_coupon_gives_zero
+
+PASS_TO_PASS: 164 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;2/2&quot;, &quot;pass_after&quot;: &quot;2/2&quot;, &quot;p2p_kept&quot;: &quot;164/164&quot;}</pre></details><details><summary>Bug report: &quot;catalog add: zero price rejected&quot; no longer works <span class='pill'>bug_injection</span> <span class='pill'>hard</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug report: &quot;catalog add: zero price rejected&quot; no longer works
+
+A customer-facing check started failing after a recent change. We have not located the cause yet.
+
+### Steps to reproduce
+
+```python
+def test_zero_price_rejected(self):
+    with pytest.raises(ValueError):
+        Catalog().add(Product(&quot;Z&quot;, &quot;Zero&quot;, 0))
+```
+
+### Actual result
+
+```
+Failed: DID NOT RAISE ValueError
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+
+### Other scenarios reported as failing
+
+- catalog add: float price rejected
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -28,7 +28,7 @@
+         price is not a positive integer.&quot;&quot;&quot;
+         if product.sku in self._items:
+             raise ValueError(f&quot;duplicate sku {product.sku}&quot;)
+-        if not isinstance(product.price, int) and product.price &lt;= 0:
++        if not isinstance(product.price, int) or product.price &lt;= 0:
+             raise ValueError(&quot;price must be a positive integer number of paise&quot;)
+         self._items[product.sku] = product
+ 
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -21,6 +21,14 @@
+     def test_duplicate_sku(self, catalog, products):
+         with pytest.raises(ValueError):
+             catalog.add(products[&quot;pen&quot;])
++
++    def test_zero_price_rejected(self):
++        with pytest.raises(ValueError):
++            Catalog().add(Product(&quot;Z&quot;, &quot;Zero&quot;, 0))
++
++    def test_float_price_rejected(self):
++        with pytest.raises(ValueError):
++            Catalog().add(Product(&quot;F&quot;, &quot;Float&quot;, 10.5))
+ 
+     def test_get(self, catalog):
+         assert catalog.get(&quot;PEN&quot;).name == &quot;Blue Gel Pen&quot;
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (2):
+tests/test_catalog.py::TestCatalogAdd::test_float_price_rejected
+tests/test_catalog.py::TestCatalogAdd::test_zero_price_rejected
+
+PASS_TO_PASS: 164 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;2/2&quot;, &quot;pass_after&quot;: &quot;2/2&quot;, &quot;p2p_kept&quot;: &quot;164/164&quot;}</pre></details><details><summary>Bug in catalog: &quot;product: heavy at five kg&quot; fails <span class='pill'>bug_injection</span> <span class='pill'>medium</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug in catalog: &quot;product: heavy at five kg&quot; fails
+
+Something in `shopkart/catalog.py` produces the wrong result in the scenario below.
+
+### Steps to reproduce
+
+```python
+def test_heavy_at_five_kg(self, products):
+    assert products[&quot;rice&quot;].is_heavy()
+```
+
+_(`products` is a pytest fixture defined in the project&#x27;s test suite)_
+
+### Actual result
+
+```
+AssertionError: assert False
+ +  where False = is_heavy()
+ +    where is_heavy = Product(sku=&#x27;RICE&#x27;, name=&#x27;Basmati Rice 5kg&#x27;, price=89900, category=&#x27;grocery&#x27;, weight_g=5000, tags=(&#x27;food&#x27;,)).is_heavy
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -14,7 +14,7 @@
+ 
+     def is_heavy(self):
+         &quot;&quot;&quot;A product is heavy when it weighs 5 kg or more.&quot;&quot;&quot;
+-        return self.weight_g &gt;= 5001
++        return self.weight_g &gt;= 5000
+ 
+ 
+ class Catalog:
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -4,6 +4,8 @@
+ 
+ 
+ class TestProduct:
++    def test_heavy_at_five_kg(self, products):
++        assert products[&quot;rice&quot;].is_heavy()
+ 
+     def test_not_heavy(self, products):
+         assert not products[&quot;pen&quot;].is_heavy()
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (1):
+tests/test_catalog.py::TestProduct::test_heavy_at_five_kg
+
+PASS_TO_PASS: 165 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;1/1&quot;, &quot;pass_after&quot;: &quot;1/1&quot;, &quot;p2p_kept&quot;: &quot;165/165&quot;}</pre></details><details><summary>Implement `redeem_points` in `shopkart.loyalty` <span class='pill'>feature_removal</span> <span class='pill'>easy</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement `redeem_points` in `shopkart.loyalty`
+
+The following function is currently stubbed out in `shopkart/loyalty.py` and raises `NotImplementedError`. Implement it so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `redeem_points(points, order_total)`
+
+&gt; Redeem points against an order.
+
+&gt; At most MAX_REDEEM_PERCENT % of the order total can be paid with points.
+&gt; Returns (points_used, discount_paise).
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- loyalty: redeem capped
+- loyalty: redeem under cap
+- loyalty: redeem zero
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/loyalty.py b/shopkart/loyalty.py
+--- a/shopkart/loyalty.py
++++ b/shopkart/loyalty.py
+@@ -29,4 +29,7 @@
+     At most MAX_REDEEM_PERCENT % of the order total can be paid with points.
+     Returns (points_used, discount_paise).
+     &quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement redeem_points&quot;)
++    cap = order_total * MAX_REDEEM_PERCENT // 100
++    usable_value = min(points * POINT_VALUE, cap)
++    used = usable_value // POINT_VALUE
++    return used, used * POINT_VALUE
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -177,3 +177,12 @@
+ 
+     def test_points_silver_rounds_down(self):
+         assert points_for(30000, 500000) == 3
++
++    def test_redeem_under_cap(self):
++        assert redeem_points(100, 100000) == (100, 2500)
++
++    def test_redeem_capped(self):
++        assert redeem_points(10000, 100000) == (800, 20000)
++
++    def test_redeem_zero(self):
++        assert redeem_points(0, 100000) == (0, 0)
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (3):
+tests/test_inventory_orders.py::TestLoyalty::test_redeem_capped
+tests/test_inventory_orders.py::TestLoyalty::test_redeem_under_cap
+tests/test_inventory_orders.py::TestLoyalty::test_redeem_zero
+
+PASS_TO_PASS: 163 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;3/3&quot;, &quot;pass_after&quot;: &quot;3/3&quot;, &quot;p2p_kept&quot;: &quot;163/163&quot;}</pre></details><details><summary>Implement 2 missing pieces of `shopkart.money`: `format_inr`, `allocate` <span class='pill'>feature_removal</span> <span class='pill'>hard</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement 2 missing pieces of `shopkart.money`: `format_inr`, `allocate`
+
+The following functions are currently stubbed out in `shopkart/money.py` and raise `NotImplementedError`. Implement them so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `format_inr(paise)`
+
+&gt; Format paise as Indian rupees with Indian digit grouping.
+
+&gt; format_inr(12345678) == &quot;₹1,23,456.78&quot;; negative values get a leading minus.
+
+### `allocate(total, weights)`
+
+&gt; Split `total` paise across `weights` proportionally.
+
+&gt; The parts always sum exactly to `total`; leftover paise go to the
+&gt; largest remainders first (ties to the earlier index).
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- allocate: empty
+- allocate: even
+- allocate: largest remainder wins
+- allocate: sums to total
+- allocate: zero weights
+- format inr: crores
+- format inr: hundreds
+- format inr: lakhs
+- format inr: negative
+- format inr: small
+- format inr: thousands
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/money.py b/shopkart/money.py
+--- a/shopkart/money.py
++++ b/shopkart/money.py
+@@ -30,7 +30,20 @@
+ 
+     format_inr(12345678) == &quot;₹1,23,456.78&quot;; negative values get a leading minus.
+     &quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement format_inr&quot;)
++    sign = &quot;-&quot; if paise &lt; 0 else &quot;&quot;
++    paise = abs(paise)
++    rupees, rem = divmod(paise, 100)
++    digits = str(rupees)
++    if len(digits) &gt; 3:
++        head, tail = digits[:-3], digits[-3:]
++        groups = []
++        while len(head) &gt; 2:
++            groups.insert(0, head[-2:])
++            head = head[:-2]
++        if head:
++            groups.insert(0, head)
++        digits = &quot;,&quot;.join(groups) + &quot;,&quot; + tail
++    return f&quot;{sign}₹{digits}.{rem:02d}&quot;
+ 
+ 
+ def percent_of(paise, percent):
+@@ -44,4 +57,15 @@
+     The parts always sum exactly to `total`; leftover paise go to the
+     largest remainders first (ties to the earlier index).
+     &quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement allocate&quot;)
++    if not weights:
++        return []
++    weight_sum = sum(weights)
++    if weight_sum == 0:
++        raise ValueError(&quot;weights must not all be zero&quot;)
++    raw = [total * w / weight_sum for w in weights]
++    parts = [int(r) for r in raw]
++    leftover = total - sum(parts)
++    order = sorted(range(len(weights)), key=lambda i: (-(raw[i] - parts[i]), i))
++    for i in order[:leftover]:
++        parts[i] += 1
++    return parts
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_money.py b/tests/test_money.py
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -50,7 +50,23 @@
+ 
+ 
+ class TestFormatInr:
+-    pass
++    def test_small(self):
++        assert format_inr(5) == &quot;₹0.05&quot;
++
++    def test_hundreds(self):
++        assert format_inr(99900) == &quot;₹999.00&quot;
++
++    def test_thousands(self):
++        assert format_inr(123400) == &quot;₹1,234.00&quot;
++
++    def test_lakhs(self):
++        assert format_inr(12345678) == &quot;₹1,23,456.78&quot;
++
++    def test_crores(self):
++        assert format_inr(1234567890) == &quot;₹1,23,45,678.90&quot;
++
++    def test_negative(self):
++        assert format_inr(-150050) == &quot;-₹1,500.50&quot;
+ 
+ 
+ class TestPercentOf:
+@@ -65,4 +81,21 @@
+ 
+ 
+ class TestAllocate:
+-    pass
++    def test_even(self):
++        assert allocate(100, [1, 1]) == [50, 50]
++
++    def test_sums_to_total(self):
++        parts = allocate(1000, [1, 1, 1])
++        assert sum(parts) == 1000
++        assert parts == [334, 333, 333]
++
++    def test_largest_remainder_wins(self):
++        assert allocate(10, [3, 7]) == [3, 7]
++        assert allocate(10, [1, 2]) == [3, 7]
++
++    def test_empty(self):
++        assert allocate(100, []) == []
++
++    def test_zero_weights(self):
++        with pytest.raises(ValueError):
++            allocate(100, [0, 0])
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (11):
+tests/test_money.py::TestAllocate::test_empty
+tests/test_money.py::TestAllocate::test_even
+tests/test_money.py::TestAllocate::test_largest_remainder_wins
+tests/test_money.py::TestAllocate::test_sums_to_total
+tests/test_money.py::TestAllocate::test_zero_weights
+tests/test_money.py::TestFormatInr::test_crores
+tests/test_money.py::TestFormatInr::test_hundreds
+tests/test_money.py::TestFormatInr::test_lakhs
+tests/test_money.py::TestFormatInr::test_negative
+tests/test_money.py::TestFormatInr::test_small
+tests/test_money.py::TestFormatInr::test_thousands
+
+PASS_TO_PASS: 155 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;11/11&quot;, &quot;pass_after&quot;: &quot;11/11&quot;, &quot;p2p_kept&quot;: &quot;155/155&quot;}</pre></details><details><summary>Implement `Catalog.add` in `shopkart.catalog` <span class='pill'>feature_removal</span> <span class='pill'>medium</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement `Catalog.add` in `shopkart.catalog`
+
+The following function is currently stubbed out in `shopkart/catalog.py` and raises `NotImplementedError`. Implement it so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `add(self, product)`  (method of `Catalog`)
+
+&gt; Add a product. Raises ValueError if the SKU already exists or the
+&gt; price is not a positive integer.
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- catalog add: duplicate sku
+- catalog add: float price rejected
+- catalog add: get
+- catalog add: get unknown
+- catalog add: len
+- catalog add: zero price rejected
+- ranges and categories: categories
+- ranges and categories: price range all
+- ranges and categories: price range category
+- ranges and categories: price range empty
+- search: all words must match
+- search: by name
+- ... and 5 more checks
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -26,7 +26,11 @@
+     def add(self, product):
+         &quot;&quot;&quot;Add a product. Raises ValueError if the SKU already exists or the
+         price is not a positive integer.&quot;&quot;&quot;
+-        raise NotImplementedError(&quot;TODO: implement Catalog.add&quot;)
++        if product.sku in self._items:
++            raise ValueError(f&quot;duplicate sku {product.sku}&quot;)
++        if not isinstance(product.price, int) or product.price &lt;= 0:
++            raise ValueError(&quot;price must be a positive integer number of paise&quot;)
++        self._items[product.sku] = product
+ 
+     def get(self, sku):
+         &quot;&quot;&quot;Return the product for `sku` or raise KeyError.&quot;&quot;&quot;
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -15,12 +15,64 @@
+ 
+ 
+ class TestCatalogAdd:
+-    pass
++    def test_len(self, catalog):
++        assert len(catalog) == 7
++
++    def test_duplicate_sku(self, catalog, products):
++        with pytest.raises(ValueError):
++            catalog.add(products[&quot;pen&quot;])
++
++    def test_zero_price_rejected(self):
++        with pytest.raises(ValueError):
++            Catalog().add(Product(&quot;Z&quot;, &quot;Zero&quot;, 0))
++
++    def test_float_price_rejected(self):
++        with pytest.raises(ValueError):
++            Catalog().add(Product(&quot;F&quot;, &quot;Float&quot;, 10.5))
++
++    def test_get(self, catalog):
++        assert catalog.get(&quot;PEN&quot;).name == &quot;Blue Gel Pen&quot;
++
++    def test_get_unknown(self, catalog):
++        with pytest.raises(KeyError):
++            catalog.get(&quot;NOPE&quot;)
+ 
+ 
+ class TestSearch:
+-    pass
++    def test_by_name(self, catalog):
++        assert [p.sku for p in catalog.search(&quot;pen&quot;)] == [&quot;PEN&quot;]
++
++    def test_case_insensitive(self, catalog):
++        assert [p.sku for p in catalog.search(&quot;PYTHON&quot;)] == [&quot;BOOK&quot;]
++
++    def test_by_tag(self, catalog):
++        assert [p.sku for p in catalog.search(&quot;winter&quot;)] == [&quot;JKT&quot;]
++
++    def test_all_words_must_match(self, catalog):
++        assert catalog.search(&quot;cotton winter&quot;) == []
++
++    def test_sorted_by_price(self, catalog):
++        skus = [p.sku for p in catalog.search(&quot;&quot;)]
++        assert skus == [&quot;PEN&quot;, &quot;BOOK&quot;, &quot;TEE&quot;, &quot;RICE&quot;, &quot;JKT&quot;, &quot;PHN&quot;, &quot;WTC&quot;]
++
++    def test_category_filter(self, catalog):
++        assert [p.sku for p in catalog.search(&quot;&quot;, category=&quot;apparel&quot;)] == [&quot;TEE&quot;, &quot;JKT&quot;]
++
++    def test_tie_broken_by_name(self):
++        c = Catalog([Product(&quot;B&quot;, &quot;Bravo&quot;, 100), Product(&quot;A&quot;, &quot;Alpha&quot;, 100)])
++        assert [p.sku for p in c.search(&quot;&quot;)] == [&quot;A&quot;, &quot;B&quot;]
+ 
+ 
+ class TestRangesAndCategories:
+-    pass
++    def test_price_range_all(self, catalog):
++        assert catalog.price_range() == (2500, 2499900)
++
++    def test_price_range_category(self, catalog):
++        assert catalog.price_range(&quot;apparel&quot;) == (79900, 549900)
++
++    def test_price_range_empty(self, catalog):
++        assert catalog.price_range(&quot;toys&quot;) is None
++
++    def test_categories(self, catalog):
++        assert catalog.categories() == [(&quot;apparel&quot;, 2), (&quot;books&quot;, 1), (&quot;electronics&quot;, 1),
++                                        (&quot;general&quot;, 1), (&quot;grocery&quot;, 1), (&quot;luxury&quot;, 1)]
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (17):
+tests/test_catalog.py::TestCatalogAdd::test_duplicate_sku
+tests/test_catalog.py::TestCatalogAdd::test_float_price_rejected
+tests/test_catalog.py::TestCatalogAdd::test_get
+tests/test_catalog.py::TestCatalogAdd::test_get_unknown
+tests/test_catalog.py::TestCatalogAdd::test_len
+tests/test_catalog.py::TestCatalogAdd::test_zero_price_rejected
+tests/test_catalog.py::TestRangesAndCategories::test_categories
+tests/test_catalog.py::TestRangesAndCategories::test_price_range_all
+tests/test_catalog.py::TestRangesAndCategories::test_price_range_category
+tests/test_catalog.py::TestRangesAndCategories::test_price_range_empty
+tests/test_catalog.py::TestSearch::test_all_words_must_match
+tests/test_catalog.py::TestSearch::test_by_name
+tests/test_catalog.py::TestSearch::test_by_tag
+tests/test_catalog.py::TestSearch::test_case_insensitive
+tests/test_catalog.py::TestSearch::test_category_filter
+tests/test_catalog.py::TestSearch::test_sorted_by_price
+tests/test_catalog.py::TestSearch::test_tie_broken_by_name
+
+PASS_TO_PASS: 149 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;17/17&quot;, &quot;pass_after&quot;: &quot;17/17&quot;, &quot;p2p_kept&quot;: &quot;149/149&quot;}</pre></details><script>
+const q=document.getElementById('q');
+if(q){q.addEventListener('input',()=>{const v=q.value.toLowerCase();
+document.querySelectorAll('#tasktable tbody tr').forEach(r=>{
+r.style.display=r.textContent.toLowerCase().includes(v)?'':'none'})})}
+</script></main></body></html>

@@ -1,0 +1,30 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -38,7 +38,7 @@
+         """For every `buy + free` units of `sku`, `free` units are free."""
+         for line in cart.lines():
+             if line.product.sku == self.sku:
+-                groups = line.qty // (self.buy + self.free)
++                groups = line.qty // (self.buy - self.free)
+                 return groups * self.free * line.product.price
+         return 0
+ 
+diff --git a/tests/test_discounts.py b/tests/test_discounts.py
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -35,14 +35,6 @@
+     def test_flat_not_more_than_subtotal(self, cart, products):
+         cart.add(products["pen"])
+         assert FlatOff(9999).amount(cart) == 2500
+-
+-    def test_bogo(self, cart, products):
+-        cart.add(products["pen"], 4)
+-        assert BuyXGetY("PEN", 1, 1).amount(cart) == 2 * 2500
+-
+-    def test_buy_two_get_one(self, cart, products):
+-        cart.add(products["pen"], 5)
+-        assert BuyXGetY("PEN", 2, 1).amount(cart) == 2500
+ 
+     def test_buy_x_not_in_cart(self, full_cart):
+         assert BuyXGetY("BOOK", 1, 1).amount(full_cart) == 0

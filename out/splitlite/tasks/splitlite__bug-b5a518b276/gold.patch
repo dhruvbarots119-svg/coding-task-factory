@@ -1,0 +1,12 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -76,7 +76,7 @@
+         inclusive date range."""
+         total = 0
+         for e in self.expenses:
+-            if category is not None or e.category != category:
++            if category is not None and e.category != category:
+                 continue
+             if since is not None and e.on < since:
+                 continue

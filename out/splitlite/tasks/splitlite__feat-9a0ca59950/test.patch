@@ -1,0 +1,51 @@
+diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -88,12 +88,47 @@
+     assert sum(split_equal(amount, people).values()) == amount
+ 
+ 
++def test_simplify_two_people():
++    assert simplify_debts({"a": 500, "b": -500}) == [("b", "a", 500)]
+ 
+ 
++def test_simplify_three_people():
++    plan = simplify_debts({"a": 1000, "b": -600, "c": -400})
++    assert plan == [("b", "a", 600), ("c", "a", 400)]
+ 
+ 
++def test_simplify_chain():
++    plan = simplify_debts({"a": -300, "b": 100, "c": 200})
++    assert plan == [("a", "c", 200), ("a", "b", 100)]
+ 
+ 
++def test_simplify_tie_break_by_name():
++    plan = simplify_debts({"zed": -100, "amy": -100, "bob": 200})
++    assert plan == [("amy", "bob", 100), ("zed", "bob", 100)]
++
++
++def test_simplify_settled():
++    assert simplify_debts({"a": 0, "b": 0}) == []
++
++
++def test_simplify_unbalanced():
++    with pytest.raises(ValueError):
++        simplify_debts({"a": 10, "b": -5})
++
++
++def test_settle_plan_from_ledger():
++    lg = Ledger(["asha", "ravi"])
++    lg.add_expense(Expense("cab", 600, "asha", {"asha": 300, "ravi": 300}))
++    assert settle_plan(lg) == [("ravi", "asha", 300)]
++
++
++def test_settle_plan_drops_small_amounts():
++    lg = Ledger(["a", "b", "c"])
++    lg.add_expense(Expense("tea", 1001, "a", split_equal(1001, ["a", "b", "c"])))
++    lg.add_expense(Expense("x", 3, "b", {"a": 1, "b": 1, "c": 1}))
++    plan = settle_plan(lg, min_amount=5)
++    assert all(amt >= 5 for _, _, amt in plan)
++    assert settle_plan(lg, min_amount=0) != plan or len(plan) == 2
+ 
+ 
+ def test_describe():

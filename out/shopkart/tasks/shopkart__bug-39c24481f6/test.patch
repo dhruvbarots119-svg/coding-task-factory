@@ -1,0 +1,12 @@
+diff --git a/tests/test_catalog.py b/tests/test_catalog.py
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -4,6 +4,8 @@
+ 
+ 
+ class TestProduct:
++    def test_heavy_at_five_kg(self, products):
++        assert products["rice"].is_heavy()
+ 
+     def test_not_heavy(self, products):
+         assert not products["pen"].is_heavy()

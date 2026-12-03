@@ -1,0 +1,26 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -17,11 +17,20 @@
+ 
+ class Ledger:
+     def __init__(self, members=()):
+-        raise NotImplementedError("TODO: implement Ledger.__init__")
++        self.members = []
++        self.expenses = []
++        self.payments = []           # (from, to, amount)
++        for m in members:
++            self.add_member(m)
+ 
+     def add_member(self, name):
+         """Names are stored lowercase and must be unique."""
+-        raise NotImplementedError("TODO: implement Ledger.add_member")
++        name = name.strip().lower()
++        if not name:
++            raise ValueError("empty name")
++        if name in self.members:
++            raise ValueError(f"{name} already in group")
++        self.members.append(name)
+ 
+     def _require(self, name):
+         if name not in self.members:

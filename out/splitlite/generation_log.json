@@ -1,0 +1,58 @@
+{
+  "target": "splitlite",
+  "commit": "content-5b9175c198da",
+  "seed": 42,
+  "requested": 40,
+  "produced": 40,
+  "candidates_total": 219,
+  "candidates_by_strategy": {
+    "feature_removal": 58,
+    "bug_injection": 161
+  },
+  "candidates_examined": 166,
+  "rejections": {
+    "no_failing_test": 7,
+    "diversity_cap": 119
+  },
+  "repeats": 3,
+  "seconds": 108.4,
+  "baseline_tests": 95,
+  "test_gaps": [
+    {
+      "function": "splitlite/parse.py::parse_expense",
+      "change": "boundary:>->>=",
+      "line": 36
+    },
+    {
+      "function": "splitlite/settle.py::simplify_debts",
+      "change": "const:0->1",
+      "line": 22
+    },
+    {
+      "function": "splitlite/ledger.py::Ledger.top_categories",
+      "change": "const:0->1",
+      "line": 102
+    },
+    {
+      "function": "splitlite/settle.py::simplify_debts",
+      "change": "logic:and->or",
+      "line": 13
+    },
+    {
+      "function": "splitlite/budget.py::Budget.__init__",
+      "change": "const:0->1",
+      "line": 15
+    },
+    {
+      "function": "splitlite/settle.py::describe",
+      "change": "const:100->99",
+      "line": 33
+    },
+    {
+      "function": "splitlite/settle.py::settle_plan",
+      "change": "boundary:>=->>",
+      "line": 30
+    }
+  ],
+  "tasks_sha256": "ae78d597e5cc9d9540f9d073765c2d8096622d1892dff3daef991c4ff84da4a5"
+}

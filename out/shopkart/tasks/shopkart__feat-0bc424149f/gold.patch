@@ -1,0 +1,14 @@
+diff --git a/shopkart/shipping.py b/shopkart/shipping.py
+--- a/shopkart/shipping.py
++++ b/shopkart/shipping.py
+@@ -36,4 +36,9 @@
+ def delivery_days(pincode, express=False):
+     """Metro pincodes: 2 days (1 with express). Other serviceable: 5 days
+     (3 with express). Raises ValueError if not serviceable."""
+-    raise NotImplementedError("TODO: implement delivery_days")
++    if not is_serviceable(pincode):
++        raise ValueError(f"pincode {pincode} not serviceable")
++    metro = pincode.startswith(METRO_PREFIXES)
++    if express:
++        return 1 if metro else 3
++    return 2 if metro else 5

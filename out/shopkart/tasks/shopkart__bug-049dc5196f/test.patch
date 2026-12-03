@@ -1,0 +1,24 @@
+diff --git a/tests/test_tax_shipping.py b/tests/test_tax_shipping.py
+--- a/tests/test_tax_shipping.py
++++ b/tests/test_tax_shipping.py
+@@ -57,11 +57,20 @@
+     def test_weight_fee_light(self):
+         assert weight_fee(1000) == 0
+ 
++    def test_weight_fee_started_kg(self):
++        assert weight_fee(1001) == 1500
++
++    def test_weight_fee_multiple(self):
++        assert weight_fee(3500) == 3 * 1500
++
+     def test_below_threshold(self):
+         assert shipping_cost(49899, 500) == 4000
+ 
+     def test_at_threshold_free(self):
+         assert shipping_cost(49900, 500) == 0
++
++    def test_free_but_heavy(self):
++        assert shipping_cost(100000, 2500) == 3000
+ 
+     def test_express(self):
+         assert shipping_cost(100000, 500, express=True) == 4000 + 9900

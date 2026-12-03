@@ -1,0 +1,12 @@
+diff --git a/shopkart/inventory.py b/shopkart/inventory.py
+--- a/shopkart/inventory.py
++++ b/shopkart/inventory.py
+@@ -32,7 +32,7 @@
+         avail = self.available(sku)
+         if qty > avail:
+             raise OutOfStock(sku, qty, avail)
+-        self._reserved[sku] = self._reserved.get(sku, 0) - qty
++        self._reserved[sku] = self._reserved.get(sku, 0) + qty
+ 
+     def reserve_cart(self, cart):
+         """Reserve every line of the cart atomically: if any line is short,

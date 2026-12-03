@@ -1,0 +1,48 @@
+diff --git a/shopkart/loyalty.py b/shopkart/loyalty.py
+--- a/shopkart/loyalty.py
++++ b/shopkart/loyalty.py
+@@ -9,18 +9,13 @@
+ def tier_for(lifetime_spend):
+     """Tier for a lifetime spend in paise: the highest tier whose threshold is
+     at or below the spend."""
+-    tier = TIERS[0][1]
+-    for threshold, name in TIERS:
+-        if lifetime_spend >= threshold:
+-            tier = name
+-    return tier
++    raise NotImplementedError("TODO: implement tier_for")
+ 
+ 
+ def points_for(order_total, lifetime_spend):
+     """1 base point per full ₹100 spent, times the tier multiplier, rounded
+     down to a whole number of points."""
+-    base = order_total // 10000
+-    return int(base * MULTIPLIER[tier_for(lifetime_spend)])
++    raise NotImplementedError("TODO: implement points_for")
+ 
+ 
+ def redeem_points(points, order_total):
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -163,20 +163,6 @@
+ 
+ 
+ class TestLoyalty:
+-    @pytest.mark.parametrize("spend,tier", [(0, "bronze"), (499999, "bronze"),
+-                                            (500000, "silver"), (2000000, "gold"),
+-                                            (9999999, "platinum")])
+-    def test_tiers(self, spend, tier):
+-        assert tier_for(spend) == tier
+-
+-    def test_points_bronze(self):
+-        assert points_for(99999, 0) == 9
+-
+-    def test_points_gold(self):
+-        assert points_for(100000, 2000000) == 15
+-
+-    def test_points_silver_rounds_down(self):
+-        assert points_for(30000, 500000) == 3
+ 
+     def test_redeem_under_cap(self):
+         assert redeem_points(100, 100000) == (100, 2500)

@@ -1,0 +1,37 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -61,7 +61,7 @@
+         if cart.subtotal() < self.min_subtotal:
+             return False
+         if self.category is not None:
+-            return any(l.product.category == self.category for l in cart.lines())
++            return any(l.product.category != self.category for l in cart.lines())
+         return True
+ 
+     def discount(self, cart, today=None):
+diff --git a/tests/test_discounts.py b/tests/test_discounts.py
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -69,13 +69,6 @@
+     def test_category_present(self, full_cart):
+         assert Coupon("APP", FlatOff(100), category="apparel").is_valid(full_cart, TODAY)
+ 
+-    def test_category_missing(self, full_cart):
+-        assert not Coupon("BK", FlatOff(100), category="books").is_valid(full_cart, TODAY)
+-
+-    def test_invalid_coupon_gives_zero(self, full_cart):
+-        c = Coupon("BK", FlatOff(100), category="books")
+-        assert c.discount(full_cart, TODAY) == 0
+-
+ 
+ class TestNormalize:
+     def test_normalize(self):
+@@ -129,7 +122,3 @@
+     def test_tie_alphabetical(self, full_cart):
+         coupons = [Coupon("ZED", FlatOff(1000)), Coupon("ABC", FlatOff(1000))]
+         assert best_coupon(full_cart, coupons, TODAY) == "ABC"
+-
+-    def test_none_valid(self, full_cart):
+-        coupons = [Coupon("BK", FlatOff(1000), category="books")]
+-        assert best_coupon(full_cart, coupons, TODAY) is None

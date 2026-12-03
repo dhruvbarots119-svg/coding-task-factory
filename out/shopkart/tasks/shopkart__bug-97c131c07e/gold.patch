@@ -1,0 +1,12 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -38,7 +38,7 @@
+         """For every `buy + free` units of `sku`, `free` units are free."""
+         for line in cart.lines():
+             if line.product.sku == self.sku:
+-                groups = line.qty // (self.buy - self.free)
++                groups = line.qty // (self.buy + self.free)
+                 return groups * self.free * line.product.price
+         return 0
+ 

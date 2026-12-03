@@ -1,0 +1,38 @@
+diff --git a/splitlite/budget.py b/splitlite/budget.py
+--- a/splitlite/budget.py
++++ b/splitlite/budget.py
+@@ -17,13 +17,21 @@
+         self.limits = dict(limits)
+ 
+     def spent(self, ledger, category, month):
+-        raise NotImplementedError("TODO: implement Budget.spent")
++        return sum(e.amount for e in ledger.expenses
++                   if e.category == category and month_key(e.on) == month)
+ 
+     def status(self, ledger, category, month):
+         """'ok' below WARN_AT % of the limit, 'warning' from WARN_AT % up to
+         and including 100 %, 'over' above the limit, 'untracked' if the
+         category has no limit."""
+-        raise NotImplementedError("TODO: implement Budget.status")
++        if category not in self.limits:
++            return "untracked"
++        pct = self.spent(ledger, category, month) * 100 / self.limits[category]
++        if pct > 100:
++            return "over"
++        if pct >= self.WARN_AT:
++            return "warning"
++        return "ok"
+ 
+     def remaining(self, ledger, category, month):
+         """Limit minus spent, never below zero."""
+@@ -31,4 +39,9 @@
+ 
+     def alerts(self, ledger, month):
+         """Sorted list of (category, status) for categories not 'ok'."""
+-        raise NotImplementedError("TODO: implement Budget.alerts")
++        out = []
++        for cat in sorted(self.limits):
++            st = self.status(ledger, cat, month)
++            if st != "ok":
++                out.append((cat, st))
++        return out

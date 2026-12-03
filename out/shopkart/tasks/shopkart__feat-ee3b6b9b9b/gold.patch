@@ -1,0 +1,12 @@
+diff --git a/shopkart/loyalty.py b/shopkart/loyalty.py
+--- a/shopkart/loyalty.py
++++ b/shopkart/loyalty.py
+@@ -29,4 +29,7 @@
+     At most MAX_REDEEM_PERCENT % of the order total can be paid with points.
+     Returns (points_used, discount_paise).
+     """
+-    raise NotImplementedError("TODO: implement redeem_points")
++    cap = order_total * MAX_REDEEM_PERCENT // 100
++    usable_value = min(points * POINT_VALUE, cap)
++    used = usable_value // POINT_VALUE
++    return used, used * POINT_VALUE

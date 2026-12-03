@@ -1,0 +1,34 @@
+diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -141,6 +141,30 @@
+     def test_month_key(self):
+         assert month_key(date(2026, 3, 9)) == "2026-03"
+ 
++    def test_status_ok(self, ledger):
++        assert Budget({"food": 10000}).status(ledger, "food", "2026-11") == "ok"
++
++    def test_status_warning_at_80(self, ledger):
++        assert Budget({"food": 1875}).status(ledger, "food", "2026-11") == "warning"
++
++    def test_status_warning_at_limit(self, ledger):
++        assert Budget({"food": 1500}).status(ledger, "food", "2026-11") == "warning"
++
++    def test_status_over(self, ledger):
++        assert Budget({"food": 1499}).status(ledger, "food", "2026-11") == "over"
++
++    def test_untracked(self, ledger):
++        assert Budget({"food": 100}).status(ledger, "travel", "2026-11") == "untracked"
++
++    def test_remaining(self, ledger):
++        b = Budget({"food": 2000, "travel": 500})
++        assert b.remaining(ledger, "food", "2026-11") == 500
++        assert b.remaining(ledger, "travel", "2026-11") == 0
++
++    def test_alerts(self, ledger):
++        b = Budget({"food": 2000, "travel": 500, "rent": 100})
++        assert b.alerts(ledger, "2026-11") == [("travel", "over")]
++
+     def test_invalid_limit(self):
+         with pytest.raises(ValueError):
+             Budget({"food": 0})

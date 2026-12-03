@@ -1,0 +1,10 @@
+diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -130,3 +130,6 @@
+     assert all(amt >= 5 for _, _, amt in plan)
+     assert settle_plan(lg, min_amount=0) != plan or len(plan) == 2
+ 
++
++def test_describe():
++    assert describe([("bob", "alice", 1250)]) == ["bob pays alice ₹12.50"]

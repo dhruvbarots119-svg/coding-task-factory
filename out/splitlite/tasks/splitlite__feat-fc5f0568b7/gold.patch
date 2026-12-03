@@ -1,0 +1,16 @@
+diff --git a/splitlite/split.py b/splitlite/split.py
+--- a/splitlite/split.py
++++ b/splitlite/split.py
+@@ -11,7 +11,11 @@
+ 
+ def split_equal(amount, people):
+     """Split evenly. Leftover paise go one each to the first people in order."""
+-    raise NotImplementedError("TODO: implement split_equal")
++    _check_people(people)
++    if amount < 0:
++        raise ValueError("amount must be non-negative")
++    base, extra = divmod(amount, len(people))
++    return {p: base + (1 if i < extra else 0) for i, p in enumerate(people)}
+ 
+ 
+ def split_exact(amount, parts):

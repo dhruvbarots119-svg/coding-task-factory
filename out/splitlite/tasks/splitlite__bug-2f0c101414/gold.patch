@@ -1,0 +1,12 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -26,7 +26,7 @@
+     def add_member(self, name):
+         """Names are stored lowercase and must be unique."""
+         name = name.strip().lower()
+-        if name:
++        if not name:
+             raise ValueError("empty name")
+         if name in self.members:
+             raise ValueError(f"{name} already in group")

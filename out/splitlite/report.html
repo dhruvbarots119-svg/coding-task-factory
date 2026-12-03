@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coding Task Factory report - splitlite</title><style>
+.viz-root{color-scheme:light;--surface-1:#fff;--surface-2:#f6f6f4;--border:#e3e3df;
+--text-primary:#191919;--text-secondary:#666;--series-1:#257de0;--good:#008a17;--bad:#ec4647;
+font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--surface-1);
+color:var(--text-primary);max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{
+color-scheme:dark;--surface-1:#191919;--surface-2:#222;--border:#333;--text-primary:#efefef;
+--text-secondary:#9c9c9c;--series-1:#338ced;--good:#0aac23;--bad:#eb6263}}
+body{margin:0;background:var(--surface-1)}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:40px 0 12px;padding-top:8px;
+border-top:1px solid var(--border)}h3{font-size:15px;margin:0 0 10px}
+.sub{color:var(--text-secondary);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--surface-2);border-radius:10px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--text-secondary);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.chart{background:var(--surface-2);border-radius:10px;padding:16px}
+.row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:8px;
+margin:5px 0;font-size:13px;position:relative}
+.row .lab{color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .track{height:14px}
+.row .bar{height:14px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.row .num{font-variant-numeric:tabular-nums;text-align:right}
+.row:hover .bar{filter:brightness(1.15)}
+.row .tip{display:none;position:absolute;left:160px;top:-30px;background:var(--text-primary);
+color:var(--surface-1);padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:2}
+.row:hover .tip{display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--text-secondary);font-weight:600}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+pre{background:var(--surface-2);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;
+white-space:pre-wrap}
+details{background:var(--surface-2);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--border);
+font-size:12px;color:var(--text-secondary)}
+input{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);
+color:var(--text-primary);width:260px;margin-bottom:8px}
+</style></head><body><main class="viz-root"><h1>Coding Task Factory - run report</h1><p class="sub">Target <b>splitlite</b> @ <code>content-5b9175c198da</code> · seed 42 · 95 tests in target suite · generated in 108.4 s</p><div class="tiles"><div class="tile"><div class="v">40</div><div class="l">validated tasks</div></div><div class="tile"><div class="v">27</div><div class="l">distinct functions targeted</div></div><div class="tile"><div class="v">6</div><div class="l">modules covered</div></div><div class="tile"><div class="v">40/40</div><div class="l">stable across 3 repeated runs</div></div><div class="tile"><div class="v">40/40</div><div class="l">solver&#x27;s visible suite is green (no answer leak)</div></div><div class="tile"><div class="v">100%</div><div class="l">reference solutions pass (oracle)</div></div><div class="tile"><div class="v">0%</div><div class="l">unchanged code passes (null) - must be 0</div></div></div><h2>What was generated</h2><div class='grid'><div class="chart"><h3>Tasks by strategy</h3><div class="row"><span class="lab" title="bug_injection">bug_injection</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">20</span><span class="tip">bug_injection: 20 tasks</span></div><div class="row"><span class="lab" title="feature_removal">feature_removal</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">20</span><span class="tip">feature_removal: 20 tasks</span></div></div><div class="chart"><h3>Tasks by type (bug family / feature size)</h3><div class="row"><span class="lab" title="single">single</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">10</span><span class="tip">single: 10 tasks</span></div><div class="row"><span class="lab" title="multi-2">multi-2</span><span class="track"><div class="bar" style="width:60.0%"></div></span><span class="num">6</span><span class="tip">multi-2: 6 tasks</span></div><div class="row"><span class="lab" title="arith">arith</span><span class="track"><div class="bar" style="width:50.0%"></div></span><span class="num">5</span><span class="tip">arith: 5 tasks</span></div><div class="row"><span class="lab" title="negate">negate</span><span class="track"><div class="bar" style="width:50.0%"></div></span><span class="num">5</span><span class="tip">negate: 5 tasks</span></div><div class="row"><span class="lab" title="multi-3">multi-3</span><span class="track"><div class="bar" style="width:40.0%"></div></span><span class="num">4</span><span class="tip">multi-3: 4 tasks</span></div><div class="row"><span class="lab" title="logic">logic</span><span class="track"><div class="bar" style="width:30.0%"></div></span><span class="num">3</span><span class="tip">logic: 3 tasks</span></div><div class="row"><span class="lab" title="not">not</span><span class="track"><div class="bar" style="width:30.0%"></div></span><span class="num">3</span><span class="tip">not: 3 tasks</span></div><div class="row"><span class="lab" title="boundary">boundary</span><span class="track"><div class="bar" style="width:20.0%"></div></span><span class="num">2</span><span class="tip">boundary: 2 tasks</span></div><div class="row"><span class="lab" title="const">const</span><span class="track"><div class="bar" style="width:10.0%"></div></span><span class="num">1</span><span class="tip">const: 1 tasks</span></div><div class="row"><span class="lab" title="minmax">minmax</span><span class="track"><div class="bar" style="width:10.0%"></div></span><span class="num">1</span><span class="tip">minmax: 1 tasks</span></div></div><div class="chart"><h3>Tasks by difficulty tier</h3><div class="row"><span class="lab" title="easy">easy</span><span class="track"><div class="bar" style="width:27.8%"></div></span><span class="num">5</span><span class="tip">easy: 5 tasks</span></div><div class="row"><span class="lab" title="medium">medium</span><span class="track"><div class="bar" style="width:94.4%"></div></span><span class="num">17</span><span class="tip">medium: 17 tasks</span></div><div class="row"><span class="lab" title="hard">hard</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">18</span><span class="tip">hard: 18 tasks</span></div></div><div class="chart"><h3>Tasks by module</h3><div class="row"><span class="lab" title="splitlite/ledger.py">splitlite/ledger.py</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">15</span><span class="tip">splitlite/ledger.py: 15 tasks</span></div><div class="row"><span class="lab" title="splitlite/budget.py">splitlite/budget.py</span><span class="track"><div class="bar" style="width:46.7%"></div></span><span class="num">7</span><span class="tip">splitlite/budget.py: 7 tasks</span></div><div class="row"><span class="lab" title="splitlite/split.py">splitlite/split.py</span><span class="track"><div class="bar" style="width:46.7%"></div></span><span class="num">7</span><span class="tip">splitlite/split.py: 7 tasks</span></div><div class="row"><span class="lab" title="splitlite/parse.py">splitlite/parse.py</span><span class="track"><div class="bar" style="width:26.7%"></div></span><span class="num">4</span><span class="tip">splitlite/parse.py: 4 tasks</span></div><div class="row"><span class="lab" title="splitlite/settle.py">splitlite/settle.py</span><span class="track"><div class="bar" style="width:26.7%"></div></span><span class="num">4</span><span class="tip">splitlite/settle.py: 4 tasks</span></div><div class="row"><span class="lab" title="splitlite/recurring.py">splitlite/recurring.py</span><span class="track"><div class="bar" style="width:20.0%"></div></span><span class="num">3</span><span class="tip">splitlite/recurring.py: 3 tasks</span></div></div><div class="chart"><h3>Bug reports by disclosure level</h3><div class="row"><span class="lab" title="pinpointed">pinpointed</span><span class="track"><div class="bar" style="width:75.0%"></div></span><span class="num">6</span><span class="tip">pinpointed: 6 tasks</span></div><div class="row"><span class="lab" title="module">module</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">8</span><span class="tip">module: 8 tasks</span></div><div class="row"><span class="lab" title="symptom">symptom</span><span class="track"><div class="bar" style="width:75.0%"></div></span><span class="num">6</span><span class="tip">symptom: 6 tasks</span></div></div><div class="chart"><h3>Hidden failing tests per task (FAIL_TO_PASS)</h3><div class="row"><span class="lab" title="1">1</span><span class="track"><div class="bar" style="width:37.5%"></div></span><span class="num">6</span><span class="tip">1: 6 tasks</span></div><div class="row"><span class="lab" title="2-3">2-3</span><span class="track"><div class="bar" style="width:37.5%"></div></span><span class="num">6</span><span class="tip">2-3: 6 tasks</span></div><div class="row"><span class="lab" title="4-10">4-10</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">16</span><span class="tip">4-10: 16 tasks</span></div><div class="row"><span class="lab" title="11+">11+</span><span class="track"><div class="bar" style="width:75.0%"></div></span><span class="num">12</span><span class="tip">11+: 12 tasks</span></div></div></div><h2>Validation funnel</h2><p class='sub'>Every candidate runs the full test suite in a throw-away sandbox. Survivors are rebuilt from their exported patch files alone and re-run 3× to prove the contract and catch flakiness.</p><div class='grid'><div class="chart"><h3>Funnel</h3><div class="row"><span class="lab" title="candidates proposed">candidates proposed</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">219</span><span class="tip">candidates proposed: 219 candidates</span></div><div class="row"><span class="lab" title="candidates examined">candidates examined</span><span class="track"><div class="bar" style="width:75.8%"></div></span><span class="num">166</span><span class="tip">candidates examined: 166 candidates</span></div><div class="row"><span class="lab" title="accepted as tasks">accepted as tasks</span><span class="track"><div class="bar" style="width:18.3%"></div></span><span class="num">40</span><span class="tip">accepted as tasks: 40 candidates</span></div></div><div class="chart"><h3>Rejection reasons</h3><div class="row"><span class="lab" title="diversity_cap">diversity_cap</span><span class="track"><div class="bar" style="width:100.0%"></div></span><span class="num">119</span><span class="tip">diversity_cap: 119 candidates</span></div><div class="row"><span class="lab" title="no_failing_test">no_failing_test</span><span class="track"><div class="bar" style="width:5.9%"></div></span><span class="num">7</span><span class="tip">no_failing_test: 7 candidates</span></div></div></div><h2>Bonus: gaps found in the target's test suite</h2><p class='sub'>These injected bugs were not caught by any existing test, so they could not become tasks. Each one is a concrete place where the project's tests should be strengthened.</p><table><thead><tr><th>Function</th><th>Line</th><th>Undetected change</th></tr></thead><tbody><tr><td><code>splitlite/parse.py::parse_expense</code></td><td>36</td><td><code>boundary:&gt;-&gt;&gt;=</code></td></tr><tr><td><code>splitlite/settle.py::simplify_debts</code></td><td>22</td><td><code>const:0-&gt;1</code></td></tr><tr><td><code>splitlite/ledger.py::Ledger.top_categories</code></td><td>102</td><td><code>const:0-&gt;1</code></td></tr><tr><td><code>splitlite/settle.py::simplify_debts</code></td><td>13</td><td><code>logic:and-&gt;or</code></td></tr><tr><td><code>splitlite/budget.py::Budget.__init__</code></td><td>15</td><td><code>const:0-&gt;1</code></td></tr><tr><td><code>splitlite/settle.py::describe</code></td><td>33</td><td><code>const:100-&gt;99</code></td></tr><tr><td><code>splitlite/settle.py::settle_plan</code></td><td>30</td><td><code>boundary:&gt;=-&gt;&gt;</code></td></tr></tbody></table><h2>Solver evaluation</h2><table><thead><tr><th>Solver</th><th>Slice</th><th class='n'>Resolved</th><th class='n'>Total</th><th class='n'>Rate</th></tr></thead><tbody><tr><td>null</td><td>all</td><td class='n'>0</td><td class='n'>40</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:easy</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:hard</td><td class='n'>0</td><td class='n'>18</td><td class='n'>0%</td></tr><tr><td>null</td><td>difficulty:medium</td><td class='n'>0</td><td class='n'>17</td><td class='n'>0%</td></tr><tr><td>null</td><td>strategy:bug_injection</td><td class='n'>0</td><td class='n'>20</td><td class='n'>0%</td></tr><tr><td>null</td><td>strategy:feature_removal</td><td class='n'>0</td><td class='n'>20</td><td class='n'>0%</td></tr><tr><td>oracle</td><td>all</td><td class='n'>40</td><td class='n'>40</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:easy</td><td class='n'>5</td><td class='n'>5</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:hard</td><td class='n'>18</td><td class='n'>18</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>difficulty:medium</td><td class='n'>17</td><td class='n'>17</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>strategy:bug_injection</td><td class='n'>20</td><td class='n'>20</td><td class='n'>100%</td></tr><tr><td>oracle</td><td>strategy:feature_removal</td><td class='n'>20</td><td class='n'>20</td><td class='n'>100%</td></tr></tbody></table><h2>All tasks</h2><input id='q' placeholder='Filter tasks…'><table id='tasktable'><thead><tr><th>Task</th><th>Title</th><th>Type</th><th>Difficulty</th><th class='n'>F2P</th><th class='n'>P2P</th><th class='n'>Gold +/-</th></tr></thead><tbody><tr><td><code>splitlite__bug-8ee9eb7f27</code></td><td>Bug report: &quot;parse: alone&quot; no longer works</td><td>logic:or-&gt;and</td><td>hard (3.75)</td><td class='n'>11</td><td class='n'>84</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-fc5f0568b7</code></td><td>Implement `split_equal` in `splitlite.split`</td><td>single</td><td>medium (2.68)</td><td class='n'>11</td><td class='n'>84</td><td class='n'>+5/-1</td></tr><tr><td><code>splitlite__bug-2438dee5ba</code></td><td>Bug in parse: &quot;parse: expense&quot; fails</td><td>arith:*-&gt;//</td><td>easy (1.05)</td><td class='n'>6</td><td class='n'>89</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-2568f43eb0</code></td><td>Implement 3 missing pieces of `splitlite.split`: `split_exact`, `split_shares`, `split_percent`</td><td>multi-3</td><td>hard (8.28)</td><td class='n'>10</td><td class='n'>85</td><td class='n'>+22/-3</td></tr><tr><td><code>splitlite__feat-40f3acbac3</code></td><td>Implement 2 missing pieces of `Ledger`: `Ledger.add_expense`, `Ledger.record_payment`</td><td>multi-2</td><td>hard (5.97)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+16/-2</td></tr><tr><td><code>splitlite__bug-b5a518b276</code></td><td>Bug in ledger: &quot;reports: total&quot; fails</td><td>logic:and-&gt;or</td><td>hard (3.7)</td><td class='n'>4</td><td class='n'>91</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-0fe6640d23</code></td><td>Implement `Ledger.add_expense` in `splitlite.ledger`</td><td>single</td><td>hard (3.58)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+9/-1</td></tr><tr><td><code>splitlite__bug-d5c49a8651</code></td><td>Bug report: &quot;reports: top categories k&quot; no longer works</td><td>arith:+-&gt;-</td><td>medium (3.4)</td><td class='n'>2</td><td class='n'>93</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-eecff0d74d</code></td><td>Implement `add_months` in `splitlite.recurring`</td><td>single</td><td>easy (1.75)</td><td class='n'>7</td><td class='n'>88</td><td class='n'>+5/-1</td></tr><tr><td><code>splitlite__bug-2f0c101414</code></td><td>Bug in ledger: &quot;reports: total&quot; fails</td><td>not:drop</td><td>medium (2.25)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-14c0141d06</code></td><td>Implement `Budget.__init__` in `splitlite.budget`</td><td>single</td><td>medium (2.18)</td><td class='n'>8</td><td class='n'>87</td><td class='n'>+4/-1</td></tr><tr><td><code>splitlite__bug-cc055d9c41</code></td><td>Bug in parse: &quot;parse: alone&quot; fails</td><td>negate:not in-&gt;in</td><td>medium (2.7)</td><td class='n'>4</td><td class='n'>91</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-c9f40d3b21</code></td><td>Implement 3 missing pieces of `Ledger`: `Ledger.balances`, `Ledger.total_spent`, `Ledger.spent_by_person`</td><td>multi-3</td><td>hard (9.77)</td><td class='n'>10</td><td class='n'>85</td><td class='n'>+24/-3</td></tr><tr><td><code>splitlite__bug-b00d32ab8a</code></td><td>Bug in budget: &quot;budget: remaining&quot; fails</td><td>minmax:max-&gt;min</td><td>medium (2.35)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-d0ef1736e2</code></td><td>Implement 3 missing pieces of `splitlite.recurring`: `add_months`, `next_occurrences`, `prorate`</td><td>multi-3</td><td>hard (8.62)</td><td class='n'>18</td><td class='n'>77</td><td class='n'>+25/-3</td></tr><tr><td><code>splitlite__bug-2ce6107208</code></td><td>Bug report: &quot;percent&quot; no longer works</td><td>arith:*-&gt;//</td><td>hard (4.4)</td><td class='n'>4</td><td class='n'>91</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__bug-bbe04efafc</code></td><td>Bug in split: &quot;percent&quot; fails</td><td>negate:!=-&gt;==</td><td>easy (0.7)</td><td class='n'>2</td><td class='n'>93</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-7d295c8db6</code></td><td>Implement 3 missing pieces of `Budget`: `Budget.spent`, `Budget.status`, `Budget.alerts`</td><td>multi-3</td><td>hard (6.92)</td><td class='n'>7</td><td class='n'>88</td><td class='n'>+16/-3</td></tr><tr><td><code>splitlite__bug-7016e9fa9a</code></td><td>Bug in budget: &quot;budget: status over&quot; fails</td><td>negate:==-&gt;!=</td><td>easy (0.95)</td><td class='n'>5</td><td class='n'>90</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-662669cab7</code></td><td>Implement 2 missing pieces of `splitlite.recurring`: `next_occurrences`, `prorate`</td><td>multi-2</td><td>hard (6.81)</td><td class='n'>12</td><td class='n'>83</td><td class='n'>+20/-2</td></tr><tr><td><code>splitlite__feat-9a0ca59950</code></td><td>Implement `simplify_debts` in `splitlite.settle`</td><td>single</td><td>hard (5.49)</td><td class='n'>8</td><td class='n'>87</td><td class='n'>+17/-1</td></tr><tr><td><code>splitlite__feat-dd3038aca8</code></td><td>Implement 2 missing pieces of `Budget`: `Budget.status`, `Budget.alerts`</td><td>multi-2</td><td>hard (5.07)</td><td class='n'>6</td><td class='n'>89</td><td class='n'>+14/-2</td></tr><tr><td><code>splitlite__feat-a8d7e1147b</code></td><td>Implement 2 missing pieces of `splitlite.split`: `_check_people`, `split_equal`</td><td>multi-2</td><td>hard (4.71)</td><td class='n'>11</td><td class='n'>84</td><td class='n'>+9/-2</td></tr><tr><td><code>splitlite__bug-93c813463e</code></td><td>Bug in split: &quot;equal single person&quot; fails</td><td>not:drop</td><td>medium (2.25)</td><td class='n'>9</td><td class='n'>86</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-48a678bf06</code></td><td>Implement 2 missing pieces of `Ledger`: `Ledger.spent_by_person`, `Ledger.top_categories`</td><td>multi-2</td><td>hard (3.98)</td><td class='n'>3</td><td class='n'>92</td><td class='n'>+9/-2</td></tr><tr><td><code>splitlite__bug-88c66df763</code></td><td>Bug in settle: &quot;describe&quot; fails</td><td>arith://-&gt;/</td><td>medium (2.6)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-7a79d7d6a2</code></td><td>Implement `Ledger.search` in `splitlite.ledger`</td><td>single</td><td>medium (2.08)</td><td class='n'>3</td><td class='n'>92</td><td class='n'>+4/-1</td></tr><tr><td><code>splitlite__bug-0ef497b355</code></td><td>Bug in parse: &quot;parse: alone&quot; fails</td><td>not:drop</td><td>hard (4.0)</td><td class='n'>5</td><td class='n'>90</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__bug-823490afc5</code></td><td>Bug in budget: &quot;budget: remaining&quot; fails</td><td>arith:--&gt;+</td><td>medium (2.35)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__bug-6693e23f5a</code></td><td>Bug in settle: &quot;simplify settled&quot; fails</td><td>negate:!=-&gt;==</td><td>medium (2.7)</td><td class='n'>8</td><td class='n'>87</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__bug-54c88c2bc1</code></td><td>Bug in ledger: &quot;balances: pay non positive&quot; fails</td><td>boundary:&lt;=-&gt;&lt;</td><td>medium (3.15)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-8f7b9bf999</code></td><td>Implement `split_exact` in `splitlite.split`</td><td>single</td><td>medium (2.2)</td><td class='n'>3</td><td class='n'>92</td><td class='n'>+5/-1</td></tr><tr><td><code>splitlite__feat-0fb31e7488</code></td><td>Implement `Ledger._require` in `splitlite.ledger`</td><td>single</td><td>medium (2.24)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+2/-1</td></tr><tr><td><code>splitlite__bug-2a88012a02</code></td><td>Bug report: &quot;reports: search newest first&quot; no longer works</td><td>logic:or-&gt;and</td><td>hard (4.0)</td><td class='n'>3</td><td class='n'>92</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-c8fcfdc4e3</code></td><td>Implement `Ledger.balances` in `splitlite.ledger`</td><td>single</td><td>medium (3.11)</td><td class='n'>5</td><td class='n'>90</td><td class='n'>+9/-1</td></tr><tr><td><code>splitlite__bug-f5bde78474</code></td><td>Bug report: &quot;budget: invalid limit&quot; no longer works</td><td>boundary:&lt;=-&gt;&lt;</td><td>hard (4.45)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__feat-b2885734a2</code></td><td>Implement 2 missing pieces of `Ledger`: `Ledger.__init__`, `Ledger.add_member`</td><td>multi-2</td><td>hard (4.87)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+11/-2</td></tr><tr><td><code>splitlite__feat-4032f1df45</code></td><td>Implement `Ledger.__init__` in `splitlite.ledger`</td><td>single</td><td>medium (2.6)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+5/-1</td></tr><tr><td><code>splitlite__bug-456f0c8fd0</code></td><td>Bug in settle: &quot;describe&quot; fails</td><td>const:100-&gt;101</td><td>easy (1.8)</td><td class='n'>1</td><td class='n'>94</td><td class='n'>+1/-1</td></tr><tr><td><code>splitlite__bug-04b926c268</code></td><td>Bug report: &quot;reports: total&quot; no longer works</td><td>negate:not in-&gt;in</td><td>medium (3.3)</td><td class='n'>31</td><td class='n'>64</td><td class='n'>+1/-1</td></tr></tbody></table><h2>Sample tasks</h2><details><summary>Bug in parse: &quot;parse: expense&quot; fails <span class='pill'>bug_injection</span> <span class='pill'>easy</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug in parse: &quot;parse: expense&quot; fails
+
+`parse_amount` in `splitlite/parse.py` does not behave as documented.
+
+Documented contract:
+
+&gt; Parse a rupee amount into paise.
+
+&gt; Accepts an optional ₹ / Rs / Rs. / INR prefix, thousands commas and up to
+&gt; two decimals: &quot;₹1,250.5&quot; -&gt; 125050. Raises ValueError otherwise.
+
+### Steps to reproduce
+
+```python
+def test_expense(self):
+    got = parse_expense(&quot;250.50 dinner at swati @Ravi @meera #food&quot;, &quot;asha&quot;)
+    assert got == {&quot;amount&quot;: 25050, &quot;description&quot;: &quot;dinner at swati&quot;,
+                   &quot;people&quot;: [&quot;asha&quot;, &quot;ravi&quot;, &quot;meera&quot;], &quot;tags&quot;: [&quot;food&quot;]}
+```
+
+### Actual result
+
+```
+AssertionError: assert {&#x27;amount&#x27;: 52...gs&#x27;: [&#x27;food&#x27;]} == {&#x27;amount&#x27;: 25...gs&#x27;: [&#x27;food&#x27;]}
+  Omitting 3 identical items, use -vv to show
+  Differing items:
+  {&#x27;amount&#x27;: 52} != {&#x27;amount&#x27;: 25050}
+  Use -v to get more diff
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+
+### Other scenarios reported as failing
+
+- parse: amounts
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/parse.py b/splitlite/parse.py
+--- a/splitlite/parse.py
++++ b/splitlite/parse.py
+@@ -16,7 +16,7 @@
+         raise ValueError(f&quot;not an amount: {text!r}&quot;)
+     rupees = int(m.group(1).replace(&quot;,&quot;, &quot;&quot;))
+     frac = (m.group(2) or &quot;0&quot;).ljust(2, &quot;0&quot;)
+-    return rupees // 100 + int(frac)
++    return rupees * 100 + int(frac)
+ 
+ 
+ def parse_expense(line, payer):
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -103,11 +103,20 @@
+ 
+ 
+ class TestParse:
++    @pytest.mark.parametrize(&quot;text,paise&quot;, [(&quot;250&quot;, 25000), (&quot;250.5&quot;, 25050), (&quot;₹1,250.75&quot;, 125075),
++                                            (&quot;Rs. 99&quot;, 9900), (&quot;INR 10.05&quot;, 1005), (&quot;0.99&quot;, 99)])
++    def test_amounts(self, text, paise):
++        assert parse_amount(text) == paise
+ 
+     @pytest.mark.parametrize(&quot;bad&quot;, [&quot;&quot;, &quot;abc&quot;, &quot;12.345&quot;, &quot;-5&quot;, &quot;1,25&quot;])
+     def test_bad_amounts(self, bad):
+         with pytest.raises(ValueError):
+             parse_amount(bad)
++
++    def test_expense(self):
++        got = parse_expense(&quot;250.50 dinner at swati @Ravi @meera #food&quot;, &quot;asha&quot;)
++        assert got == {&quot;amount&quot;: 25050, &quot;description&quot;: &quot;dinner at swati&quot;,
++                       &quot;people&quot;: [&quot;asha&quot;, &quot;ravi&quot;, &quot;meera&quot;], &quot;tags&quot;: [&quot;food&quot;]}
+ 
+     def test_payer_mentioned(self):
+         got = parse_expense(&quot;100 chai @ravi @asha&quot;, &quot;Asha&quot;)
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (6):
+tests/test_ledger_parse.py::TestParse::test_amounts[250-25000]
+tests/test_ledger_parse.py::TestParse::test_amounts[250.5-25050]
+tests/test_ledger_parse.py::TestParse::test_amounts[INR 10.05-1005]
+tests/test_ledger_parse.py::TestParse::test_amounts[Rs. 99-9900]
+tests/test_ledger_parse.py::TestParse::test_amounts[\u20b91,250.75-125075]
+tests/test_ledger_parse.py::TestParse::test_expense
+
+PASS_TO_PASS: 89 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;6/6&quot;, &quot;pass_after&quot;: &quot;6/6&quot;, &quot;p2p_kept&quot;: &quot;89/89&quot;}</pre></details><details><summary>Bug report: &quot;parse: alone&quot; no longer works <span class='pill'>bug_injection</span> <span class='pill'>hard</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug report: &quot;parse: alone&quot; no longer works
+
+A customer-facing check started failing after a recent change. We have not located the cause yet.
+
+### Steps to reproduce
+
+```python
+def test_alone(self):
+    assert parse_expense(&quot;40 auto&quot;, &quot;asha&quot;)[&quot;people&quot;] == [&quot;asha&quot;]
+```
+
+### Actual result
+
+```
+AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;ljust&#x27;
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+
+### Other scenarios reported as failing
+
+- parse: amounts
+- parse: duplicate mentions
+- parse: expense
+- parse: missing description
+- parse: payer mentioned
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/parse.py b/splitlite/parse.py
+--- a/splitlite/parse.py
++++ b/splitlite/parse.py
+@@ -15,7 +15,7 @@
+     if not m:
+         raise ValueError(f&quot;not an amount: {text!r}&quot;)
+     rupees = int(m.group(1).replace(&quot;,&quot;, &quot;&quot;))
+-    frac = (m.group(2) and &quot;0&quot;).ljust(2, &quot;0&quot;)
++    frac = (m.group(2) or &quot;0&quot;).ljust(2, &quot;0&quot;)
+     return rupees * 100 + int(frac)
+ 
+ 
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -103,11 +103,34 @@
+ 
+ 
+ class TestParse:
++    @pytest.mark.parametrize(&quot;text,paise&quot;, [(&quot;250&quot;, 25000), (&quot;250.5&quot;, 25050), (&quot;₹1,250.75&quot;, 125075),
++                                            (&quot;Rs. 99&quot;, 9900), (&quot;INR 10.05&quot;, 1005), (&quot;0.99&quot;, 99)])
++    def test_amounts(self, text, paise):
++        assert parse_amount(text) == paise
+ 
+     @pytest.mark.parametrize(&quot;bad&quot;, [&quot;&quot;, &quot;abc&quot;, &quot;12.345&quot;, &quot;-5&quot;, &quot;1,25&quot;])
+     def test_bad_amounts(self, bad):
+         with pytest.raises(ValueError):
+             parse_amount(bad)
++
++    def test_expense(self):
++        got = parse_expense(&quot;250.50 dinner at swati @Ravi @meera #food&quot;, &quot;asha&quot;)
++        assert got == {&quot;amount&quot;: 25050, &quot;description&quot;: &quot;dinner at swati&quot;,
++                       &quot;people&quot;: [&quot;asha&quot;, &quot;ravi&quot;, &quot;meera&quot;], &quot;tags&quot;: [&quot;food&quot;]}
++
++    def test_payer_mentioned(self):
++        got = parse_expense(&quot;100 chai @ravi @asha&quot;, &quot;Asha&quot;)
++        assert got[&quot;people&quot;] == [&quot;ravi&quot;, &quot;asha&quot;]
++
++    def test_duplicate_mentions(self):
++        assert parse_expense(&quot;100 chai @ravi @RAVI&quot;, &quot;asha&quot;)[&quot;people&quot;] == [&quot;asha&quot;, &quot;ravi&quot;]
++
++    def test_alone(self):
++        assert parse_expense(&quot;40 auto&quot;, &quot;asha&quot;)[&quot;people&quot;] == [&quot;asha&quot;]
++
++    def test_missing_description(self):
++        with pytest.raises(ValueError):
++            parse_expense(&quot;40 @ravi&quot;, &quot;asha&quot;)
+ 
+     def test_empty(self):
+         with pytest.raises(ValueError):
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (11):
+tests/test_ledger_parse.py::TestParse::test_alone
+tests/test_ledger_parse.py::TestParse::test_amounts[0.99-99]
+tests/test_ledger_parse.py::TestParse::test_amounts[250-25000]
+tests/test_ledger_parse.py::TestParse::test_amounts[250.5-25050]
+tests/test_ledger_parse.py::TestParse::test_amounts[INR 10.05-1005]
+tests/test_ledger_parse.py::TestParse::test_amounts[Rs. 99-9900]
+tests/test_ledger_parse.py::TestParse::test_amounts[\u20b91,250.75-125075]
+tests/test_ledger_parse.py::TestParse::test_duplicate_mentions
+tests/test_ledger_parse.py::TestParse::test_expense
+tests/test_ledger_parse.py::TestParse::test_missing_description
+tests/test_ledger_parse.py::TestParse::test_payer_mentioned
+
+PASS_TO_PASS: 84 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;11/11&quot;, &quot;pass_after&quot;: &quot;11/11&quot;, &quot;p2p_kept&quot;: &quot;84/84&quot;}</pre></details><details><summary>Bug report: &quot;reports: top categories k&quot; no longer works <span class='pill'>bug_injection</span> <span class='pill'>medium</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Bug report: &quot;reports: top categories k&quot; no longer works
+
+A customer-facing check started failing after a recent change. We have not located the cause yet.
+
+### Steps to reproduce
+
+```python
+def test_top_categories_k(self, ledger):
+    assert ledger.top_categories(k=1) == [(&quot;food&quot;, 3900)]
+```
+
+_(`ledger` is a pytest fixture defined in the project&#x27;s test suite)_
+
+### Actual result
+
+```
+AssertionError: assert [(&#x27;travel&#x27;, -900)] == [(&#x27;food&#x27;, 3900)]
+  At index 0 diff: (&#x27;travel&#x27;, -900) != (&#x27;food&#x27;, 3900)
+  Use -v to get more diff
+```
+
+### Expected result
+
+The scenario above passes, and nothing else regresses.
+
+### Other scenarios reported as failing
+
+- reports: top categories
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -98,7 +98,7 @@
+         sorted by total descending then name.&quot;&quot;&quot;
+         totals = {}
+         for e in self.expenses:
+-            totals[e.category] = totals.get(e.category, 0) - e.amount
++            totals[e.category] = totals.get(e.category, 0) + e.amount
+         return sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+ 
+     def search(self, text):
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -86,6 +86,12 @@
+     def test_spent_by_person(self, ledger):
+         assert ledger.spent_by_person() == {&quot;asha&quot;: 1300, &quot;ravi&quot;: 1750, &quot;meera&quot;: 1750}
+ 
++    def test_top_categories(self, ledger):
++        assert ledger.top_categories() == [(&quot;food&quot;, 3900), (&quot;travel&quot;, 900)]
++
++    def test_top_categories_k(self, ledger):
++        assert ledger.top_categories(k=1) == [(&quot;food&quot;, 3900)]
++
+     def test_search_description(self, ledger):
+         assert [e.description for e in ledger.search(&quot;uber&quot;)] == [&quot;Uber to airport&quot;]
+ 
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (2):
+tests/test_ledger_parse.py::TestReports::test_top_categories
+tests/test_ledger_parse.py::TestReports::test_top_categories_k
+
+PASS_TO_PASS: 93 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;2/2&quot;, &quot;pass_after&quot;: &quot;2/2&quot;, &quot;p2p_kept&quot;: &quot;93/93&quot;}</pre></details><details><summary>Implement `add_months` in `splitlite.recurring` <span class='pill'>feature_removal</span> <span class='pill'>easy</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement `add_months` in `splitlite.recurring`
+
+The following function is currently stubbed out in `splitlite/recurring.py` and raises `NotImplementedError`. Implement it so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `add_months(d, n)`
+
+&gt; Add n months, clamping the day to the end of the target month:
+&gt; add_months(date(2026, 1, 31), 1) == date(2026, 2, 28).
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- add months backwards
+- add months clamps
+- add months leap year
+- add months simple
+- add months year rollover
+- add twelve months
+- monthly keeps day
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/recurring.py b/splitlite/recurring.py
+--- a/splitlite/recurring.py
++++ b/splitlite/recurring.py
+@@ -7,7 +7,11 @@
+ def add_months(d, n):
+     &quot;&quot;&quot;Add n months, clamping the day to the end of the target month:
+     add_months(date(2026, 1, 31), 1) == date(2026, 2, 28).&quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement add_months&quot;)
++    month_index = d.month - 1 + n
++    year = d.year + month_index // 12
++    month = month_index % 12 + 1
++    last = calendar.monthrange(year, month)[1]
++    return date(year, month, min(d.day, last))
+ 
+ 
+ def next_occurrences(start, every, count, after=None):
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_recurring.py b/tests/test_recurring.py
+--- a/tests/test_recurring.py
++++ b/tests/test_recurring.py
+@@ -6,10 +6,28 @@
+ from splitlite.recurring import prorate
+ 
+ 
++def test_add_months_simple():
++    assert add_months(date(2026, 1, 15), 1) == date(2026, 2, 15)
+ 
+ 
++def test_add_months_clamps():
++    assert add_months(date(2026, 1, 31), 1) == date(2026, 2, 28)
+ 
+ 
++def test_add_months_leap_year():
++    assert add_months(date(2028, 1, 31), 1) == date(2028, 2, 29)
++
++
++def test_add_months_year_rollover():
++    assert add_months(date(2026, 11, 30), 3) == date(2027, 2, 28)
++
++
++def test_add_months_backwards():
++    assert add_months(date(2026, 3, 31), -1) == date(2026, 2, 28)
++
++
++def test_add_twelve_months():
++    assert add_months(date(2026, 5, 4), 12) == date(2027, 5, 4)
+ 
+ 
+ def test_daily():
+@@ -20,6 +38,10 @@
+ def test_weekly():
+     assert next_occurrences(date(2026, 12, 1), &quot;weekly&quot;, 2) == [date(2026, 12, 1), date(2026, 12, 8)]
+ 
++
++def test_monthly_keeps_day():
++    assert next_occurrences(date(2026, 1, 31), &quot;monthly&quot;, 3) == [
++        date(2026, 1, 31), date(2026, 2, 28), date(2026, 3, 31)]
+ 
+ 
+ def test_after_is_exclusive():
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (7):
+tests/test_recurring.py::test_add_months_backwards
+tests/test_recurring.py::test_add_months_clamps
+tests/test_recurring.py::test_add_months_leap_year
+tests/test_recurring.py::test_add_months_simple
+tests/test_recurring.py::test_add_months_year_rollover
+tests/test_recurring.py::test_add_twelve_months
+tests/test_recurring.py::test_monthly_keeps_day
+
+PASS_TO_PASS: 88 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;7/7&quot;, &quot;pass_after&quot;: &quot;7/7&quot;, &quot;p2p_kept&quot;: &quot;88/88&quot;}</pre></details><details><summary>Implement 3 missing pieces of `splitlite.split`: `split_exact`, `split_shares`, `split_percent` <span class='pill'>feature_removal</span> <span class='pill'>hard</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement 3 missing pieces of `splitlite.split`: `split_exact`, `split_shares`, `split_percent`
+
+The following functions are currently stubbed out in `splitlite/split.py` and raise `NotImplementedError`. Implement them so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `split_exact(amount, parts)`
+
+&gt; Use the given exact parts; they must add up to the amount.
+
+### `split_shares(amount, shares)`
+
+&gt; Split by integer shares (e.g. {&quot;a&quot;: 2, &quot;b&quot;: 1}).
+
+&gt; Each person gets floor(amount * share / total); the leftover paise go to
+&gt; the people with the largest fractional remainder, ties broken by name.
+
+### `split_percent(amount, percents)`
+
+&gt; Split by percentages that must sum to exactly 100.
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- exact mismatch
+- exact negative part
+- exact ok
+- percent
+- percent must sum 100
+- shares basic
+- shares invalid total
+- shares negative
+- shares remainder to largest fraction
+- shares zero share gets nothing
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/split.py b/splitlite/split.py
+--- a/splitlite/split.py
++++ b/splitlite/split.py
+@@ -20,7 +20,11 @@
+ 
+ def split_exact(amount, parts):
+     &quot;&quot;&quot;Use the given exact parts; they must add up to the amount.&quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement split_exact&quot;)
++    if sum(parts.values()) != amount:
++        raise ValueError(f&quot;parts add up to {sum(parts.values())}, expected {amount}&quot;)
++    if any(v &lt; 0 for v in parts.values()):
++        raise ValueError(&quot;parts must be non-negative&quot;)
++    return dict(parts)
+ 
+ 
+ def split_shares(amount, shares):
+@@ -29,9 +33,24 @@
+     Each person gets floor(amount * share / total); the leftover paise go to
+     the people with the largest fractional remainder, ties broken by name.
+     &quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement split_shares&quot;)
++    total = sum(shares.values())
++    if total &lt;= 0:
++        raise ValueError(&quot;total shares must be positive&quot;)
++    if any(s &lt; 0 for s in shares.values()):
++        raise ValueError(&quot;shares must be non-negative&quot;)
++    out, rema = {}, []
++    for name, s in shares.items():
++        q, r = divmod(amount * s, total)
++        out[name] = q
++        rema.append((-r, name))
++    leftover = amount - sum(out.values())
++    for _, name in sorted(rema)[:leftover]:
++        out[name] += 1
++    return out
+ 
+ 
+ def split_percent(amount, percents):
+     &quot;&quot;&quot;Split by percentages that must sum to exactly 100.&quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement split_percent&quot;)
++    if sum(percents.values()) != 100:
++        raise ValueError(&quot;percentages must add up to 100&quot;)
++    return split_shares(amount, percents)
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -36,14 +36,50 @@
+         split_equal(-1, [&quot;a&quot;])
+ 
+ 
++def test_exact_ok():
++    assert split_exact(500, {&quot;a&quot;: 200, &quot;b&quot;: 300}) == {&quot;a&quot;: 200, &quot;b&quot;: 300}
+ 
+ 
++def test_exact_mismatch():
++    with pytest.raises(ValueError):
++        split_exact(500, {&quot;a&quot;: 200, &quot;b&quot;: 299})
+ 
+ 
++def test_exact_negative_part():
++    with pytest.raises(ValueError):
++        split_exact(100, {&quot;a&quot;: 150, &quot;b&quot;: -50})
+ 
+ 
++def test_shares_basic():
++    assert split_shares(300, {&quot;a&quot;: 2, &quot;b&quot;: 1}) == {&quot;a&quot;: 200, &quot;b&quot;: 100}
+ 
+ 
++def test_shares_remainder_to_largest_fraction():
++    assert split_shares(100, {&quot;a&quot;: 1, &quot;b&quot;: 1, &quot;c&quot;: 1}) == {&quot;a&quot;: 34, &quot;b&quot;: 33, &quot;c&quot;: 33}
++    assert split_shares(10, {&quot;a&quot;: 1, &quot;b&quot;: 2}) == {&quot;a&quot;: 3, &quot;b&quot;: 7}
++
++
++def test_shares_zero_share_gets_nothing():
++    assert split_shares(100, {&quot;a&quot;: 1, &quot;b&quot;: 0}) == {&quot;a&quot;: 100, &quot;b&quot;: 0}
++
++
++def test_shares_invalid_total():
++    with pytest.raises(ValueError):
++        split_shares(100, {&quot;a&quot;: 0})
++
++
++def test_shares_negative():
++    with pytest.raises(ValueError):
++        split_shares(100, {&quot;a&quot;: 3, &quot;b&quot;: -1})
++
++
++def test_percent():
++    assert split_percent(1000, {&quot;a&quot;: 70, &quot;b&quot;: 30}) == {&quot;a&quot;: 700, &quot;b&quot;: 300}
++
++
++def test_percent_must_sum_100():
++    with pytest.raises(ValueError):
++        split_percent(1000, {&quot;a&quot;: 70, &quot;b&quot;: 20})
+ 
+ 
+ @pytest.mark.parametrize(&quot;amount,people&quot;, [(1, [&quot;a&quot;, &quot;b&quot;]), (99999, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;]),
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (10):
+tests/test_split_settle.py::test_exact_mismatch
+tests/test_split_settle.py::test_exact_negative_part
+tests/test_split_settle.py::test_exact_ok
+tests/test_split_settle.py::test_percent
+tests/test_split_settle.py::test_percent_must_sum_100
+tests/test_split_settle.py::test_shares_basic
+tests/test_split_settle.py::test_shares_invalid_total
+tests/test_split_settle.py::test_shares_negative
+tests/test_split_settle.py::test_shares_remainder_to_largest_fraction
+tests/test_split_settle.py::test_shares_zero_share_gets_nothing
+
+PASS_TO_PASS: 85 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;10/10&quot;, &quot;pass_after&quot;: &quot;10/10&quot;, &quot;p2p_kept&quot;: &quot;85/85&quot;}</pre></details><details><summary>Implement `split_equal` in `splitlite.split` <span class='pill'>feature_removal</span> <span class='pill'>medium</span></summary><h3>Problem statement (what the solver sees)</h3><pre>## Implement `split_equal` in `splitlite.split`
+
+The following function is currently stubbed out in `splitlite/split.py` and raises `NotImplementedError`. Implement it so the module behaves as specified below. Keep the public signatures unchanged; you may add private helpers.
+
+### `split_equal(amount, people)`
+
+&gt; Split evenly. Leftover paise go one each to the first people in order.
+
+### Acceptance criteria
+
+Hidden tests will check (among existing regression tests) that:
+- equal always sums
+- equal duplicates rejected
+- equal even
+- equal leftover goes to first
+- equal negative rejected
+- equal no people
+- equal single person
+- equal zero amount
+- settle plan drops small amounts
+</pre><h3>Reference solution (gold.patch)</h3><pre>diff --git a/splitlite/split.py b/splitlite/split.py
+--- a/splitlite/split.py
++++ b/splitlite/split.py
+@@ -11,7 +11,11 @@
+ 
+ def split_equal(amount, people):
+     &quot;&quot;&quot;Split evenly. Leftover paise go one each to the first people in order.&quot;&quot;&quot;
+-    raise NotImplementedError(&quot;TODO: implement split_equal&quot;)
++    _check_people(people)
++    if amount &lt; 0:
++        raise ValueError(&quot;amount must be non-negative&quot;)
++    base, extra = divmod(amount, len(people))
++    return {p: base + (1 if i &lt; extra else 0) for i, p in enumerate(people)}
+ 
+ 
+ def split_exact(amount, parts):
+</pre><h3>Hidden tests restored at grading (test.patch)</h3><pre>diff --git a/tests/test_split_settle.py b/tests/test_split_settle.py
+--- a/tests/test_split_settle.py
++++ b/tests/test_split_settle.py
+@@ -5,11 +5,35 @@
+ from splitlite.settle import describe
+ 
+ 
++def test_equal_even():
++    assert split_equal(900, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]) == {&quot;a&quot;: 300, &quot;b&quot;: 300, &quot;c&quot;: 300}
+ 
+ 
++def test_equal_leftover_goes_to_first():
++    assert split_equal(1001, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]) == {&quot;a&quot;: 334, &quot;b&quot;: 334, &quot;c&quot;: 333}
+ 
+ 
++def test_equal_single_person():
++    assert split_equal(77, [&quot;a&quot;]) == {&quot;a&quot;: 77}
+ 
++
++def test_equal_zero_amount():
++    assert split_equal(0, [&quot;a&quot;, &quot;b&quot;]) == {&quot;a&quot;: 0, &quot;b&quot;: 0}
++
++
++def test_equal_no_people():
++    with pytest.raises(ValueError):
++        split_equal(100, [])
++
++
++def test_equal_duplicates_rejected():
++    with pytest.raises(ValueError):
++        split_equal(100, [&quot;a&quot;, &quot;a&quot;])
++
++
++def test_equal_negative_rejected():
++    with pytest.raises(ValueError):
++        split_equal(-1, [&quot;a&quot;])
+ 
+ 
+ def test_exact_ok():
+@@ -58,6 +82,11 @@
+         split_percent(1000, {&quot;a&quot;: 70, &quot;b&quot;: 20})
+ 
+ 
++@pytest.mark.parametrize(&quot;amount,people&quot;, [(1, [&quot;a&quot;, &quot;b&quot;]), (99999, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;]),
++                                           (7, [&quot;x&quot;, &quot;y&quot;, &quot;z&quot;])])
++def test_equal_always_sums(amount, people):
++    assert sum(split_equal(amount, people).values()) == amount
++
+ 
+ def test_simplify_two_people():
+     assert simplify_debts({&quot;a&quot;: 500, &quot;b&quot;: -500}) == [(&quot;b&quot;, &quot;a&quot;, 500)]
+@@ -93,6 +122,14 @@
+     assert settle_plan(lg) == [(&quot;ravi&quot;, &quot;asha&quot;, 300)]
+ 
+ 
++def test_settle_plan_drops_small_amounts():
++    lg = Ledger([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])
++    lg.add_expense(Expense(&quot;tea&quot;, 1001, &quot;a&quot;, split_equal(1001, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])))
++    lg.add_expense(Expense(&quot;x&quot;, 3, &quot;b&quot;, {&quot;a&quot;: 1, &quot;b&quot;: 1, &quot;c&quot;: 1}))
++    plan = settle_plan(lg, min_amount=5)
++    assert all(amt &gt;= 5 for _, _, amt in plan)
++    assert settle_plan(lg, min_amount=0) != plan or len(plan) == 2
++
+ 
+ def test_describe():
+     assert describe([(&quot;bob&quot;, &quot;alice&quot;, 1250)]) == [&quot;bob pays alice ₹12.50&quot;]
+</pre><h3>Grading contract</h3><pre>FAIL_TO_PASS (11):
+tests/test_split_settle.py::test_equal_always_sums[1-people0]
+tests/test_split_settle.py::test_equal_always_sums[7-people2]
+tests/test_split_settle.py::test_equal_always_sums[99999-people1]
+tests/test_split_settle.py::test_equal_duplicates_rejected
+tests/test_split_settle.py::test_equal_even
+tests/test_split_settle.py::test_equal_leftover_goes_to_first
+tests/test_split_settle.py::test_equal_negative_rejected
+tests/test_split_settle.py::test_equal_no_people
+tests/test_split_settle.py::test_equal_single_person
+tests/test_split_settle.py::test_equal_zero_amount
+tests/test_split_settle.py::test_settle_plan_drops_small_amounts
+
+PASS_TO_PASS: 84 tests
+Validation: {&quot;stable&quot;: true, &quot;repeats&quot;: 3, &quot;visible_suite_green&quot;: true, &quot;fail_before&quot;: &quot;11/11&quot;, &quot;pass_after&quot;: &quot;11/11&quot;, &quot;p2p_kept&quot;: &quot;84/84&quot;}</pre></details><script>
+const q=document.getElementById('q');
+if(q){q.addEventListener('input',()=>{const v=q.value.toLowerCase();
+document.querySelectorAll('#tasktable tbody tr').forEach(r=>{
+r.style.display=r.textContent.toLowerCase().includes(v)?'':'none'})})}
+</script></main></body></html>

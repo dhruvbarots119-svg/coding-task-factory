@@ -1,0 +1,28 @@
+diff --git a/shopkart/loyalty.py b/shopkart/loyalty.py
+--- a/shopkart/loyalty.py
++++ b/shopkart/loyalty.py
+@@ -29,7 +29,4 @@
+     At most MAX_REDEEM_PERCENT % of the order total can be paid with points.
+     Returns (points_used, discount_paise).
+     """
+-    cap = order_total * MAX_REDEEM_PERCENT // 100
+-    usable_value = min(points * POINT_VALUE, cap)
+-    used = usable_value // POINT_VALUE
+-    return used, used * POINT_VALUE
++    raise NotImplementedError("TODO: implement redeem_points")
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -177,12 +177,3 @@
+ 
+     def test_points_silver_rounds_down(self):
+         assert points_for(30000, 500000) == 3
+-
+-    def test_redeem_under_cap(self):
+-        assert redeem_points(100, 100000) == (100, 2500)
+-
+-    def test_redeem_capped(self):
+-        assert redeem_points(10000, 100000) == (800, 20000)
+-
+-    def test_redeem_zero(self):
+-        assert redeem_points(0, 100000) == (0, 0)

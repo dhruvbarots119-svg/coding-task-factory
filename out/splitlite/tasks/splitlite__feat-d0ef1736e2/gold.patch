@@ -1,0 +1,47 @@
+diff --git a/splitlite/recurring.py b/splitlite/recurring.py
+--- a/splitlite/recurring.py
++++ b/splitlite/recurring.py
+@@ -7,7 +7,11 @@
+ def add_months(d, n):
+     """Add n months, clamping the day to the end of the target month:
+     add_months(date(2026, 1, 31), 1) == date(2026, 2, 28)."""
+-    raise NotImplementedError("TODO: implement add_months")
++    month_index = d.month - 1 + n
++    year = d.year + month_index // 12
++    month = month_index % 12 + 1
++    last = calendar.monthrange(year, month)[1]
++    return date(year, month, min(d.day, last))
+ 
+ 
+ def next_occurrences(start, every, count, after=None):
+@@ -17,10 +21,28 @@
+     original day where possible (Jan 31 -> Feb 28 -> Mar 31). If `after` is
+     given, only dates strictly after it are returned.
+     """
+-    raise NotImplementedError("TODO: implement next_occurrences")
++    if count < 0:
++        raise ValueError("count must be non-negative")
++    if every not in ("daily", "weekly", "monthly"):
++        raise ValueError(f"unknown schedule {every}")
++    out, i = [], 0
++    while len(out) < count:
++        if every == "daily":
++            d = start + timedelta(days=i)
++        elif every == "weekly":
++            d = start + timedelta(weeks=i)
++        else:
++            d = add_months(start, i)
++        if after is None or d > after:
++            out.append(d)
++        i += 1
++    return out
+ 
+ 
+ def prorate(amount, start, end, period_days=30):
+     """Charge for a partial period: amount * days / period_days, where days
+     counts both start and end, rounded down to whole paise, capped at amount."""
+-    raise NotImplementedError("TODO: implement prorate")
++    if end < start:
++        raise ValueError("end before start")
++    days = (end - start).days + 1
++    return min(amount, amount * days // period_days)

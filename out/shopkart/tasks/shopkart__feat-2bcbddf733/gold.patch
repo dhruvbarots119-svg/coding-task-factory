@@ -1,0 +1,12 @@
+diff --git a/shopkart/catalog.py b/shopkart/catalog.py
+--- a/shopkart/catalog.py
++++ b/shopkart/catalog.py
+@@ -68,4 +68,7 @@
+ 
+     def categories(self):
+         """Sorted list of distinct categories with their product counts."""
+-        raise NotImplementedError("TODO: implement Catalog.categories")
++        counts = {}
++        for p in self._items.values():
++            counts[p.category] = counts.get(p.category, 0) + 1
++        return sorted(counts.items())

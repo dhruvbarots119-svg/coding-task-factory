@@ -1,0 +1,113 @@
+diff --git a/shopkart/inventory.py b/shopkart/inventory.py
+--- a/shopkart/inventory.py
++++ b/shopkart/inventory.py
+@@ -37,21 +37,11 @@
+     def reserve_cart(self, cart):
+         """Reserve every line of the cart atomically: if any line is short,
+         nothing is reserved and OutOfStock is raised for the first short line."""
+-        for line in cart.lines():
+-            avail = self.available(line.product.sku)
+-            if line.qty > avail:
+-                raise OutOfStock(line.product.sku, line.qty, avail)
+-        for line in cart.lines():
+-            self.reserve(line.product.sku, line.qty)
++        raise NotImplementedError("TODO: implement Inventory.reserve_cart")
+ 
+     def release(self, sku, qty):
+         """Release a reservation; releasing more than reserved releases all."""
+-        current = self._reserved.get(sku, 0)
+-        remaining = max(0, current - qty)
+-        if remaining:
+-            self._reserved[sku] = remaining
+-        else:
+-            self._reserved.pop(sku, None)
++        raise NotImplementedError("TODO: implement Inventory.release")
+ 
+     def commit(self, sku, qty):
+         """Ship reserved units: reduce both reservation and stock."""
+diff --git a/tests/test_inventory_orders.py b/tests/test_inventory_orders.py
+--- a/tests/test_inventory_orders.py
++++ b/tests/test_inventory_orders.py
+@@ -36,22 +36,6 @@
+         with pytest.raises(ValueError):
+             inventory.restock("JKT", 0)
+ 
+-    def test_release(self, inventory):
+-        inventory.reserve("TEE", 3)
+-        inventory.release("TEE", 1)
+-        assert inventory.available("TEE") == 3
+-
+-    def test_release_too_much(self, inventory):
+-        inventory.reserve("TEE", 3)
+-        inventory.release("TEE", 10)
+-        assert inventory.available("TEE") == 5
+-
+-    def test_commit(self, inventory):
+-        inventory.reserve("TEE", 2)
+-        inventory.commit("TEE", 2)
+-        assert inventory.on_hand("TEE") == 3
+-        assert inventory.available("TEE") == 3
+-
+     def test_commit_unreserved(self, inventory):
+         with pytest.raises(ValueError):
+             inventory.commit("TEE", 1)
+@@ -61,20 +45,6 @@
+ 
+     def test_low_stock_threshold(self, inventory):
+         assert inventory.low_stock(threshold=6) == ["JKT", "PHN", "TEE", "WTC"]
+-
+-    def test_reserve_cart_atomic(self, inventory, cart, products):
+-        cart.add(products["tee"], 2)
+-        cart.add(products["jacket"], 3)
+-        with pytest.raises(OutOfStock):
+-            inventory.reserve_cart(cart)
+-        assert inventory.available("TEE") == 5
+-
+-    def test_reserve_cart_ok(self, inventory, cart, products):
+-        cart.add(products["tee"], 2)
+-        cart.add(products["jacket"], 2)
+-        inventory.reserve_cart(cart)
+-        assert inventory.available("TEE") == 3
+-        assert inventory.available("JKT") == 0
+ 
+ 
+ def _order(**kw):
+@@ -125,26 +95,6 @@
+ 
+ 
+ class TestPlaceOrder:
+-    def test_place(self, cart, products, inventory):
+-        cart.add(products["tee"], 1)
+-        cart.add(products["pen"], 2)
+-        coupons = [Coupon("TEN", PercentOff(10))]
+-        order, eta, gst = place_order("O9", cart, inventory, "560034", coupons, ["ten"],
+-                                      today=date(2026, 12, 3))
+-        assert order.subtotal == 84900
+-        assert order.discount == 8490
+-        assert order.tax == 3995 + 900
+-        assert order.shipping == 0
+-        assert eta == 2
+-        assert gst == {"cgst": 2448, "sgst": 2447, "igst": 0}
+-        assert inventory.available("TEE") == 4
+-
+-    def test_shipping_on_discounted_subtotal(self, cart, products, inventory):
+-        cart.add(products["book"])                    # 49900, exactly the threshold
+-        coupons = [Coupon("FLAT", FlatOff(100))]
+-        order, _, _ = place_order("O2", cart, inventory, "560034", coupons, ["FLAT"],
+-                                  today=date(2026, 12, 3))
+-        assert order.shipping == 4000
+ 
+     def test_empty_cart(self, inventory):
+         with pytest.raises(ValueError):
+@@ -155,11 +105,6 @@
+         with pytest.raises(ValueError):
+             place_order("O4", cart, inventory, "999999")
+         assert inventory.available("TEE") == 5
+-
+-    def test_inter_state(self, cart, products, inventory):
+-        cart.add(products["phone"])
+-        _, _, gst = place_order("O5", cart, inventory, "110001", intra_state=False)
+-        assert gst["igst"] == 287982
+ 
+ 
+ class TestLoyalty:

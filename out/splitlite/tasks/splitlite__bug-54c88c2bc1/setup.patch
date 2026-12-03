@@ -1,0 +1,26 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -55,7 +55,7 @@
+         self._require(payee)
+         if payer == payee:
+             raise ValueError("cannot pay yourself")
+-        if amount <= 0:
++        if amount < 0:
+             raise ValueError("amount must be positive")
+         self.payments.append((payer, payee, amount))
+ 
+diff --git a/tests/test_ledger_parse.py b/tests/test_ledger_parse.py
+--- a/tests/test_ledger_parse.py
++++ b/tests/test_ledger_parse.py
+@@ -64,10 +64,6 @@
+     def test_pay_self(self, ledger):
+         with pytest.raises(ValueError):
+             ledger.record_payment("ravi", "ravi", 10)
+-
+-    def test_pay_non_positive(self, ledger):
+-        with pytest.raises(ValueError):
+-            ledger.record_payment("ravi", "asha", 0)
+ 
+ 
+ class TestReports:

@@ -1,0 +1,19 @@
+diff --git a/shopkart/cart.py b/shopkart/cart.py
+--- a/shopkart/cart.py
++++ b/shopkart/cart.py
+@@ -25,7 +25,14 @@
+         Raises ValueError if qty < 1 or the merged quantity would exceed
+         MAX_QTY_PER_LINE.
+         """
+-        raise NotImplementedError("TODO: implement Cart.add")
++        if qty < 1:
++            raise ValueError("qty must be at least 1")
++        line = self._lines.get(product.sku)
++        new_qty = qty + (line.qty if line else 0)
++        if new_qty > MAX_QTY_PER_LINE:
++            raise ValueError(f"max {MAX_QTY_PER_LINE} per item")
++        self._lines[product.sku] = CartLine(product, new_qty)
++        return self._lines[product.sku]
+ 
+     def remove(self, sku, qty=None):
+         """Remove `qty` units of `sku`, or the whole line if qty is None.

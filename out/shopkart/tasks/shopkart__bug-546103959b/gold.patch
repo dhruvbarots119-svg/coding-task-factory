@@ -1,0 +1,12 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -61,7 +61,7 @@
+         if cart.subtotal() < self.min_subtotal:
+             return False
+         if self.category is not None:
+-            return any(l.product.category != self.category for l in cart.lines())
++            return any(l.product.category == self.category for l in cart.lines())
+         return True
+ 
+     def discount(self, cart, today=None):

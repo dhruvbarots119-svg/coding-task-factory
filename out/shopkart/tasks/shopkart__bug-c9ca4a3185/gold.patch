@@ -1,0 +1,12 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -92,7 +92,7 @@
+             chosen.append(c)
+     if not chosen:
+         return 0, []
+-    if stackable:
++    if not stackable:
+         best = max(chosen, key=lambda c: (c.discount(cart, today), c.code))
+         chosen = [best]
+     total = sum(c.discount(cart, today) for c in chosen)

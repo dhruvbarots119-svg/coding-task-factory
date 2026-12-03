@@ -1,0 +1,15 @@
+diff --git a/shopkart/orders.py b/shopkart/orders.py
+--- a/shopkart/orders.py
++++ b/shopkart/orders.py
+@@ -56,7 +56,10 @@
+ 
+     def refund_amount(self):
+         """Cancelled before shipping: full total. Otherwise nothing."""
+-        raise NotImplementedError("TODO: implement Order.refund_amount")
++        if self.status is OrderStatus.CANCELLED:
++            shipped = any(new is OrderStatus.SHIPPED for _, new in self.history)
++            return 0 if shipped else self.total
++        return 0
+ 
+ 
+ def place_order(order_id, cart, inventory, pincode, coupons=(), codes=(),

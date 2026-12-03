@@ -1,0 +1,12 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -15,7 +15,7 @@
+         """Percent of the cart subtotal, rounded half up, capped at max_discount."""
+         d = percent_of(cart.subtotal(), self.percent)
+         if self.max_discount is not None:
+-            d = max(d, self.max_discount)
++            d = min(d, self.max_discount)
+         return d
+ 
+ 

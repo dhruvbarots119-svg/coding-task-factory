@@ -1,0 +1,12 @@
+diff --git a/splitlite/settle.py b/splitlite/settle.py
+--- a/splitlite/settle.py
++++ b/splitlite/settle.py
+@@ -5,7 +5,7 @@
+     """Greedy settlement: repeatedly match the largest debtor with the largest
+     creditor. Returns a list of (from, to, amount). Ties are broken by name so
+     the result is deterministic. Balances must sum to zero."""
+-    if sum(balances.values()) == 0:
++    if sum(balances.values()) != 0:
+         raise ValueError("balances do not sum to zero")
+     debtors = {n: -b for n, b in balances.items() if b < 0}
+     creditors = {n: b for n, b in balances.items() if b > 0}

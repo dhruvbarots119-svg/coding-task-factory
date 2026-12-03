@@ -1,0 +1,38 @@
+{
+  "target": "shopkart",
+  "commit": "content-c6dc84384f10",
+  "seed": 42,
+  "requested": 60,
+  "produced": 60,
+  "candidates_total": 274,
+  "candidates_by_strategy": {
+    "feature_removal": 73,
+    "bug_injection": 201
+  },
+  "candidates_examined": 130,
+  "rejections": {
+    "no_failing_test": 3,
+    "diversity_cap": 65
+  },
+  "repeats": 3,
+  "seconds": 166.8,
+  "baseline_tests": 166,
+  "test_gaps": [
+    {
+      "function": "shopkart/money.py::format_inr",
+      "change": "const:2->1",
+      "line": 40
+    },
+    {
+      "function": "shopkart/discounts.py::BuyXGetY.amount",
+      "change": "arith:*->//",
+      "line": 42
+    },
+    {
+      "function": "shopkart/inventory.py::Inventory.release",
+      "change": "const:0->1",
+      "line": 49
+    }
+  ],
+  "tasks_sha256": "0fef6db4d091eb52c46885ef9f403086f6227a1d793c75c08d82c320be9bbb6d"
+}

@@ -1,0 +1,12 @@
+diff --git a/splitlite/parse.py b/splitlite/parse.py
+--- a/splitlite/parse.py
++++ b/splitlite/parse.py
+@@ -28,7 +28,7 @@
+     description, people, tags.
+     """
+     tokens = line.split()
+-    if tokens:
++    if not tokens:
+         raise ValueError("empty line")
+     amount = parse_amount(tokens[0])
+     words, people, tags = [], [], []

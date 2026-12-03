@@ -1,0 +1,28 @@
+diff --git a/shopkart/discounts.py b/shopkart/discounts.py
+--- a/shopkart/discounts.py
++++ b/shopkart/discounts.py
+@@ -15,7 +15,7 @@
+         """Percent of the cart subtotal, rounded half up, capped at max_discount."""
+         d = percent_of(cart.subtotal(), self.percent)
+         if self.max_discount is not None:
+-            d = min(d, self.max_discount)
++            d = max(d, self.max_discount)
+         return d
+ 
+ 
+diff --git a/tests/test_discounts.py b/tests/test_discounts.py
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -22,12 +22,6 @@
+     def test_percent_rounding(self, cart, products):
+         cart.add(products["pen"])       # 2500
+         assert PercentOff(15).amount(cart) == 375
+-
+-    def test_percent_cap(self, full_cart):
+-        assert PercentOff(50, max_discount=20000).amount(full_cart) == 20000
+-
+-    def test_percent_under_cap(self, full_cart):
+-        assert PercentOff(10, max_discount=20000).amount(full_cart) == 8990
+ 
+     def test_flat(self, full_cart):
+         assert FlatOff(5000).amount(full_cart) == 5000

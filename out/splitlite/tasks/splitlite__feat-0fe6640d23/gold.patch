@@ -1,0 +1,20 @@
+diff --git a/splitlite/ledger.py b/splitlite/ledger.py
+--- a/splitlite/ledger.py
++++ b/splitlite/ledger.py
+@@ -39,7 +39,15 @@
+     def add_expense(self, expense):
+         """Record an expense. The payer and everyone owing must be members and
+         the owed parts must sum to the amount."""
+-        raise NotImplementedError("TODO: implement Ledger.add_expense")
++        self._require(expense.paid_by)
++        for n in expense.owed:
++            self._require(n)
++        if sum(expense.owed.values()) != expense.amount:
++            raise ValueError("owed parts do not add up to the amount")
++        if expense.amount <= 0:
++            raise ValueError("amount must be positive")
++        self.expenses.append(expense)
++        return expense
+ 
+     def record_payment(self, payer, payee, amount):
+         """`payer` pays `payee` back. Paying yourself is not allowed."""
