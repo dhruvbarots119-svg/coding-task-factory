@@ -1,36 +1,67 @@
-# Handoff: Coding Task Factory (Innodata AI Hackathon)
+# CLAUDE.md — Coding Task Factory
+
+## North star (read first, every session)
+We are building a world-class product that will help millions of developers.
+Hold every change to that bar: correct before clever, proven before claimed,
+measured before shipped. No shortcuts that a demanding AI lab or a senior
+reviewer would reject. If something is uncertain, verify it; never guess or
+fabricate numbers, results or capabilities.
 
 Owner: Dhruv Barot. Planning happens in a separate Claude chat; this Claude Code
-session does the execution. Keep replies short and do exactly the step asked.
+session executes. Do the step asked, report results plainly (including failures).
 
-## Goal and deadline
-Innodata AI Hackathon, *Coding Task Factory* track. Submit on the Innodata
-Participant Dashboard by **6 Dec 2026, 11:59 PM IST**: working solution, source
-code, setup instructions, sample outputs, validation evidence, brief technical
-explanation. Prizes ₹5L / ₹3L / ₹2L (one ranking across both tracks).
+## Immediate goal: Innodata AI Hackathon, Track 1 (Coding Task Factory)
+Submission deadline: **Sun 6 Dec 2026, 11:55 PM IST** (Hack2Skill dashboard →
+Submissions). Official guide (source of truth):
+https://docs.google.com/document/d/1dk_C057AJFQsL5UzmNZ1YoQB7AWSml7go0NUrX-UrCM
+Submission deck template is on the dashboard → Resources.
 
-## State (built and verified on 3 Dec)
-- `taskfactory/` generates SWE-bench-style tasks from any pytest codebase:
-  feature-implementation tasks (stubbed functions) and bug-fix tasks (one realistic
-  mutation), plus an optional LLM "new feature" strategy.
-- Every task: FAIL_TO_PASS / PASS_TO_PASS, setup/gold/test patches, hidden tests,
-  verified 3x from patch files alone.
-- Demo targets in `targets/` (shopkart, splitwise_lite), written by us.
-- Results committed in `out/`: shopkart 60 tasks, splitlite 40; oracle 100 %,
-  null 0 %, 100 % stable, same seed -> identical sha256, cross-seed Jaccard 0.11-0.20.
-- `python -m pytest tests` -> 15 passed. Full demo: `bash scripts/run_demo.sh` (~11 min).
-- Docs: `README.md`, `docs/TECHNICAL_OVERVIEW.md` + `.pdf`, `out/*/report.html`.
+### Hard rules from the official guide (non-negotiable)
+- Use exactly ONE of: pallets/click (Python, pytest), colinhacks/zod (TS, vitest),
+  open-source-parsers/jsoncpp (C++, ctest). Plan: **pallets/click**.
+- Start from a real, recent, stable upstream commit (release tag ideal) where the
+  build and all existing tests pass. Record the full 40-char hash in task.toml
+  `base_commit`. Tasks must NOT start from a modified repository.
+- Tasks = NEW features or changes to existing behaviour that do not exist upstream.
+  **Bug-fix tasks are out of scope.** Re-implementing removed/stubbed code is out.
+- The pipeline (not hand-crafting) produces at least **5 substantively different
+  tasks** (different behaviour/rules/interactions, not rewording).
+- Harbor **0.25.x** (`pip install "harbor==0.25.*"`), Docker running. Each task folder:
+  `instruction.md` (only file the agent sees), `solution/` (reference patch),
+  `tests/` (new feature tests, regression list, runners, `fail_to_pass.json`,
+  `pass_to_pass.json`), `environment/` (Dockerfile building repo at base_commit),
+  `task.toml` (repo, base_commit, licensing metadata).
+- Must pass: `harbor run -p <task> -a nop -k 1 -o <out> --no-delete -y` → reward 0.0
+  and `harbor run -p <task> -a oracle -k 1 -o <out> --no-delete -y` → reward 1.0.
+- No security-exploit tasks, no tests needing network or real credentials.
+- Declare every model/tool used in the technical doc. Keys only in env vars.
+- Deliverables: runnable source + setup, sample task packages, validation evidence
+  (logs, metrics, failure cases, manual fixes; mutation testing strongly
+  recommended), technical explanation, walkthrough demo video.
+- Judging: implementation & repeatability (run in standardized Docker), validity &
+  validation evidence, task quality & novelty.
 
-## Open items (do only when asked)
-1. LLM evidence: needs a key (e.g. free Gemini):
-   `export OPENAI_API_KEY=... OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai TF_LLM_MODEL=gemini-2.5-flash`
-   then `python -m taskfactory evaluate --repo targets/shopkart --package shopkart --tasks out/shopkart/tasks.jsonl --solver llm`
-   and regenerate reports. Never write keys into files.
-2. Optional: `--strategies feature_removal bug_injection llm_feature` run.
-3. Push to a **private** GitHub repo only if Dhruv asks.
-4. Submission zip: `git archive --format=zip --prefix=coding-task-factory/ -o ../coding-task-factory.zip HEAD`.
+## Product bar (what makes this world class)
+1. Mutation score per task: mutate the reference solution; tests must kill mutants.
+2. Independent second solution from instruction.md alone must pass the tests
+   (tests check behaviour, not one implementation).
+3. Spec coverage check: every tested behaviour is stated in instruction.md; no
+   solution leakage.
+4. Features grounded in real demand (click issues/feature requests not implemented
+   upstream), verified absent upstream.
+5. Measured diversity across subsystems and interaction types.
+6. Self-repair loop with every failure logged.
+7. Record/replay of all model calls → byte-identical re-runs without API keys;
+   pinned commit, image digests, Harbor version; one command runs everything.
+8. CI that re-runs harbor nop/oracle on every push.
+9. Run 2+ real agents through Harbor to show tasks discriminate model ability.
+10. Clear 3-minute end-to-end demo video.
 
-## Rules
-- Python 3.10+, needs git, pytest, coverage. Run everything from repo root.
-- Don't change results in `out/` by hand; regenerate with the CLI.
-- Don't fabricate numbers in README; update them from `out/*/REPORT.md`.
+## Current code (reuse, don't discard)
+`taskfactory/` (Python): sandboxed pytest runner + JUnit parsing, coverage map,
+surgical AST edits/diffs, AST mutation engine (`strategies/bug_injection.py` →
+reuse for mutation testing of reference solutions), validation, LLM client
+(`llm.py`, Anthropic/OpenAI-compatible), `strategies/llm_feature.py` (LLM-invented
+features: the basis of the new pipeline). Demo targets in `targets/` and the
+feature_removal/bug_injection task types do NOT comply with the rules: keep only as
+internal tooling, never as submitted tasks.
