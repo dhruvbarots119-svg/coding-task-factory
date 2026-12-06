@@ -1,0 +1,256 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57c4284..767717fcbf51 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -144,9 +144,13 @@ def augment_usage_errors(
+         raise
+ 
+ 
++_PARAM_ORDERS = ("invocation", "declaration", "dependency")
++
++
+ def iter_params_for_processing(
+     invocation_order: cabc.Sequence[Parameter],
+     declaration_order: cabc.Sequence[Parameter],
++    param_order: str = "invocation",
+ ) -> list[Parameter]:
+     """Returns all declared parameters in the order they should be processed.
+ 
+@@ -156,10 +160,21 @@ def iter_params_for_processing(
+     The invocation order takes precedence over the declaration order. I.e. the
+     order in which the user provided them to the CLI is respected.
+ 
++    ``param_order`` selects the strategy: ``"invocation"`` (default),
++    ``"declaration"`` or ``"dependency"``. Eager parameters always come
++    first.
++
+     This behavior and its effect on callback evaluation is detailed at:
+     https://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order
+     """
+ 
++    if param_order != "invocation":
++        eager = [p for p in declaration_order if p.is_eager]
++        lazy = [p for p in declaration_order if not p.is_eager]
++        if param_order == "declaration":
++            return [*eager, *lazy]
++        return [*_sort_dependencies(eager), *_sort_dependencies(lazy)]
++
+     def sort_key(item: Parameter) -> tuple[bool, float]:
+         try:
+             idx: float = invocation_order.index(item)
+@@ -171,6 +186,56 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _sort_dependencies(group: cabc.Sequence[Parameter]) -> list[Parameter]:
++    """Stable topological sort of ``group`` following ``process_after``.
++
++    A parameter is only moved as far as needed for its dependencies to
++    precede it. Dependencies that are not part of ``group`` are ignored.
++
++    :param group: Parameters in declaration order.
++    """
++    by_name: dict[str, list[Parameter]] = {}
++    for param in group:
++        by_name.setdefault(param.name, []).append(param)
++
++    result: list[Parameter] = []
++    remaining = {name: len(items) for name, items in by_name.items()}
++    deferred: list[Parameter] = []
++
++    def ready(param: Parameter) -> bool:
++        return all(
++            remaining.get(dep, 0) == 0 or dep == param.name
++            for dep in param.process_after
++        )
++
++    def place(param: Parameter) -> None:
++        result.append(param)
++        remaining[param.name] -= 1
++
++    def flush() -> None:
++        progress = True
++        while progress:
++            progress = False
++            for waiting in deferred:
++                if ready(waiting):
++                    deferred.remove(waiting)
++                    place(waiting)
++                    progress = True
++                    break
++
++    for param in group:
++        if ready(param):
++            place(param)
++            flush()
++        else:
++            deferred.append(param)
++
++    # Unreachable for validated commands, kept so no parameter is dropped.
++    result.extend(deferred)
++
++    return result
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -340,6 +405,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    param_order: str
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -360,6 +426,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        param_order: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +574,19 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if param_order is None:
++            param_order = parent.param_order if parent is not None else "invocation"
++
++        if param_order not in _PARAM_ORDERS:
++            raise ValueError(
++                f"'param_order' must be one of {', '.join(_PARAM_ORDERS)},"
++                f" got {param_order!r}."
++            )
++
++        #: How parameters are ordered for processing: ``"invocation"``,
++        #: ``"declaration"`` or ``"dependency"``.
++        self.param_order = param_order
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1076,6 +1156,59 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._validate_process_after()
++
++    def _validate_process_after(self) -> None:
++        """Check the ``process_after`` declarations of the parameters.
++
++        :raises TypeError: A name matches no parameter.
++        :raises ValueError: An eager parameter depends on a non-eager one.
++        :raises RuntimeError: The declarations contain a cycle.
++        """
++        params = self.params
++        by_name: dict[str, list[Parameter]] = {}
++        for param in params:
++            by_name.setdefault(param.name, []).append(param)
++
++        for param in params:
++            for dep in param.process_after:
++                if dep not in by_name:
++                    raise TypeError(
++                        f"Parameter {param.name!r} has 'process_after' on"
++                        f" unknown parameter {dep!r}."
++                    )
++
++        for param in params:
++            if not param.is_eager:
++                continue
++            for dep in param.process_after:
++                if any(not other.is_eager for other in by_name[dep]):
++                    raise ValueError(
++                        f"Eager parameter {param.name!r} cannot be processed"
++                        f" after non-eager parameter {dep!r}."
++                    )
++
++        graph = {
++            name: [d for p in group for d in p.process_after]
++            for name, group in by_name.items()
++        }
++        done: set[str] = set()
++        stack: list[str] = []
++
++        def visit(name: str) -> None:
++            if name in stack:
++                cycle = [*stack[stack.index(name) :], name]
++                raise RuntimeError(f"Cycle in 'process_after': {' -> '.join(cycle)}")
++            if name in done:
++                return
++            stack.append(name)
++            for dep in graph[name]:
++                visit(dep)
++            stack.pop()
++            done.add(name)
++
++        for name in graph:
++            visit(name)
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1371,7 +1504,9 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        for param in iter_params_for_processing(
++            param_order, self.get_params(ctx), ctx.param_order
++        ):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2255,6 +2390,9 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param process_after: tuple of names of parameters that must be processed
++        before this one when the context ``param_order`` is ``"dependency"``.
++        Validated when the command is created in every mode.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2462,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    process_after: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2352,7 +2491,12 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        process_after: tuple[str, ...] = (),
+     ) -> None:
++        if not isinstance(process_after, tuple):
++            raise TypeError("'process_after' must be a tuple of parameter names.")
++
++        self.process_after = process_after
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+@@ -2426,7 +2570,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2440,6 +2584,11 @@ class Parameter(ABC):
+             "help": self.help,
+         }
+ 
++        if self.process_after:
++            info_dict["process_after"] = list(self.process_after)
++
++        return info_dict
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 

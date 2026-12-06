@@ -1,0 +1,428 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab023a658..0dbeb01ff944 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -32,6 +32,7 @@ from .exceptions import BadArgumentUsage as BadArgumentUsage
+ from .exceptions import BadOptionUsage as BadOptionUsage
+ from .exceptions import BadParameter as BadParameter
+ from .exceptions import ClickException as ClickException
++from .exceptions import ErrorReporter as ErrorReporter
+ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57c4284..01f246a860ff 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -14,6 +14,7 @@ from collections import Counter
+ from contextlib import AbstractContextManager
+ from contextlib import contextmanager
+ from contextlib import ExitStack
++from functools import partial
+ from functools import update_wrapper
+ from gettext import gettext as _
+ from gettext import ngettext
+@@ -26,6 +27,7 @@ from ._utils import UNSET
+ from .exceptions import Abort
+ from .exceptions import BadParameter
+ from .exceptions import ClickException
++from .exceptions import ErrorReporter
+ from .exceptions import Exit
+ from .exceptions import MissingParameter
+ from .exceptions import NoArgsIsHelpError
+@@ -281,6 +283,12 @@ class Context:
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
+ 
++    :param error_reporter: an :class:`~click.ErrorReporter` controlling how
++        errors are shown. Inherited from the parent context by default.
++
++    .. versionchanged:: 8.6.0
++        Added the ``error_reporter`` parameter.
++
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+         Click 9.0. ``args`` will contain remaining unparsed tokens.
+@@ -336,6 +344,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    error_reporter: ErrorReporter | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +369,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        error_reporter: ErrorReporter | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +517,12 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if error_reporter is None and parent is not None:
++            error_reporter = parent.error_reporter
++
++        #: Controls how errors are reported in standalone mode.
++        self.error_reporter = error_reporter
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -562,6 +578,15 @@ class Context:
+         tb: TracebackType | None,
+     ) -> bool | None:
+         self._depth -= 1
++
++        # Remember the innermost context an error went through, so that the
++        # error reporter of that context can be used once it is caught.
++        if exc_value is not None and getattr(exc_value, "_click_context", None) is None:
++            try:
++                exc_value._click_context = self  # type: ignore[attr-defined]
++            except (AttributeError, TypeError):
++                pass
++
+         exit_result: bool | None = None
+         if self._depth == 0:
+             exit_result = self._close_with_exception_info(exc_type, exc_value, tb)
+@@ -1551,7 +1576,7 @@ class Command:
+         # teardown writes the message and exits, and the outermost handler
+         # holds one policy for every interrupt arriving that late: the
+         # message may be lost, the intended exit code still wins.
+-        report: cabc.Callable[[], None] | None = None
++        report: cabc.Callable[[], object] | None = None
+         exit_code = 1
+ 
+         try:
+@@ -1599,15 +1624,28 @@ class Command:
+                     raise
+ 
+                 report, exit_code = e.show, e.exit_code
+-            except OSError as e:
+-                if e.errno != errno.EPIPE:
++                found = self._find_error_reporter(e)
++
++                if found is not None and not isinstance(e, NoArgsIsHelpError):
++                    report = partial(found[0].report, e, found[1])
++            except Exception as e:
++                found = self._find_error_reporter(e) if standalone_mode else None
++                resolved = found[0]._resolve(e, found[1]) if found is not None else None
++
++                if found is not None and resolved is not None:
++                    report = partial(found[0]._emit, e, found[1], None, resolved)
++                    exit_code = resolved[1]
++                elif isinstance(e, OSError) and e.errno == errno.EPIPE:
++                    sys.stdout = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stdout))
++                    sys.stderr = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stderr))
++                else:
+                     raise
+ 
+-                sys.stdout = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stdout))
+-                sys.stderr = t.cast(t.TextIO, _PacifyFlushWrapper(sys.stderr))
+-
+             if report is not None:
+-                report()
++                result = report()
++
++                if isinstance(result, int):
++                    exit_code = result
+ 
+             sys.exit(exit_code)
+         except (EOFError, KeyboardInterrupt):
+@@ -1616,6 +1654,21 @@ class Command:
+ 
+             sys.exit(exit_code)
+ 
++    @staticmethod
++    def _find_error_reporter(
++        exc: BaseException,
++    ) -> tuple[ErrorReporter, Context] | None:
++        """Return the error reporter and context to use for an exception: the
++        ones of the innermost context the exception was raised in. ``None`` if
++        there is none, or parsing is resilient.
++        """
++        ctx = getattr(exc, "_click_context", None)
++
++        if ctx is None or ctx.resilient_parsing or ctx.error_reporter is None:
++            return None
++
++        return ctx.error_reporter, ctx
++
+     def _main_shell_completion(
+         self,
+         ctx_args: cabc.MutableMapping[str, t.Any],
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38a448d..fc8b3be7b0cc 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -84,15 +84,18 @@ class UsageError(ClickException):
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
+ 
+-    def show(self, file: t.IO[t.Any] | None = None) -> None:
+-        if file is None:
+-            file = get_text_stderr()
+-        color = None
++    def _format_usage_header(self) -> str | None:
++        """Return the usage line followed by the ``Try ... --help`` hint, or
++        ``None`` if there is no context.
++
++        :meta private:
++        """
++        if self.ctx is None:
++            return None
++
+         hint = ""
+-        if (
+-            self.ctx is not None
+-            and self.ctx.command.get_help_option(self.ctx) is not None
+-        ):
++
++        if self.ctx.command.get_help_option(self.ctx) is not None:
+             help_names = self.ctx.command.get_help_option_names(self.ctx)
+             # Pick the longest name (like ``--help`` over ``-h``) for
+             # readability in error messages.
+@@ -101,9 +104,17 @@ class UsageError(ClickException):
+                 option=max(help_names, key=len),
+             )
+             hint = f"{hint}\n"
+-        if self.ctx is not None:
++
++        return f"{self.ctx.get_usage()}\n{hint}"
++
++    def show(self, file: t.IO[t.Any] | None = None) -> None:
++        if file is None:
++            file = get_text_stderr()
++        color = None
++        header = self._format_usage_header()
++        if self.ctx is not None and header is not None:
+             color = self.ctx.color
+-            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
++            echo(header, file=file, color=color)
+         echo(
+             _("Error: {message}").format(message=self.format_message()),
+             file=file,
+@@ -376,3 +387,220 @@ class Exit(RuntimeError):
+ 
+     def __init__(self, code: int = 0) -> None:
+         self.exit_code = code
++
++
++class ErrorReporter:
++    """Controls how errors are shown when a command is run in standalone
++    mode, and which exit code they produce.
++
++    Set it with the ``error_reporter`` context setting. Child contexts inherit
++    the reporter of their parent unless they set their own.
++
++    :param mode: ``"plain"``, ``"styled"`` or ``"json"``.
++    :param label_fg: color of the ``Error:`` label in styled mode.
++    :param message_fg: color of the message in styled mode.
++
++    .. versionadded:: 8.6.0
++    """
++
++    mode: str
++    label_fg: str
++    message_fg: str
++    _own: dict[
++        type[BaseException],
++        tuple[cabc.Callable[[t.Any, Context | None], str | None] | None, int | None],
++    ]
++    _fallbacks: list[
++        dict[
++            type[BaseException],
++            tuple[
++                cabc.Callable[[t.Any, Context | None], str | None] | None, int | None
++            ],
++        ]
++    ]
++
++    def __init__(
++        self,
++        mode: str = "plain",
++        *,
++        label_fg: str = "red",
++        message_fg: str = "red",
++    ) -> None:
++        if mode not in ("plain", "styled", "json"):
++            raise ValueError(
++                f"Invalid mode {mode!r}; expected 'plain', 'styled' or 'json'."
++            )
++
++        self.mode = mode
++        self.label_fg = label_fg
++        self.message_fg = message_fg
++        self._own = {}
++        self._fallbacks = []
++
++    def map(
++        self,
++        exc_type: type[BaseException],
++        handler: cabc.Callable[[t.Any, Context | None], str | None] | None = None,
++        exit_code: int | None = None,
++    ) -> ErrorReporter:
++        """Register an entry for an exception type and return the reporter.
++
++        :param exc_type: the exception class to match, subclasses included.
++        :param handler: called as ``handler(exc, ctx)``. Returns the message,
++            or ``None`` to fall through to the next matching entry.
++        :param exit_code: the exit code to use for this entry.
++        """
++        if not (isinstance(exc_type, type) and issubclass(exc_type, BaseException)):
++            raise TypeError("'exc_type' must be an exception class.")
++
++        self._own[exc_type] = (handler, exit_code)
++        return self
++
++    def merged_with(self, parent: ErrorReporter) -> ErrorReporter:
++        """Return a new reporter with this reporter's settings and mappings,
++        falling back to the mappings of ``parent``. Neither is modified.
++        """
++        rv = type(self)(self.mode, label_fg=self.label_fg, message_fg=self.message_fg)
++        rv._own = dict(self._own)
++        rv._fallbacks = [
++            *(dict(table) for table in self._fallbacks),
++            dict(parent._own),
++            *(dict(table) for table in parent._fallbacks),
++        ]
++        return rv
++
++    @staticmethod
++    def _notes(exc: BaseException) -> list[str]:
++        return [str(note) for note in getattr(exc, "__notes__", None) or ()]
++
++    def _resolve(
++        self, exc: BaseException, ctx: Context | None
++    ) -> tuple[str, int, list[str]] | None:
++        """Find the message, exit code and notes for an exception, or ``None``
++        if a non-click exception is not mapped.
++
++        :meta private:
++        """
++        is_click = isinstance(exc, ClickException)
++        default_message = exc.format_message() if is_click else str(exc)  # type: ignore[attr-defined]
++        default_code: int = exc.exit_code if is_click else 1  # type: ignore[attr-defined]
++        notes = self._notes(exc)
++
++        for cls in type(exc).__mro__:
++            for table in (self._own, *self._fallbacks):
++                entry = table.get(cls)
++
++                if entry is None:
++                    continue
++
++                handler, code = entry
++                final_code = default_code if code is None else code
++
++                if handler is None:
++                    return default_message, final_code, notes
++
++                try:
++                    message = handler(exc, ctx)
++                except Exception as handler_exc:
++                    notes.append(f"Error handler failed: {handler_exc!r}")
++                    return default_message, final_code, notes
++
++                if message is not None:
++                    return message, final_code, notes
++
++        if is_click:
++            return default_message, default_code, notes
++
++        return None
++
++    def report(
++        self,
++        exc: BaseException,
++        ctx: Context | None = None,
++        file: t.IO[t.Any] | None = None,
++    ) -> int:
++        """Write the report for an exception and return the exit code.
++
++        :param exc: the exception to report.
++        :param ctx: the context the error was raised in.
++        :param file: where to write, standard error by default.
++        """
++        if isinstance(exc, NoArgsIsHelpError):
++            exc.show(file)
++            return exc.exit_code
++
++        resolved = self._resolve(exc, ctx)
++
++        if resolved is None:
++            resolved = (str(exc), 1, self._notes(exc))
++
++        return self._emit(exc, ctx, file, resolved)
++
++    def _emit(
++        self,
++        exc: BaseException,
++        ctx: Context | None,
++        file: t.IO[t.Any] | None,
++        resolved: tuple[str, int, list[str]],
++    ) -> int:
++        """Write an already resolved report and return its exit code.
++
++        :meta private:
++        """
++        message, exit_code, notes = resolved
++
++        if file is None:
++            file = get_text_stderr()
++
++        if self.mode == "json":
++            import json
++
++            param = exc.param if isinstance(exc, BadParameter) else None
++            data = {
++                "type": type(exc).__name__,
++                "message": message,
++                "exit_code": exit_code,
++                "param": param.name if param is not None else None,
++                "command_path": ctx.command_path if ctx is not None else None,
++                "notes": notes,
++            }
++            echo(json.dumps(data), file=file)
++            return exit_code
++
++        usage_ctx = exc.ctx if isinstance(exc, UsageError) else None
++
++        if ctx is not None:
++            color = ctx.color
++        elif usage_ctx is not None:
++            color = usage_ctx.color
++        elif isinstance(exc, ClickException):
++            color = exc.show_color
++        else:
++            color = None
++
++        if isinstance(exc, UsageError) and usage_ctx is not None:
++            header = exc._format_usage_header()
++            echo(header, file=file, color=color)
++
++        if self.mode == "styled":
++            from .termui import style
++
++            prefix, _sep, suffix = _("Error: {message}").partition("{message}")
++            label = prefix.rstrip()
++            gap = prefix[len(label) :]
++            line = (
++                style(label, fg=self.label_fg, bold=True)
++                + gap
++                + style(message, fg=self.message_fg)
++                + suffix
++            )
++        else:
++            line = _("Error: {message}").format(message=message)
++
++        lines = [line]
++
++        for note in notes:
++            lines.extend(f"    {part}" for part in note.splitlines() or [""])
++
++        echo("\n".join(lines), file=file, color=color)
++        return exit_code

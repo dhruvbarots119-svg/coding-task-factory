@@ -2,6 +2,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.egg-info/
-out/cache/
-out/*.log
-out/repeatability/seed*/tasks/
+.venv/
+.cache/
+.DS_Store
+output/harbor-jobs/
+jobs/
+output/drafts/
+video/build/
+video/*.mp4

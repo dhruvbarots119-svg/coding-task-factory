@@ -1,0 +1,191 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab023a658..0494a7e97ee2 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -17,8 +17,10 @@ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+ from .decorators import argument as argument
+ from .decorators import command as command
++from .decorators import command_tree_option as command_tree_option
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
++from .decorators import export_command_tree as export_command_tree
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c45550c..7086668f9a12 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,171 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++_TREE_FIELDS = ("path", "usage", "help", "short_help")
++
++
++def export_command_tree(
++    command: Command,
++    info_name: str | None = None,
++    *,
++    include_hidden: bool = False,
++    max_depth: int | None = None,
++    fields: t.Sequence[str] = ("path", "usage", "help", "short_help"),
++) -> dict[str, t.Any]:
++    """Export a command and all of its subcommands as one nested ``dict``.
++
++    Every node carries its full command path, usage line and help, which
++    :meth:`Command.to_info_dict` does not provide. Contexts are created
++    with resilient parsing, so no callbacks, prompts or missing-value
++    errors occur.
++
++    :param command: The root command to export.
++    :param info_name: Name of the root. Defaults to the command's name.
++    :param include_hidden: Also export hidden subcommands, flagged with
++        ``hidden: True``.
++    :param max_depth: Depth at which groups are truncated. The root is at
++        depth 0. ``None`` means unlimited.
++    :param fields: Which of ``path``, ``usage``, ``help`` and
++        ``short_help`` to include in each node.
++    :raise ValueError: ``fields`` or ``max_depth`` is invalid.
++
++    .. versionadded:: 8.5.1
++    """
++    fields = tuple(fields)
++
++    for field in fields:
++        if field not in _TREE_FIELDS:
++            raise ValueError(
++                f"Unknown field {field!r}. Valid fields: path, usage, help, short_help."
++            )
++
++    if max_depth is not None and max_depth < 0:
++        raise ValueError("max_depth must be non-negative.")
++
++    def build(
++        cmd: Command,
++        name: str | None,
++        ctx: Context,
++        depth: int,
++        ancestors: tuple[Command, ...],
++        cycle: bool,
++    ) -> dict[str, t.Any]:
++        node: dict[str, t.Any] = {"name": name}
++
++        for field in fields:
++            if field == "path":
++                node["path"] = ctx.command_path
++            elif field == "usage":
++                node["usage"] = cmd.get_usage(ctx)
++            elif field == "help":
++                node["help"] = cmd.help
++            else:
++                node["short_help"] = cmd.get_short_help_str()
++
++        is_group = isinstance(cmd, Group)
++        node["deprecated"] = cmd.deprecated
++        node["hidden"] = cmd.hidden
++        node["chain"] = cmd.chain if isinstance(cmd, Group) else False
++        node["params"] = [param.to_info_dict() for param in cmd.get_params(ctx)]
++
++        truncated = is_group and max_depth is not None and depth >= max_depth
++
++        if truncated:
++            node["truncated"] = True
++
++        if cycle:
++            node["cycle"] = True
++
++        if not is_group or truncated or cycle:
++            return node
++
++        assert isinstance(cmd, Group)
++        children: list[dict[str, t.Any]] = []
++
++        for child_name in cmd.list_commands(ctx):
++            try:
++                child = cmd.get_command(ctx, child_name)
++
++                if child is None:
++                    continue
++
++                if child.hidden and not include_hidden:
++                    continue
++
++                is_cycle = any(child is a for a in ancestors)
++                child_ctx = child.make_context(
++                    child_name, [], parent=ctx, resilient_parsing=True
++                )
++
++                with child_ctx:
++                    children.append(
++                        build(
++                            child,
++                            child_name,
++                            child_ctx,
++                            depth + 1,
++                            (*ancestors, child),
++                            is_cycle,
++                        )
++                    )
++            except Exception as e:
++                children.append(
++                    {"name": child_name, "error": f"{type(e).__name__}: {e}"}
++                )
++
++        node["commands"] = children
++        return node
++
++    root_name = info_name if info_name is not None else command.name
++    root_ctx = command.make_context(root_name, [], resilient_parsing=True)
++
++    with root_ctx:
++        return build(command, root_name, root_ctx, 0, (command,), False)
++
++
++def command_tree_option(
++    *param_decls: str,
++    include_hidden: bool = False,
++    max_depth: int | None = None,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add a hidden ``--dump-command-tree`` option which prints the
++    command tree as JSON and exits. See :func:`export_command_tree`.
++
++    :param param_decls: One or more option names. Defaults to the single
++        value ``"--dump-command-tree"``.
++    :param include_hidden: Also export hidden subcommands.
++    :param max_depth: Depth at which groups are truncated.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++
++    .. versionadded:: 8.5.1
++    """
++
++    def dump_tree(ctx: Context, param: Parameter, value: bool) -> None:
++        """Callback that prints the command tree as JSON and exits."""
++        if not value or ctx.resilient_parsing:
++            return
++
++        import json
++
++        tree = export_command_tree(
++            ctx.command,
++            ctx.info_name,
++            include_hidden=include_hidden,
++            max_depth=max_depth,
++        )
++        echo(json.dumps(tree, indent=2, default=str))
++        ctx.exit()
++
++    if not param_decls:
++        param_decls = ("--dump-command-tree",)
++
++    kwargs.setdefault("is_flag", True)
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("hidden", True)
++    kwargs.setdefault("help", _("Print the command tree as JSON and exit."))
++    kwargs.setdefault("callback", dump_tree)
++    return option(*param_decls, **kwargs)

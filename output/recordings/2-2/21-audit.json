@@ -1,0 +1,12 @@
+{
+ "step": "audit",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "a149e95471ec0cf4eb85c514ac3f5cec67b4e14e7aec9e63ae99d20aa743efb4",
+ "seconds": 34.7,
+ "usage": {
+  "input_tokens": 14386,
+  "output_tokens": 1740
+ },
+ "reply": "{\"gaps\": [], \"requirement_changes\": \"\"}"
+}

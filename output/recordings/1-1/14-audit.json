@@ -1,0 +1,12 @@
+{
+ "step": "audit",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "7ef8cceafce4ae722fb8cc00c80221f2ffd56cc9cb0bbdf16286ca7838a1fd35",
+ "seconds": 33.4,
+ "usage": {
+  "input_tokens": 13659,
+  "output_tokens": 3662
+ },
+ "reply": "```json\n{\n  \"gaps\": [\n    \"test_resilient_parsing_resets_failed_values_to_missing asserts `ctx.params[\\\"foo\\\"] is None` and `ctx.params[\\\"tag\\\"] is None` on the context returned by `make_context(..., resilient_parsing=True)`, where no command callback runs. Requirement 6 says a missing or reset value is the UNSET marker and is converted to None only when the command callback is invoked. It does not say what `ctx.params` holds after `make_context` returns for a value reset under resilient parsing.\",\n    \"The same test asserts `seen == [True]`, i.e. that `\\\"foo\\\" in ctx.params` when the dependent's callable runs after `foo` failed conversion under resilient parsing. The requirement does not say outright that a reset parameter with `expose_value=True` is still present as a key, with the UNSET marker, while dependents are processed.\"\n  ],\n  \"requirement_changes\": \"Under resilient_parsing, a parameter whose value failed and was reset to missing (with no default) is still present as a key in ctx.params while later parameters are processed, holding the UNSET marker. Once make_context returns, such a parameter appears in ctx.params as None, even though the command callback has not run. A reset or missing value for a parameter processed later, such as one whose type_from_context callable raised ValueError or LookupError, is likewise None in the returned context.\"\n}\n```"
+}

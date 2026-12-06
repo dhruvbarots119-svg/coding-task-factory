@@ -1,0 +1,1320 @@
+{
+ "repository": "https://github.com/pallets/click.git",
+ "version": "8.5.1",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "seed": 4,
+ "hard": true,
+ "upstream_heads": {
+  "origin": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "origin/main": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "origin/parser-rewrite-1": "72f2aae97660ac2bd66893bed6c53857cee0f112",
+  "origin/stable": "25b998df062b240c95e3686c93c729f28ab11a3d"
+ },
+ "existing_tests": 2434,
+ "tasks": [
+  {
+   "slot": 1,
+   "area": "parameter types and value conversion",
+   "kind": "an opt-in change to an existing lookup, ordering or fallback behaviour",
+   "accepted": true,
+   "events": [
+    {
+     "event": "idea: Parameter types resolved from already-parsed parameters (dynamic choice options)",
+     "new_names": [
+      "type_from_context",
+      "type_depends_on",
+      "Parameter.resolve_type"
+     ],
+     "request": 928
+    },
+    {
+     "event": "round 1: 65 feature tests work, 2 fail, 0 pass without the feature, 7 existing tests break",
+     "failing": [
+      "tests/test_context_resolved_param_types.py::test_missing_dependency_is_absent_and_none_falls_back_to_static_type",
+      "tests/test_context_resolved_param_types.py::test_resilient_parsing_resets_failed_values_to_missing"
+     ],
+     "not_new": [],
+     "broken": [
+      "tests/test_info_dict.py::test_command[Command]",
+      "tests/test_info_dict.py::test_command[Group]",
+      "tests/test_info_dict.py::test_command[Nested Group]",
+      "tests/test_info_dict.py::test_context",
+      "tests/test_info_dict.py::test_parameter[Argument]",
+      "tests/test_info_dict.py::test_parameter[Flag Option]",
+      "tests/test_info_dict.py::test_parameter[Option]"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Item 11 contradicts the existing info-dict tests, which expect exactly the old key set for unused parameters. Change it to: `Parameter.to_info_dict` adds a `type_depends_on` key (a list of the declared names) only when `type_depends_on` is non-empty. When the feature is unused the key is omitted, so existing output is byte-identical. Item 6 must also be corrected. The claim that a dependency which was missing, unset or failed is 'simply absent' from `ctx.params` conflicts with how click already stores values. Click stores every exposed parameter in `ctx.params`, and a missing or reset value is stored as `None` (or its default), which existing code and tests rely on. Replace the claim with: `ctx.params` holds exactly what click has stored so far for the parameters already processed. A dependency that was missing, unset or reset after a failure under `resilient_parsing` appears with its normal stored value (`None` or its default). A parameter with `expose_value=False` is not present. Item 10 should say the completion fallback applies when a dependency is not in `ctx.params`, or when the callable raises, for example by indexing with `None`.",
+     "solution_problem": "`Parameter.to_info_dict` always adds `\"type_depends_on\": []`. That breaks the existing `tests/test_info_dict.py` cases (`test_command`, `test_context`, `test_parameter`), which expect no such key for parameters that do not use the feature. It should add the key only when `self.type_depends_on` is non-empty, for example `if self.type_depends_on: info[\"type_depends_on\"] = list(self.type_depends_on)`. The rest of the solution is consistent with click's normal storage of missing values in `ctx.params`, so no change is needed there.",
+     "tests_problem": "`test_to_info_dict_reports_dependencies_and_static_type` asserts `click.Option([\"--foo\"]).to_info_dict()[\"type_depends_on\"] == []`. It should assert that the key is absent when the feature is unused, and keep the `[\"foo\"]` assertions for parameters that declare dependencies. `test_missing_dependency_is_absent_and_none_falls_back_to_static_type` expects `seen == [False]`. A missing `--foo` is stored in `ctx.params` as `None`, so it should assert `seen == [True]`, or better, record `ctx.params.get(\"foo\")` and assert it is `None`. `test_resilient_parsing_resets_failed_values_to_missing` has the same wrong `seen == [False]` assertion for a `--foo` that failed conversion and was reset to `None`. It should assert `seen == [True]`. Its remaining assertions are fine: `ctx.params[\"foo\"] is None` and `ctx.params[\"tag\"] == \"q\"`. `test_callable_sees_only_already_processed_parameters` is fine, since it only checks that unprocessed parameters are absent."
+    },
+    {
+     "event": "round 2: 66 feature tests work, 1 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [
+      "tests/test_context_resolved_param_types.py::test_missing_dependency_is_absent_and_none_falls_back_to_static_type"
+     ],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Requirement 6 is inconsistent. It says the callable sees exactly what click has stored so far, but it also says a missing or unset dependency appears as None or its default. Click's internal storage for a missing dependency with no default is the UNSET sentinel, and it only becomes None when the command callback is invoked. Clarify that the callable sees the raw stored value in ctx.params. For a missing dependency with no default, this is click's internal unset marker, not necessarily None. Callables should not rely on it being None. Alternatively, if None is wanted, state explicitly that missing values are normalized to None in ctx.params before the callable runs.",
+     "solution_problem": "Nothing clearly wrong. The solution passes ctx.params through as click stores it, which matches 'exactly what click has stored so far'. A missing dependency therefore shows up as the internal UNSET sentinel. The solution does not normalize it to None, and the requirement text does not firmly demand that.",
+     "tests_problem": "test_missing_dependency_is_absent_and_none_falls_back_to_static_type wrongly asserts seen == [None]. It should not depend on the internal sentinel. It should assert that the callable ran once, that the dependency was not a real value (for example `seen[0] is None or seen[0] is click.core.UNSET`, or just that it is not a str), and that n converted with the static int type to 5."
+    },
+    {
+     "event": "round 3: 67 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 2 unstated expectations",
+     "gaps": [
+      "test_resilient_parsing_resets_failed_values_to_missing asserts `ctx.params[\"foo\"] is None` and `ctx.params[\"tag\"] is None` on the context returned by `make_context(..., resilient_parsing=True)`, where no command callback runs. Requirement 6 says a missing or reset value is the UNSET marker and is converted to None only when the command callback is invoked. It does not say what `ctx.params` holds after `make_context` returns for a value reset under resilient parsing.",
+      "The same test asserts `seen == [True]`, i.e. that `\"foo\" in ctx.params` when the dependent's callable runs after `foo` failed conversion under resilient parsing. The requirement does not say outright that a reset parameter with `expose_value=True` is still present as a key, with the UNSET marker, while dependents are processed."
+     ]
+    },
+    {
+     "event": "mutation: 36/40 caught"
+    },
+    {
+     "event": "round 4: 71 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 0.99"
+    },
+    {
+     "event": "final mutation score: 40/40",
+     "survivors": []
+    },
+    {
+     "event": "feature tests passed 5 more times"
+    },
+    {
+     "event": "blind attempt: 0/71 feature tests, 0 existing tests broken",
+     "failed": [
+      "edits did not apply"
+     ]
+    },
+    {
+     "event": "audit after blind attempt: 2 gaps",
+     "gaps": [
+      "test_completion_swallows_callable_errors[Boom] expects the completion run (resilient parsing) to exit 0 and fall back to the static choices when the callable raises Boom for `--tag` given with no value. This only works if `process_value` does not call the callable when the parameter has no value at all (command line value absent, no env, no default_map, no default, no prompt). Otherwise Boom would propagate out of `make_context`, because the requirement says other exceptions propagate unchanged. The requirement never says whether the callable runs for a parameter whose value is missing/UNSET. It also never says whether a failed or skipped resolution during parsing is retried later by `shell_complete`.",
+      "test_prompt_revalidates_against_resolved_type asserts the prompt text is exactly 'Tag: ' even though the resolved type is Choice(['x1','x2']). Click's prompt appends the choices, giving 'Tag (x1, x2): ', when it is handed a Choice type. The requirement says the prompt text is 'shown as before' but does not say that the choice suffix and any default or metavar display must come from the static type. Only the validation of re-prompted input uses the resolved type."
+     ]
+    },
+    {
+     "event": "second blind attempt: 71/71 feature tests, 0 existing tests broken"
+    },
+    {
+     "event": "harbor rewards: {'nop': 0.0, 'oracle': 1.0}"
+    }
+   ],
+   "task": "click-context-resolved-param-types",
+   "title": "Parameter types resolved from already-parsed parameters (dynamic choice options)",
+   "use_case": "A user wants `--tag` to be a `Choice` whose values depend on the parsed values of `--foo` and `--bar`, which a static `type` cannot express and which people currently hack around with callbacks. With this feature the type is built per invocation from the parsed values, so conversion, error messages, prompts and shell completion all validate against the right choices.",
+   "new_names": [
+    "type_from_context",
+    "type_depends_on",
+    "Parameter.resolve_type"
+   ],
+   "request": {
+    "number": 928,
+    "title": "dynamic choice options",
+    "url": "https://github.com/pallets/click/issues/928",
+    "upvotes": 8,
+    "comments": 2,
+    "excerpt": "We have [dynamic default values](http://click.pocoo.org/dev/options/#dynamic-defaults-for-prompts) via lambda, I'd see myself often hacking around what could be achieved with dynamic types, ideally with the context available to react upon already parsed options/arguments: ``` @click.group() @click.option('--foo') def cmd(foo): pass @cmd.command() @click.option('--bar') @click.option('--tag', type=lambda ctx: click.Choice(dynamic_list_depending_on_foo_and_bar)) ``` With the above I see the issue often knowing how many arguments tag is going to eat from the command line. Maybe better: ``` @click"
+   },
+   "feature_tests": 71,
+   "regression_tests": 2434,
+   "patch_lines": 175,
+   "mutation": {
+    "total": 40,
+    "caught": 40,
+    "survivors": []
+   },
+   "blind": {
+    "total": 71,
+    "passed": 71,
+    "broken": 0,
+    "failed": {}
+   },
+   "harbor": {
+    "nop": {
+     "agent": "nop",
+     "reward": 0.0,
+     "details": {
+      "reward": 0.0,
+      "feature_tests": {
+       "passed": 0,
+       "total": 71,
+       "failed": [
+        "tests/test_context_resolved_param_types.py::test_arguments_can_use_resolved_types",
+        "tests/test_context_resolved_param_types.py::test_attributes_are_stored_and_default_to_none",
+        "tests/test_context_resolved_param_types.py::test_callable_runs_once_per_parameter_per_context",
+        "tests/test_context_resolved_param_types.py::test_callable_sees_only_already_processed_parameters",
+        "tests/test_context_resolved_param_types.py::test_callbacks_run_dependency_first_and_receive_resolved_value",
+        "tests/test_context_resolved_param_types.py::test_chained_invocations_of_same_command_do_not_share_resolution",
+        "tests/test_context_resolved_param_types.py::test_choice_depends_on_parsed_value",
+        "tests/test_context_resolved_param_types.py::test_completion_falls_back_when_dependency_missing",
+        "tests/test_context_resolved_param_types.py::test_completion_swallows_callable_errors[Boom]",
+        "tests/test_context_resolved_param_types.py::test_completion_swallows_callable_errors[KeyError]",
+        "tests/test_context_resolved_param_types.py::test_completion_swallows_callable_errors[ValueError]",
+        "tests/test_context_resolved_param_types.py::test_completion_uses_resolved_type",
+        "tests/test_context_resolved_param_types.py::test_concurrent_parses_resolve_independently",
+        "tests/test_context_resolved_param_types.py::test_custom_shell_complete_takes_precedence",
+        "tests/test_context_resolved_param_types.py::test_dependency_cycle_raises_naming_parameters[names0]",
+        "tests/test_context_resolved_param_types.py::test_dependency_cycle_raises_naming_parameters[names1]",
+        "tests/test_context_resolved_param_types.py::test_dependency_names_are_parameter_names_not_flags",
+        "tests/test_context_resolved_param_types.py::test_dependency_on_parent_command_parameter_raises",
+        "tests/test_context_resolved_param_types.py::test_dependency_processed_before_dependent",
+        "tests/test_context_resolved_param_types.py::test_dependency_value_is_already_converted",
+        "tests/test_context_resolved_param_types.py::test_eager_parameter_depending_on_non_eager_raises",
+        "tests/test_context_resolved_param_types.py::test_empty_exception_message_falls_back_to_str_of_exception",
+        "tests/test_context_resolved_param_types.py::test_envvar_value_is_validated_against_resolved_type",
+        "tests/test_context_resolved_param_types.py::test_help_uses_static_type",
+        "tests/test_context_resolved_param_types.py::test_invalid_dependency_names_raise[deps0]",
+        "tests/test_context_resolved_param_types.py::test_invalid_dependency_names_raise[deps1]",
+        "tests/test_context_resolved_param_types.py::test_invalid_dependency_names_raise[deps2]",
+        "tests/test_context_resolved_param_types.py::test_invalid_dependency_names_raise[deps3]",
+        "tests/test_context_resolved_param_types.py::test_invalid_dependency_names_raise[deps4]",
+        "tests/test_context_resolved_param_types.py::test_invalid_value_is_bad_parameter_with_existing_message",
+        "tests/test_context_resolved_param_types.py::test_key_error_in_callable_is_bad_parameter",
+        "tests/test_context_resolved_param_types.py::test_missing_dependency_is_not_a_real_value_and_none_falls_back_to_static_type",
+        "tests/test_context_resolved_param_types.py::test_nested_commands_resolve_independently",
+        "tests/test_context_resolved_param_types.py::test_no_state_leaks_between_invocations_and_static_type_untouched",
+        "tests/test_context_resolved_param_types.py::test_non_eager_may_depend_on_eager_and_eagerness_is_honoured",
+        "tests/test_context_resolved_param_types.py::test_order_unchanged_for_commands_not_using_the_feature",
+        "tests/test_context_resolved_param_types.py::test_other_exceptions_propagate_unchanged[Boom]",
+        "tests/test_context_resolved_param_types.py::test_other_exceptions_propagate_unchanged[TypeError]",
+        "tests/test_context_resolved_param_types.py::test_parameter_source_is_unaffected",
+        "tests/test_context_resolved_param_types.py::test_prompt_retries_do_not_rerun_callable",
+        "tests/test_context_resolved_param_types.py::test_prompt_revalidates_against_resolved_type",
+        "tests/test_context_resolved_param_types.py::test_required_option_still_reports_missing",
+        "tests/test_context_resolved_param_types.py::test_resilient_parsing_resets_failed_values_to_missing",
+        "tests/test_context_resolved_param_types.py::test_resolve_type_callable_returning_none_returns_static_type_and_caches",
+        "tests/test_context_resolved_param_types.py::test_resolve_type_returns_cached_resolved_type_per_context",
+        "tests/test_context_resolved_param_types.py::test_resolve_type_without_callable_returns_static_type",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[cmdline-a-5]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[cmdline-b-5.0]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[default-a-5]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[default-b-5.0]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[default_map-a-5]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[default_map-b-5.0]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[env-a-5]",
+        "tests/test_context_resolved_param_types.py::test_resolved_type_applies_to_every_value_source[env-b-5.0]",
+        "tests/test_context_resolved_param_types.py::test_returned_type_rejects_bad_input",
+        "tests/test_context_resolved_param_types.py::test_returned_value_goes_through_convert_type[float-1.5-1.5]",
+        "tests/test_context_resolved_param_types.py::test_returned_value_goes_through_convert_type[int-7-7]",
+        "tests/test_context_resolved_param_types.py::test_returned_value_goes_through_convert_type[returned2-3-3]",
+        "tests/test_context_resolved_param_types.py::test_returned_value_goes_through_convert_type[returned4-q-'q']",
+        "tests/test_context_resolved_param_types.py::test_returned_value_goes_through_convert_type[str-abc-'abc']",
+        "tests/test_context_resolved_param_types.py::test_scalar_type_applies_per_element[kw0-args0-(1, 2)]",
+        "tests/test_context_resolved_param_types.py::test_scalar_type_applies_per_element[kw1-args1-(1, 2)]",
+        "tests/test_context_resolved_param_types.py::test_scalar_type_applies_per_element[kw2-args2-((1, 2), (3, 4))]",
+        "tests/test_context_resolved_param_types.py::test_to_info_dict_reports_dependencies_and_static_type",
+        "tests/test_context_resolved_param_types.py::test_transitive_dependencies_declared_in_reverse",
+        "tests/test_context_resolved_param_types.py::test_type_from_context_requires_dependencies[None]",
+        "tests/test_context_resolved_param_types.py::test_type_from_context_requires_dependencies[deps1]",
+        "tests/test_context_resolved_param_types.py::test_validation_happens_before_help_is_processed",
+        "tests/test_context_resolved_param_types.py::test_value_and_lookup_errors_become_bad_parameter[exc0]",
+        "tests/test_context_resolved_param_types.py::test_value_and_lookup_errors_become_bad_parameter[exc1]",
+        "tests/test_context_resolved_param_types.py::test_value_and_lookup_errors_become_bad_parameter[exc2]"
+       ]
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    },
+    "oracle": {
+     "agent": "oracle",
+     "reward": 1.0,
+     "details": {
+      "reward": 1.0,
+      "feature_tests": {
+       "passed": 71,
+       "total": 71,
+       "failed": []
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    }
+   },
+   "rival": 0.9859154929577465,
+   "proposals": 1,
+   "minutes": 5.4
+  },
+  {
+   "slot": 2,
+   "area": "help and usage output",
+   "kind": "a behaviour that changes how two existing features interact",
+   "accepted": true,
+   "events": [
+    {
+     "event": "idea: Named help styles that cascade through nested contexts",
+     "new_names": [
+      "register_help_style",
+      "get_help_style",
+      "list_help_styles",
+      "Command.help_style",
+      "Group.help_style",
+      "Context.help_style",
+      "Context.effective_help_style",
+      "HelpFormatter.default_max_width"
+     ],
+     "request": 561
+    },
+    {
+     "event": "round 1: 53 feature tests work, 0 fail, 1 pass without the feature, 4 existing tests break",
+     "failing": [],
+     "not_new": [
+      "tests/test_named_help_styles.py::test_explicit_max_width_on_formatter_wins"
+     ],
+     "broken": [
+      "tests/test_info_dict.py::test_command[Command]",
+      "tests/test_info_dict.py::test_command[Group]",
+      "tests/test_info_dict.py::test_command[Nested Group]",
+      "tests/test_info_dict.py::test_context"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Requirement 8 and the \"except for the new help_style: None entry\" clause of requirement 10 contradict the existing tests/test_info_dict.py, which compare to_info_dict output exactly. Change them so that Command.to_info_dict and Context.to_info_dict add the \"help_style\" key only when the resolved effective style is not None. When the formatter_class fallback is in use, the key is absent. As a result, programs that never use help_style produce completely identical to_info_dict output. When the key is present it holds the effective style name, resolved from the given context and not validated against the registry. Requirement 10 should then say output is identical with no exception.",
+     "solution_problem": "Command.to_info_dict and Context.to_info_dict always add \"help_style\", including None. This breaks tests/test_info_dict.py::test_command[Command], test_command[Group], test_command[Nested Group] and test_context. The correct behaviour is to add the key only when ctx.effective_help_style is not None. Everything else in the solution is fine.",
+     "tests_problem": "test_to_info_dict_none_fallback_and_unvalidated_names asserts info[\"help_style\"] is None, and the same for info[\"command\"][\"help_style\"], when no style is set. It should assert that \"help_style\" is not in either dict. The assertions for the unregistered name \"never_registered_style\" stay valid. The other to_info_dict tests, where a style is set, remain correct."
+    },
+    {
+     "event": "round 2: 53 feature tests work, 0 fail, 1 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [
+      "tests/test_named_help_styles.py::test_explicit_max_width_on_formatter_wins"
+     ],
+     "broken": []
+    },
+    {
+     "event": "round 3: 54 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 1 unstated expectations",
+     "gaps": [
+      "test_style_applies_to_all_sections declares `@click.argument(\"x\", help=\"the x\")` and expects a `<M>Positional arguments:` heading. Click's `Argument` does not accept `help`, and `--help` pages have no arguments section. The requirement only says \"argument and option sections\", so neither the `help=` keyword on arguments nor the section heading and its text can be derived."
+     ]
+    },
+    {
+     "event": "mutation: 32/32 caught"
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 1.00"
+    },
+    {
+     "event": "round 1: 55 feature tests work, 0 fail, 4 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [
+      "tests/test_named_help_styles.py::test_argument_help_section_default_output",
+      "tests/test_named_help_styles.py::test_argument_help_section_with_mixed_arguments",
+      "tests/test_named_help_styles.py::test_no_argument_help_leaves_output_unchanged",
+      "tests/test_named_help_styles.py::test_argument_class_accepts_help"
+     ],
+     "broken": []
+    },
+    {
+     "event": "round 2: 31 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "sharper tests dropped existing ones, so they were not used"
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 2: reward 1.00"
+    },
+    {
+     "event": "rejected: too easy: claude-haiku-5-5 solved it every time"
+    },
+    {
+     "event": "idea: Equivalent of argparse's add_argument_group, help sections",
+     "new_names": [
+      "help_section",
+      "help_section_order",
+      "help_section_titles",
+      "Command.get_help_sections"
+     ],
+     "request": 373
+    },
+    {
+     "event": "solution edits did not apply",
+     "error": "src/click/core.py: search text found 0 times, must be exactly once:\n    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes all the options into the formatter if they exist.\"\"\"\n        opts = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and not isinstance(param, Argument):\n                opts.append(rv)\n\n        if opts:\n            with formatter.se"
+    },
+    {
+     "event": "round 1: 61 feature tests work, 0 fail, 0 pass without the feature, 7 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": [
+      "tests/test_info_dict.py::test_command[Command]",
+      "tests/test_info_dict.py::test_command[Group]",
+      "tests/test_info_dict.py::test_command[Nested Group]",
+      "tests/test_info_dict.py::test_context",
+      "tests/test_info_dict.py::test_parameter[Argument]",
+      "tests/test_info_dict.py::test_parameter[Flag Option]",
+      "tests/test_info_dict.py::test_parameter[Option]"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Items 9 and 10 conflict with the existing tests in tests/test_info_dict.py. Those tests compare the full to_info_dict output and cannot change. Change item 9 so that Parameter.to_info_dict() adds the key \"help_section\" only when the parameter's help_section is not None, with the stripped title as its value. When help_section is None the key is absent. Change item 10 so that a program that never passes help_section produces exactly the same to_info_dict output as today, with no added entries.",
+     "solution_problem": "Parameter.to_info_dict() always includes \"help_section\": self.help_section, even when it is None. That adds a key to every parameter's info dict and breaks the existing test_info_dict tests (test_parameter, test_command, test_context). It should add the key only when self.help_section is not None. The rest of the solution looks correct.",
+     "tests_problem": "Three new tests assume the key is always present. (1) test_help_section_stripped_and_in_info_dict does make().to_info_dict()[\"help_section\"] is None. It should assert \"help_section\" not in make().to_info_dict(). (2) test_info_dict_only_adds_help_section_key asserts plain[\"help_section\"] is None and pops it from plain. It should assert the key is absent from plain, and that the sectioned dict equals plain plus {\"help_section\": \"S\"}. (3) test_command_info_dict_contains_key_for_all_params asserts that every param dict has the key and that keyed[\"n\"] is None. It should assert that the key is present only for the param with a section (value \"S\") and absent for the others. Also remove the meaningless `or True` assertion in that test."
+    },
+    {
+     "event": "round 2: 61 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 1 unstated expectations",
+     "gaps": [
+      "test_format_options_and_arguments_render_from_sections: the requirement says format_options and format_arguments render from get_help_sections, but not which sections each one writes. The test calls format_arguments and then format_options on one formatter and expects the headings [\"Positional arguments\", \"Options\", \"S\"], each once. An implementation where each method renders every section would print duplicates, and the split between them could be defined in several ways. It is also unclear how the shared first-column width is measured when the two methods are called separately."
+     ]
+    },
+    {
+     "event": "mutation: 39/40 caught"
+    },
+    {
+     "event": "round 3: 65 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 1.00"
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 2: reward 1.00"
+    },
+    {
+     "event": "round 1: 67 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "sharper tests: 2 of 67 now catch it",
+     "caught_by": [
+      "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings0]",
+      "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings1]"
+     ]
+    },
+    {
+     "event": "final mutation score: 38/40",
+     "survivors": [
+      {
+       "path": "src/click/core.py",
+       "line": 1368,
+       "change": "is not -> is",
+       "code": "if self.get_help_option(ctx) is not None:"
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 1411,
+       "change": "in -> not in",
+       "code": "start = titles.index(default_opts) if default_opts in titles else len(titles)"
+      }
+     ]
+    },
+    {
+     "event": "feature tests passed 5 more times"
+    },
+    {
+     "event": "blind attempt: 62/67 feature tests, 0 existing tests broken",
+     "failed": [
+      "tests/test_named_help_sections.py::test_full_help_with_options_section_listed_after_custom_section_and_commands_last",
+      "tests/test_named_help_sections.py::test_listed_default_section_takes_listed_position",
+      "tests/test_named_help_sections.py::test_positional_listed_after_custom_section_renders_in_returned_order",
+      "tests/test_named_help_sections.py::test_split_format_calls_render_each_section_once_in_order_listed_before_options",
+      "tests/test_named_help_sections.py::test_split_render_shares_column_across_sections_before_and_after_options"
+     ]
+    },
+    {
+     "event": "audit after blind attempt: 0 gaps",
+     "gaps": []
+    },
+    {
+     "event": "harbor rewards: {'nop': 0.0, 'oracle': 1.0}"
+    }
+   ],
+   "task": "click-named-help-sections",
+   "title": "Equivalent of argparse's add_argument_group, help sections",
+   "use_case": "A command with many options and arguments wants its help page split into titled sections such as 'Network' and 'Output', the way argparse's add_argument_group does. The reporter has a long option list and cannot classify it in the rendered help. A root group should also be able to fix the section order and rename the default sections once for every nested subcommand.",
+   "new_names": [
+    "help_section",
+    "help_section_order",
+    "help_section_titles",
+    "Command.get_help_sections"
+   ],
+   "request": {
+    "number": 373,
+    "title": "Equivalent of argparse's add_argument_group, help sections",
+    "url": "https://github.com/pallets/click/issues/373",
+    "upvotes": 0,
+    "comments": 28,
+    "excerpt": "Is this possible to have some kind of help sections? I have a rather long list of options and arguments, I'd like to classify them somehow in the rendered help. argparse has a add_argument_group which renders [like this](http://subliminal.readthedocs.org/en/latest/api/cli.html#module-subliminal.cli) Is it possible to achieve the same behavior?"
+   },
+   "feature_tests": 67,
+   "regression_tests": 2434,
+   "patch_lines": 160,
+   "mutation": {
+    "total": 40,
+    "caught": 38,
+    "survivors": [
+     {
+      "path": "src/click/core.py",
+      "line": 1368,
+      "change": "is not -> is",
+      "code": "if self.get_help_option(ctx) is not None:"
+     },
+     {
+      "path": "src/click/core.py",
+      "line": 1411,
+      "change": "in -> not in",
+      "code": "start = titles.index(default_opts) if default_opts in titles else len(titles)"
+     }
+    ]
+   },
+   "blind": {
+    "total": 67,
+    "passed": 62,
+    "broken": 0,
+    "failed": {
+     "tests/test_named_help_sections.py::test_full_help_with_options_section_listed_after_custom_section_and_commands_last": "def test_full_help_with_options_section_listed_after_custom_section_and_commands_last():\n        @click.group(context_settings={\n            \"help_section_order\": (\"Net\", \"General\"),\n            \"help_section_titles\": {\"Options\": \"General\"},\n        })\n        @click.option(\"--a-rather-long-name\", help_section=\"Net\", help=\"Net text.\")\n        @click.option(\"--v\", help_section=\"Out\", help=\"Out text.\")\n        def cli():\n            pass\n    \n        @cli.command()\n        def sub():\n            \"\"\"Sub help.\"\"\"\n    \n        out = CliRunner().invoke(cli, [\"--help\"]).output\n>       assert headings(out) == [\"Net\", \"General\", \"Out\", \"Commands\"]\nE       AssertionError: assert ['General', '...', 'Commands'] == ['Net', 'Gene...', 'Commands']\nE         \nE         At index 0 diff: 'General' != 'Net'\nE         Use -v to get more diff\n\ntests/test_named_help_sections.py:530: AssertionError",
+     "tests/test_named_help_sections.py::test_listed_default_section_takes_listed_position": "def test_listed_default_section_takes_listed_position():\n        c = cmd(\n            arg(\"x\", help=\"d\"),\n            opt(\"--z\", help_section=\"Zeta\"),\n            opt(\"--a\", help_section=\"Alpha\"),\n        )\n>       assert titles(c, help_section_order=(\"Zeta\", \"Options\")) == [\n            \"Positional arguments\", \"Zeta\", \"Options\", \"Alpha\"]\nE       AssertionError: assert ['Positional ...eta', 'Alpha'] == ['Positional ...ons', 'Alpha']\nE         \nE         At index 1 diff: 'Options' != 'Zeta'\nE         Use -v to get more diff\n\ntests/test_named_help_sections.py:376: AssertionError",
+     "tests/test_named_help_sections.py::test_positional_listed_after_custom_section_renders_in_returned_order": "def test_positional_listed_after_custom_section_renders_in_returned_order():\n        c = cmd(\n            arg(\"x\", help=\"Xx.\"),\n            opt(\"--z\", help_section=\"Zeta\", help=\"Zz.\"),\n        )\n        out = CliRunner().invoke(\n            c, [\"--help\"]).output\n        assert headings(out) == [\"Positional arguments\", \"Options\", \"Zeta\"]\n        ctx = make_ctx(c, help_section_order=(\"Zeta\", \"Positional arguments\"))\n        f = ctx.make_formatter()\n        c.format_arguments(ctx, f)\n        c.format_options(ctx, f)\n>       assert headings(f.getvalue()) == [\"Options\", \"Zeta\", \"Positional arguments\"]\nE       AssertionError: assert ['Positional ...ions', 'Zeta'] == ['Options', '...al arguments']\nE         \nE         At index 0 diff: 'Positional arguments' != 'Options'\nE         Use -v to get more diff\n\ntests/test_named_help_sections.py:550: AssertionError",
+     "tests/test_named_help_sections.py::test_split_format_calls_render_each_section_once_in_order_listed_before_options": "def test_split_format_calls_render_each_section_once_in_order_listed_before_options():\n        c = cmd(\n            arg(\"x\", help=\"Xx.\"),\n            opt(\"--a\", help_section=\"Net\", help=\"Aa.\"),\n            opt(\"--b\", help_section=\"Out\", help=\"Bb.\"),\n        )\n        out = _split_render(c, help_section_order=(\"Net\", \"Options\", \"Out\"))\n>       assert headings(out) == [\"Positional arguments\", \"Net\", \"Options\", \"Out\"]\nE       AssertionError: assert ['Positional ... 'Net', 'Out'] == ['Positional ...tions', 'Out']\nE         \nE         At index 1 diff: 'Options' != 'Net'\nE         Use -v to get more diff\n\ntests/test_named_help_sections.py:496: AssertionError",
+     "tests/test_named_help_sections.py::test_split_render_shares_column_across_sections_before_and_after_options": "def test_split_render_shares_column_across_sections_before_and_after_options():\n        c = cmd(\n            opt(\"--a-rather-long-name\", help_section=\"Net\", help=\"Aa text.\"),\n            opt(\"--b\", help_section=\"Out\", help=\"Bb text.\"),\n        )\n        out = _split_render(c, help_section_order=(\"Net\", \"Options\", \"Out\"))\n>       assert headings(out) == [\"Net\", \"Options\", \"Out\"]\nE       AssertionError: assert ['Options', 'Net', 'Out'] == ['Net', 'Options', 'Out']\nE         \nE         At index 0 diff: 'Options' != 'Net'\nE         Use -v to get more diff\n\ntests/test_named_help_sections.py:509: AssertionError"
+    }
+   },
+   "harbor": {
+    "nop": {
+     "agent": "nop",
+     "reward": 0.0,
+     "details": {
+      "reward": 0.0,
+      "feature_tests": {
+       "passed": 0,
+       "total": 67,
+       "failed": [
+        "tests/test_named_help_sections.py::test_arguments_without_section_all_get_rows_if_any_has_help",
+        "tests/test_named_help_sections.py::test_chained_group_subcommand_sees_root_settings",
+        "tests/test_named_help_sections.py::test_child_value_replaces_parent_without_merging",
+        "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings0]",
+        "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings1]",
+        "tests/test_named_help_sections.py::test_command_info_dict_contains_key_only_for_sectioned_params",
+        "tests/test_named_help_sections.py::test_context_settings_inherited_by_child_context",
+        "tests/test_named_help_sections.py::test_default_argument_rule_ignores_explicit_section_arguments",
+        "tests/test_named_help_sections.py::test_default_sections_and_row_content",
+        "tests/test_named_help_sections.py::test_default_sections_first_then_listed_then_appearance",
+        "tests/test_named_help_sections.py::test_deprecated_option_in_section_and_no_args_is_help_group",
+        "tests/test_named_help_sections.py::test_description_column_cap_applies_across_sections",
+        "tests/test_named_help_sections.py::test_description_column_shared_across_sections",
+        "tests/test_named_help_sections.py::test_epilog_follows_sections_on_plain_command",
+        "tests/test_named_help_sections.py::test_exact_rendering_with_sections",
+        "tests/test_named_help_sections.py::test_explicit_section_argument_without_help_still_has_row",
+        "tests/test_named_help_sections.py::test_format_options_and_arguments_render_from_sections",
+        "tests/test_named_help_sections.py::test_full_help_with_options_section_listed_after_custom_section_and_commands_last",
+        "tests/test_named_help_sections.py::test_get_help_sections_resilient_parsing_and_repeatable",
+        "tests/test_named_help_sections.py::test_help_option_stays_in_renamed_default_section",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\\t\\n-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\\t\\n-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>0]",
+        "tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>1]",
+        "tests/test_named_help_sections.py::test_help_section_whitespace_stripped_before_matching_order",
+        "tests/test_named_help_sections.py::test_hidden_option_adds_no_row_and_empty_section_omitted",
+        "tests/test_named_help_sections.py::test_info_dict_only_adds_help_section_key",
+        "tests/test_named_help_sections.py::test_interleaved_option_and_argument_share_a_title",
+        "tests/test_named_help_sections.py::test_listed_default_section_takes_listed_position",
+        "tests/test_named_help_sections.py::test_merge_into_default_options_section_keeps_param_order",
+        "tests/test_named_help_sections.py::test_merge_positional_into_options",
+        "tests/test_named_help_sections.py::test_missing_required_argument_error_unchanged",
+        "tests/test_named_help_sections.py::test_nested_override_applies_to_own_children_only",
+        "tests/test_named_help_sections.py::test_options_section_always_present_with_only_help_option",
+        "tests/test_named_help_sections.py::test_order_duplicate_entry_raises",
+        "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order0-expected0]",
+        "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order1-expected1]",
+        "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order2-expected2]",
+        "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order3-expected3]",
+        "tests/test_named_help_sections.py::test_order_non_string_entry_raises",
+        "tests/test_named_help_sections.py::test_order_refers_to_renamed_titles",
+        "tests/test_named_help_sections.py::test_positional_listed_after_custom_section_renders_in_returned_order",
+        "tests/test_named_help_sections.py::test_rename_defaults_and_ignore_unmatched_keys",
+        "tests/test_named_help_sections.py::test_rename_to_existing_title_merges_in_param_order",
+        "tests/test_named_help_sections.py::test_renamed_options_section_merged_away_still_rendered",
+        "tests/test_named_help_sections.py::test_required_and_default_extras_come_from_help_record",
+        "tests/test_named_help_sections.py::test_root_settings_apply_to_whole_tree_and_root_help",
+        "tests/test_named_help_sections.py::test_sections_between_help_text_and_epilog_and_before_commands",
+        "tests/test_named_help_sections.py::test_settings_do_not_leak_between_contexts_or_mutate_command",
+        "tests/test_named_help_sections.py::test_split_format_calls_render_each_section_once_in_order_listed_before_options",
+        "tests/test_named_help_sections.py::test_split_render_shares_column_across_sections_before_and_after_options",
+        "tests/test_named_help_sections.py::test_usage_line_unchanged_with_sectioned_params",
+        "tests/test_named_help_sections.py::test_validation_also_through_context_settings",
+        "tests/test_named_help_sections.py::test_values_from_every_source_unaffected_by_help_section",
+        "tests/test_named_help_sections.py::test_wrapping_of_long_description_unchanged"
+       ]
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    },
+    "oracle": {
+     "agent": "oracle",
+     "reward": 1.0,
+     "details": {
+      "reward": 1.0,
+      "feature_tests": {
+       "passed": 67,
+       "total": 67,
+       "failed": []
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    }
+   },
+   "rival": 0.9701492537313433,
+   "proposals": 2,
+   "minutes": 6.9
+  },
+  {
+   "slot": 3,
+   "area": "command groups and command lookup",
+   "kind": "a new way to present or export information click already has",
+   "accepted": true,
+   "events": [
+    {
+     "event": "idea: Export a group's whole command tree, with usage, as one structure",
+     "new_names": [
+      "export_command_tree",
+      "command_tree_option"
+     ],
+     "request": 2992
+    },
+    {
+     "event": "round 1: 53 feature tests work, 2 fail, 0 pass without the feature, 1 existing tests break",
+     "failing": [
+      "tests/test_command_tree_export.py::test_dump_is_eager_and_skips_other_callbacks",
+      "tests/test_command_tree_export.py::test_export_with_required_things_and_no_args_is_help_does_not_fail"
+     ],
+     "not_new": [],
+     "broken": [
+      "tests/test_imports.py::test_light_imports"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "1) Requirement 4: `resilient_parsing=True` does not stop option callbacks. Click still calls every parameter callback during `make_context`, with the default or None value, and only suppresses the missing-value, prompt and no-args-is-help errors. Callbacks that check `ctx.resilient_parsing`, such as help and version, do nothing. Reword it to say that no prompts, required-argument errors, no-args-is-help errors or help/version side effects occur, and that ordinary custom callbacks may be invoked with default values. 2) Requirement 2: say explicitly that `path` is `ctx.command_path`. For a child of a group with arguments, this includes the parent's usage pieces, for example `g MUST sub`. 3) Requirement 12: add that importing `click` must not import any new top-level module such as `json`, because the existing light-imports test restricts imports. `json` must be imported lazily inside the dump callback.",
+     "solution_problem": "`decorators.py` has a top-level `import json`. This breaks the existing `tests/test_imports.py::test_light_imports`, because `json` is not in the allowed imports. Import `json` inside the `dump_tree` callback only when the flag is used. The rest of the solution is consistent with the requirement. The `g MUST sub` path and the default-valued callback calls both come from click's own behaviour with resilient parsing.",
+     "tests_problem": "`test_export_with_required_things_and_no_args_is_help_does_not_fail` is wrong. It should assert the child path is `\"g MUST sub\"`, because click's `command_path` includes the parent's argument usage pieces. `test_dump_is_eager_and_skips_other_callbacks` is wrong. Resilient parsing during export legitimately calls the `--name` callback with None, so `seen == []` fails. It should assert that the callback never received `\"x\"` and that `\"body\"` was never recorded, for example `\"x\" not in seen and \"body\" not in seen`. It should also keep the check for exit code 0 and valid JSON output."
+    },
+    {
+     "event": "round 2: 55 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 0 unstated expectations",
+     "gaps": []
+    },
+    {
+     "event": "mutation: 40/40 caught"
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 1.00"
+    },
+    {
+     "event": "round 1: 56 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "sharper tests: 1 of 56 now catch it",
+     "caught_by": [
+      "tests/test_command_tree_export.py::test_export_closes_the_contexts_it_creates"
+     ]
+    },
+    {
+     "event": "final mutation score: 40/40",
+     "survivors": []
+    },
+    {
+     "event": "feature tests passed 5 more times"
+    },
+    {
+     "event": "blind attempt: 56/56 feature tests, 0 existing tests broken",
+     "failed": []
+    },
+    {
+     "event": "harbor rewards: {'nop': 0.0, 'oracle': 1.0}"
+    }
+   ],
+   "task": "click-command-tree-export",
+   "title": "Export a group's whole command tree, with usage, as one structure",
+   "use_case": "A maintainer generates user-facing documentation from `to_info_dict()`, but it carries no usage line, so they walk the groups themselves and call `get_usage()` on each command by hand. They want click to walk the tree and return one structure in which every command has its real usage string, full command path and help.",
+   "new_names": [
+    "export_command_tree",
+    "command_tree_option"
+   ],
+   "request": {
+    "number": 2992,
+    "title": "Add output of get_usage() to get_info_dict()",
+    "url": "https://github.com/pallets/click/issues/2992",
+    "upvotes": 0,
+    "comments": 0,
+    "excerpt": "## Context I am generating some of my user-facing documentation using `get_info_dict()`, and was looking for a way to automate the usage as well without having to hardcode it in the docstrings. ## Potential solution Using the calls of `get_info_dict()` to add a `usage` key with the value being the output of `get_usage()`. Other relevant issues: #2762 ## Workaround For now I'm using `get_info_dict()`, then looping through the context to get groups and commands, and using `get_usage()` on each, then adding it to that dictionary. The code looks something like this (with the for loop matching the "
+   },
+   "feature_tests": 56,
+   "regression_tests": 2434,
+   "patch_lines": 170,
+   "mutation": {
+    "total": 40,
+    "caught": 40,
+    "survivors": []
+   },
+   "blind": {
+    "total": 56,
+    "passed": 56,
+    "broken": 0,
+    "failed": {}
+   },
+   "harbor": {
+    "nop": {
+     "agent": "nop",
+     "reward": 0.0,
+     "details": {
+      "reward": 0.0,
+      "feature_tests": {
+       "passed": 0,
+       "total": 56,
+       "failed": [
+        "tests/test_command_tree_export.py::test_base_exceptions_always_propagate[KeyboardInterrupt]",
+        "tests/test_command_tree_export.py::test_base_exceptions_always_propagate[SystemExit]",
+        "tests/test_command_tree_export.py::test_chain_flag_for_groups_only",
+        "tests/test_command_tree_export.py::test_child_name_is_listed_name_not_command_name",
+        "tests/test_command_tree_export.py::test_children_only_through_list_and_get_command_order_and_none_skipped",
+        "tests/test_command_tree_export.py::test_command_tree_option_defaults",
+        "tests/test_command_tree_export.py::test_command_tree_option_kwargs_override_and_custom_name",
+        "tests/test_command_tree_export.py::test_commands_empty_list_for_group_without_children",
+        "tests/test_command_tree_export.py::test_context_creation_failure_isolated_to_child",
+        "tests/test_command_tree_export.py::test_cycle_through_intermediate_group_to_root",
+        "tests/test_command_tree_export.py::test_dump_honours_include_hidden_and_max_depth",
+        "tests/test_command_tree_export.py::test_dump_includes_deprecated_child_without_warning_output",
+        "tests/test_command_tree_export.py::test_dump_is_eager_and_skips_other_callbacks",
+        "tests/test_command_tree_export.py::test_dump_matches_export_of_same_tree_roundtrip",
+        "tests/test_command_tree_export.py::test_dump_not_triggered_with_resilient_parsing",
+        "tests/test_command_tree_export.py::test_dump_on_plain_command_has_no_commands_key",
+        "tests/test_command_tree_export.py::test_dump_on_subcommand_exports_that_command_with_its_info_name",
+        "tests/test_command_tree_export.py::test_dump_outputs_json_and_exits_zero",
+        "tests/test_command_tree_export.py::test_dump_serializes_non_json_values_with_str",
+        "tests/test_command_tree_export.py::test_dump_settings_do_not_leak_between_commands",
+        "tests/test_command_tree_export.py::test_dump_uses_info_name_from_invocation",
+        "tests/test_command_tree_export.py::test_dump_works_with_missing_required_argument_and_option",
+        "tests/test_command_tree_export.py::test_example_paths_and_usage",
+        "tests/test_command_tree_export.py::test_export_closes_the_contexts_it_creates",
+        "tests/test_command_tree_export.py::test_export_is_repeatable_and_does_not_disturb_normal_invocation",
+        "tests/test_command_tree_export.py::test_export_with_required_things_and_no_args_is_help_does_not_fail",
+        "tests/test_command_tree_export.py::test_export_with_version_option_does_not_print_or_exit",
+        "tests/test_command_tree_export.py::test_fields_order_subset_and_empty",
+        "tests/test_command_tree_export.py::test_get_command_failure_isolated_to_child",
+        "tests/test_command_tree_export.py::test_help_option_names_from_context_settings_reach_children",
+        "tests/test_command_tree_export.py::test_help_output_unchanged_by_hidden_option",
+        "tests/test_command_tree_export.py::test_help_short_help_deprecated_hidden_values",
+        "tests/test_command_tree_export.py::test_hidden_check_precedes_cycle_check",
+        "tests/test_command_tree_export.py::test_hidden_children_and_subtrees_omitted_by_default",
+        "tests/test_command_tree_export.py::test_hidden_root_is_always_exported",
+        "tests/test_command_tree_export.py::test_include_hidden_exports_hidden_with_flag_and_subtree",
+        "tests/test_command_tree_export.py::test_key_order_for_leaf_and_group",
+        "tests/test_command_tree_export.py::test_list_commands_failure_makes_group_an_error_node",
+        "tests/test_command_tree_export.py::test_max_depth_one_truncates_subgroups_only_at_limit",
+        "tests/test_command_tree_export.py::test_max_depth_two_and_unlimited_expand_everything",
+        "tests/test_command_tree_export.py::test_max_depth_zero_truncates_root_group",
+        "tests/test_command_tree_export.py::test_name_is_not_a_valid_field",
+        "tests/test_command_tree_export.py::test_node_building_failure_isolated_to_child",
+        "tests/test_command_tree_export.py::test_option_hidden_from_help_but_override_shows_it",
+        "tests/test_command_tree_export.py::test_option_not_passed_to_callback_and_normal_run_unaffected",
+        "tests/test_command_tree_export.py::test_params_match_full_param_list_including_help",
+        "tests/test_command_tree_export.py::test_root_exceptions_propagate_unchanged",
+        "tests/test_command_tree_export.py::test_root_name_defaults_to_command_name",
+        "tests/test_command_tree_export.py::test_same_command_siblings_and_separate_branches_exported_in_full",
+        "tests/test_command_tree_export.py::test_self_cycle_marked_once_without_commands",
+        "tests/test_command_tree_export.py::test_short_help_derived_from_help_uses_default_limit",
+        "tests/test_command_tree_export.py::test_unknown_field_names_first_offender[fields0]",
+        "tests/test_command_tree_export.py::test_unknown_field_names_first_offender[fields1]",
+        "tests/test_command_tree_export.py::test_unknown_field_names_first_offender[fields2]",
+        "tests/test_command_tree_export.py::test_unknown_field_names_first_offender[fields3]",
+        "tests/test_command_tree_export.py::test_validation_happens_before_traversal"
+       ]
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    },
+    "oracle": {
+     "agent": "oracle",
+     "reward": 1.0,
+     "details": {
+      "reward": 1.0,
+      "feature_tests": {
+       "passed": 56,
+       "total": 56,
+       "failed": []
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    }
+   },
+   "rival": 0.9821428571428571,
+   "proposals": 1,
+   "minutes": 3.7
+  },
+  {
+   "slot": 4,
+   "area": "usage errors and error reporting",
+   "kind": "a new reusable public class or function with several modes",
+   "accepted": true,
+   "events": [
+    {
+     "event": "idea: Customizable error handling: a reusable ErrorReporter for usage errors and callback exceptions",
+     "new_names": [
+      "ErrorReporter",
+      "ErrorReporter.map",
+      "ErrorReporter.report",
+      "ErrorReporter.merged_with",
+      "error_reporter"
+     ],
+     "request": 531
+    },
+    {
+     "event": "round 1: 50 feature tests work, 2 fail, 0 pass without the feature, 1 existing tests break",
+     "failing": [
+      "tests/test_error_reporter.py::test_context_without_reporter_behaves_as_today_next_to_one_with_reporter",
+      "tests/test_error_reporter.py::test_styled_follows_ctx_color_false_over_runner_color"
+     ],
+     "not_new": [],
+     "broken": [
+      "tests/test_imports.py::test_light_imports"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Add that importing click must stay light: the `json` module must not be imported when `click` is imported. It may only be imported lazily when a JSON report is written. Existing test_light_imports allows only a fixed set of stdlib imports.",
+     "solution_problem": "exceptions.py has a top-level `import json`. This breaks the existing tests/test_imports.py::test_light_imports, because json is not an allowed import at click import time. The correct behaviour is to import json lazily inside `ErrorReporter._emit`, only in the json-mode branch, and to keep the output of `json.dumps` with default settings unchanged. The rest of the behaviour is fine.",
+     "tests_problem": "1) test_styled_follows_ctx_color_false_over_runner_color calls `_boom(..., color=None)`, which forwards `color` to `Command.__init__`. `Command` has no `color` parameter, so this raises TypeError. Drop the kwarg, or build the command with `context_settings={'error_reporter': r}` and no `color` kwarg. Keep asserting that `ctx.color=False` strips ANSI codes even when the runner passes `color=True`, and that a context without `color` set keeps ANSI codes under `color=True`. 2) test_context_without_reporter_behaves_as_today_next_to_one_with_reporter defines the command `with_r`. Click turns underscores into dashes, so the command is named `with-r`, and invoking `with_r` gives a 'No such command' error. Use `@cli.command('with_r')`, or invoke `['with-r']`."
+    },
+    {
+     "event": "round 2: 52 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 1 unstated expectations",
+     "gaps": [
+      "`test_resilient_parsing_never_invokes_reporter` and `test_handler_receives_innermost_context` assert that a handler is called exactly once for one error (`len(calls) == 1`, `len(captured) == 1`). The requirement never says how many times a handler runs per error. An implementation could call it once to decide whether to intercept and again to build the report, and still follow every written rule."
+     ]
+    },
+    {
+     "event": "mutation: 38/40 caught"
+    },
+    {
+     "event": "round 3: 54 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 0.93"
+    },
+    {
+     "event": "final mutation score: 38/40",
+     "survivors": [
+      {
+       "path": "src/click/exceptions.py",
+       "line": 115,
+       "change": "and -> or",
+       "code": "if self.ctx is not None and header is not None:"
+      },
+      {
+       "path": "src/click/exceptions.py",
+       "line": 530,
+       "change": "return None",
+       "code": "return exc.exit_code"
+      }
+     ]
+    },
+    {
+     "event": "feature tests passed 5 more times"
+    },
+    {
+     "event": "blind attempt: 54/54 feature tests, 0 existing tests broken",
+     "failed": []
+    },
+    {
+     "event": "harbor rewards: {'nop': 0.0, 'oracle': 1.0}"
+    }
+   ],
+   "task": "click-error-reporter",
+   "title": "Customizable error handling: a reusable ErrorReporter for usage errors and callback exceptions",
+   "use_case": "A developer wants one global, clean place to control how errors raised inside command callbacks and usage errors raised by click are shown, instead of wrapping every callback or overriding show() on exception classes. The same hook would let them colorize error output and attach exception notes, as people also ask in #944 and #2740, and choose exit codes per exception type.",
+   "new_names": [
+    "ErrorReporter",
+    "ErrorReporter.merged_with",
+    "error_reporter"
+   ],
+   "request": {
+    "number": 531,
+    "title": "customizable augment_usage_errors",
+    "url": "https://github.com/pallets/click/issues/531",
+    "upvotes": 3,
+    "comments": 0,
+    "excerpt": "I was looking for a global and clean way to process exception raised inside the command callback. Something like [flask.errorhandler](http://flask.pocoo.org/docs/0.10/api/#flask.Flask.errorhandler). I read a lot of click code and actually it is not easy to customize because it is all built to be use with decorator. Finally I found `augment_usage_errors`, a contextmanager used to wrap the command callback. I think that will be nice to have a way to customize the exception handling and maybe `augment_usage_errors` is the starting point to do that. I'm not so confident with the click code thus I'"
+   },
+   "feature_tests": 54,
+   "regression_tests": 2434,
+   "patch_lines": 299,
+   "mutation": {
+    "total": 40,
+    "caught": 38,
+    "survivors": [
+     {
+      "path": "src/click/exceptions.py",
+      "line": 115,
+      "change": "and -> or",
+      "code": "if self.ctx is not None and header is not None:"
+     },
+     {
+      "path": "src/click/exceptions.py",
+      "line": 530,
+      "change": "return None",
+      "code": "return exc.exit_code"
+     }
+    ]
+   },
+   "blind": {
+    "total": 54,
+    "passed": 54,
+    "broken": 0,
+    "failed": {}
+   },
+   "harbor": {
+    "nop": {
+     "agent": "nop",
+     "reward": 0.0,
+     "details": {
+      "reward": 0.0,
+      "feature_tests": {
+       "passed": 0,
+       "total": 54,
+       "failed": [
+        "tests/test_error_reporter.py::test_all_handlers_none_is_unmapped_and_propagates",
+        "tests/test_error_reporter.py::test_callback_order_first_processed_failure_is_reported",
+        "tests/test_error_reporter.py::test_chained_subcommand_uses_its_own_reporter_and_inherits_otherwise",
+        "tests/test_error_reporter.py::test_child_inherits_and_own_replaces_without_combining",
+        "tests/test_error_reporter.py::test_click_exception_hierarchy_exit_codes_and_unmapped_default",
+        "tests/test_error_reporter.py::test_click_exception_mapped_without_exit_code_keeps_exc_exit_code",
+        "tests/test_error_reporter.py::test_constructor_defaults_and_attributes",
+        "tests/test_error_reporter.py::test_context_setting_default_constructor_and_inheritance",
+        "tests/test_error_reporter.py::test_context_without_reporter_behaves_as_today_next_to_one_with_reporter",
+        "tests/test_error_reporter.py::test_entry_without_handler_uses_default_message_and_exit_code_one",
+        "tests/test_error_reporter.py::test_error_during_type_conversion_non_click_exception_is_reported",
+        "tests/test_error_reporter.py::test_explicitly_mapped_abort_and_eof_not_intercepted",
+        "tests/test_error_reporter.py::test_group_parse_errors_use_group_reporter_subcommand_parse_uses_its_own",
+        "tests/test_error_reporter.py::test_handler_failure_on_click_exception_and_json_note",
+        "tests/test_error_reporter.py::test_handler_failure_reports_default_message_note_and_stops_lookup",
+        "tests/test_error_reporter.py::test_handler_receives_innermost_context",
+        "tests/test_error_reporter.py::test_handler_returning_none_falls_through_with_next_exit_code",
+        "tests/test_error_reporter.py::test_invalid_mode_message[None]",
+        "tests/test_error_reporter.py::test_invalid_mode_message[PLAIN]",
+        "tests/test_error_reporter.py::test_invalid_mode_message[]",
+        "tests/test_error_reporter.py::test_invalid_mode_message[xml]",
+        "tests/test_error_reporter.py::test_json_mode_bad_parameter_from_envvar_and_command_path",
+        "tests/test_error_reporter.py::test_json_mode_mapped_non_click_with_notes_and_final_exit_code",
+        "tests/test_error_reporter.py::test_json_mode_missing_argument_exact_format",
+        "tests/test_error_reporter.py::test_main_and_invoke_extra_kwarg",
+        "tests/test_error_reporter.py::test_map_returns_reporter_and_validates_type",
+        "tests/test_error_reporter.py::test_merged_same_type_own_first_then_fallback_when_none",
+        "tests/test_error_reporter.py::test_merged_with_order_attributes_and_no_mutation",
+        "tests/test_error_reporter.py::test_mro_most_specific_first_regardless_of_registration_order",
+        "tests/test_error_reporter.py::test_never_intercepted_even_with_catch_all_mapping[exc0-1-Aborted!]",
+        "tests/test_error_reporter.py::test_never_intercepted_even_with_catch_all_mapping[exc1-1-Aborted!]",
+        "tests/test_error_reporter.py::test_never_intercepted_even_with_catch_all_mapping[exc2-1-Aborted!]",
+        "tests/test_error_reporter.py::test_never_intercepted_even_with_catch_all_mapping[exc3-3-None]",
+        "tests/test_error_reporter.py::test_no_args_is_help_keeps_help_output_and_exit_code[json]",
+        "tests/test_error_reporter.py::test_no_args_is_help_keeps_help_output_and_exit_code[plain]",
+        "tests/test_error_reporter.py::test_no_args_is_help_keeps_help_output_and_exit_code[styled]",
+        "tests/test_error_reporter.py::test_non_click_exit_code_attribute_is_ignored",
+        "tests/test_error_reporter.py::test_notes_on_usage_error_come_after_error_line",
+        "tests/test_error_reporter.py::test_plain_mode_unmapped_click_error_identical_to_today",
+        "tests/test_error_reporter.py::test_plain_notes_are_indented_after_error_line",
+        "tests/test_error_reporter.py::test_registering_same_type_replaces_entry",
+        "tests/test_error_reporter.py::test_report_defaults_to_stderr",
+        "tests/test_error_reporter.py::test_report_direct_without_context_returns_exit_code",
+        "tests/test_error_reporter.py::test_report_json_without_context_has_null_command_path",
+        "tests/test_error_reporter.py::test_report_twice_does_not_leak_state_into_exception",
+        "tests/test_error_reporter.py::test_report_with_context_non_usage_exceptions_have_no_usage_header",
+        "tests/test_error_reporter.py::test_report_with_context_shows_usage_and_hint_then_error",
+        "tests/test_error_reporter.py::test_resilient_parsing_never_invokes_reporter",
+        "tests/test_error_reporter.py::test_show_still_works_directly_when_reporter_configured",
+        "tests/test_error_reporter.py::test_spec_example_end_to_end",
+        "tests/test_error_reporter.py::test_standalone_false_prints_nothing_and_propagates",
+        "tests/test_error_reporter.py::test_styled_follows_ctx_color_false_over_runner_color",
+        "tests/test_error_reporter.py::test_styled_layout_equals_plain_and_colors_only_label_and_message",
+        "tests/test_error_reporter.py::test_styled_notes_unstyled_and_stripped_when_not_tty"
+       ]
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    },
+    "oracle": {
+     "agent": "oracle",
+     "reward": 1.0,
+     "details": {
+      "reward": 1.0,
+      "feature_tests": {
+       "passed": 54,
+       "total": 54,
+       "failed": []
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    }
+   },
+   "rival": 0.9259259259259259,
+   "proposals": 1,
+   "minutes": 4.5
+  },
+  {
+   "slot": 5,
+   "area": "context, defaults and environment variables",
+   "kind": "a lifecycle or state-tracking feature with well-defined ordering",
+   "accepted": true,
+   "events": [
+    {
+     "event": "idea: Support FORCE_COLOR and NO_COLOR environment variables",
+     "new_names": [
+      "color_env",
+      "ColorSource",
+      "Context.get_color_source",
+      "Context.resolve_color"
+     ],
+     "request": 3022
+    },
+    {
+     "event": "round 1: 61 feature tests work, 2 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [
+      "tests/test_color_env_precedence_tracking.py::test_prompt_and_confirm_honour_environment_and_explicit_color",
+      "tests/test_color_env_precedence_tracking.py::test_usage_error_messages_honour_environment"
+     ],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Make two points explicit. (1) `click.prompt` and `click.confirm` do not currently accept `color`, so this feature adds a new keyword `color: bool | None = None` to both. It is passed through to the echo calls they make, with the same precedence as `echo`. (2) Click errors are normally shown by `main()` after the context has been popped. A `UsageError` or other error that carries a `ctx` must therefore use that error context's resolution (`ctx.resolve_color(file)` with the error stream as `file`) when `color_env` is true, not only the 'currently active' context. Errors with no `ctx` and no active context keep the existing behaviour.",
+     "solution_problem": "1. `prompt()` and `confirm()` were not given a `color` parameter, so `click.prompt(..., color=...)` and `click.confirm(..., color=...)` raise TypeError. Add `color: bool | None = None` to both, and pass it to the `echo` calls they make so that it takes precedence as `EXPLICIT_ARGUMENT`.\n2. Usage and other error messages are not coloured. `UsageError.show()` passes `color=self.ctx.color`, which is `None`. It is called from `main()` after the context has been popped, so `resolve_color_default` finds no active context and returns `None`, and the auto-detect result is used. When `self.ctx` is set and `self.ctx.color_env` is true, `show()` should compute `color = self.ctx.resolve_color(file)[0]` and use it for both the usage text and the `Error:` line. This makes `FORCE_COLOR` and `NO_COLOR` apply to `ctx.fail(...)` and parse errors.",
+     "tests_problem": "The tests are consistent with the requirement and need no change. `test_prompt_and_confirm_honour_environment_and_explicit_color` and `test_usage_error_messages_honour_environment` fail because of the solution gaps above, not because of the tests."
+    },
+    {
+     "event": "correction did not apply",
+     "error": "src/click/termui.py: search text found 0 times, must be exactly once:\n    show_choices: bool = True,\n) -> t.Any:\nsrc/click/termui.py: search text found 0 times, must be exactly once:\necho(text[:-1], nl=False, err=err)\nsrc/click/termui.py: search text found 0 times, must be exactly once:\necho(_(\"Error: {e.message}\").format(e=e), err=err)\nsrc/click/termui.py: search text found 0 times, must be exactly once:\necho(prompt.rstrip(\" \"), nl=False, err=err)"
+    },
+    {
+     "event": "correction did not apply",
+     "error": "no <edit> blocks found"
+    },
+    {
+     "event": "correction did not apply",
+     "error": "src/click/termui.py: search text found 4 times, must be exactly once:\n    show_choices: bool = True,\nsrc/click/termui.py: search text found 0 times, must be exactly once:\ntext.rstrip(\" \"), nl=False, err=err)\nsrc/click/termui.py: search text found 0 times, must be exactly once:\nprompt.rstrip(\" \"), nl=False, err=err)\nsrc/click/termui.py: search text found 0 times, must be exactly once:\necho(_(\"Error: {e.message}\").format(e=e), err=err)\nsrc/click/exceptions.py: search text found 2 times, must be ex"
+    },
+    {
+     "event": "rejected: corrections never applied"
+    },
+    {
+     "event": "idea: Allow client to specify declaration order for parameter-handling precedence",
+     "new_names": [
+      "param_order",
+      "process_after"
+     ],
+     "request": 730
+    },
+    {
+     "event": "round 1: 54 feature tests work, 1 fail, 0 pass without the feature, 1 existing tests break",
+     "failing": [
+      "tests/test_param_processing_order.py::test_dependency_moves_only_the_dependent_parameter"
+     ],
+     "not_new": [],
+     "broken": [
+      "tests/test_info_dict.py::test_context"
+     ]
+    },
+    {
+     "event": "review: corrected requirement, solution, tests",
+     "requirement_changes": "Requirement 10 and the matching exception in requirement 11 must change: `Context.to_info_dict` must NOT gain a `\"param_order\"` key, because the existing `tests/test_info_dict.py::test_context` asserts the exact key set. Keep `ctx.param_order` as an attribute only. The `Parameter.to_info_dict` rule stays: a `\"process_after\"` key (list of names) only when non-empty. Requirement 11 should say that every existing `to_info_dict` output is unchanged. Requirement 6 should also state the algorithm explicitly. Walk the declaration order, and a parameter whose dependencies are not all placed yet is deferred. It is placed right after the last of its dependencies is placed, before later undeclared-dependent parameters. Dependencies are never pulled earlier. For example, `[a(after c), b, c, d]` gives `b, c, a, d`.",
+     "solution_problem": "1. `_sort_dependencies` uses a depth-first visit that pulls dependencies forward in front of the dependent. For `[a(after c), b, c, d]` it yields `c, a, b, d`. The requirement says the dependent parameter is moved only as far as needed, so the correct result is `b, c, a, d`. The fix is to keep declaration order and defer a parameter until all its in-group dependencies are placed. Then insert it immediately after the last dependency, repeating while deferred parameters become ready. The other expected cases still hold: a chain `a->b->c` gives `c, b, a`, and `[d, c(after a,b), a, b]` gives `d, a, b, c`. 2. `Context.to_info_dict` adds `\"param_order\"`, which breaks the existing `test_context`. Remove that key.",
+     "tests_problem": "`test_context_to_info_dict_has_param_order` is wrong, since it expects a `\"param_order\"` key in `Context.to_info_dict`. It should instead assert that the info dict keeps exactly the original keys (`command`, `info_name`, `allow_extra_args`, `allow_interspersed_args`, `ignore_unknown_options`, `auto_envvar_prefix`) and that `ctx.param_order` holds the value. The other new tests, including `test_dependency_moves_only_the_dependent_parameter`, match the requirement and should stay as they are."
+    },
+    {
+     "event": "round 2: 55 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "audit: 0 unstated expectations",
+     "gaps": []
+    },
+    {
+     "event": "mutation: 37/39 caught"
+    },
+    {
+     "event": "round 3: 66 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "claude-haiku-5-5 attempt 1: reward 1.00"
+    },
+    {
+     "event": "round 1: 69 feature tests work, 0 fail, 0 pass without the feature, 0 existing tests break",
+     "failing": [],
+     "not_new": [],
+     "broken": []
+    },
+    {
+     "event": "sharper tests: 1 of 69 now catch it",
+     "caught_by": [
+      "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[dependency]"
+     ]
+    },
+    {
+     "event": "final mutation score: 38/39",
+     "survivors": [
+      {
+       "path": "src/click/core.py",
+       "line": 224,
+       "change": "remove break",
+       "code": "break"
+      }
+     ]
+    },
+    {
+     "event": "feature tests passed 5 more times"
+    },
+    {
+     "event": "blind attempt: 69/69 feature tests, 0 existing tests broken",
+     "failed": []
+    },
+    {
+     "event": "harbor rewards: {'nop': 0.0, 'oracle': 1.0}"
+    }
+   ],
+   "task": "click-param-processing-order",
+   "title": "Allow client to specify declaration order for parameter-handling precedence",
+   "use_case": "A command with a couple dozen options has tricky dependencies: callbacks, prompts and dynamic defaults read earlier values from ctx.params. Click processes parameters in the order they appear on the command line, so those values can be missing or unpredictable. The author of #730 needs a supported way to fix the processing order, and today has to hack around invocation-order precedence.",
+   "new_names": [
+    "process_after"
+   ],
+   "request": {
+    "number": 730,
+    "title": "[Feature] Allow client to specify declaration order for parameter-handling precedence",
+    "url": "https://github.com/pallets/click/issues/730",
+    "upvotes": 1,
+    "comments": 2,
+    "excerpt": "Since Click changed its parameter-handling precedence to invocation order rather than declaration order, I've had to apply hideous hacks to force declaration-order precedence. To be clear, I have absolutely no use for invocation-order precedence, and I need completely fine-grained control over parameter precedence (I have a couple dozen options to one of my CLI commands, with tricky dependencies). I'll have to fork Click to work around this if there's no supported way to force declaration-order precedence."
+   },
+   "feature_tests": 69,
+   "regression_tests": 2434,
+   "patch_lines": 151,
+   "mutation": {
+    "total": 39,
+    "caught": 38,
+    "survivors": [
+     {
+      "path": "src/click/core.py",
+      "line": 224,
+      "change": "remove break",
+      "code": "break"
+     }
+    ]
+   },
+   "blind": {
+    "total": 69,
+    "passed": 69,
+    "broken": 0,
+    "failed": {}
+   },
+   "harbor": {
+    "nop": {
+     "agent": "nop",
+     "reward": 0.0,
+     "details": {
+      "reward": 0.0,
+      "feature_tests": {
+       "passed": 0,
+       "total": 69,
+       "failed": [
+        "tests/test_param_processing_order.py::test_argument_can_depend_on_option",
+        "tests/test_param_processing_order.py::test_callbacks_see_only_parameters_processed_before",
+        "tests/test_param_processing_order.py::test_chained_commands_apply_order_per_command",
+        "tests/test_param_processing_order.py::test_context_default_param_order_is_invocation",
+        "tests/test_param_processing_order.py::test_context_inherits_parent_param_order_unless_overridden",
+        "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[Declaration]",
+        "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[]",
+        "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[dependency ]",
+        "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[random]",
+        "tests/test_param_processing_order.py::test_context_to_info_dict_keeps_original_keys",
+        "tests/test_param_processing_order.py::test_cycle_behind_acyclic_parameters_is_detected",
+        "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[declaration]",
+        "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[dependency]",
+        "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[invocation]",
+        "tests/test_param_processing_order.py::test_declaration_mode_ignores_process_after_for_ordering",
+        "tests/test_param_processing_order.py::test_declaration_mode_processes_in_declaration_order",
+        "tests/test_param_processing_order.py::test_default_mode_without_setting_ignores_process_after",
+        "tests/test_param_processing_order.py::test_dependency_chain_is_reversed",
+        "tests/test_param_processing_order.py::test_dependency_moves_only_the_dependent_parameter",
+        "tests/test_param_processing_order.py::test_dependency_sort_applies_inside_eager_group_and_keeps_boundary",
+        "tests/test_param_processing_order.py::test_dependency_sort_callbacks_see_params_in_order",
+        "tests/test_param_processing_order.py::test_dependency_sort_released_group_in_eager_group",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec0-expected0]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec1-expected1]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec2-expected2]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec3-expected3]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec4-expected4]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec5-expected5]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec6-expected6]",
+        "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec7-expected7]",
+        "tests/test_param_processing_order.py::test_dependency_with_multiple_dependencies",
+        "tests/test_param_processing_order.py::test_eager_parameter_cannot_depend_on_non_eager",
+        "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[declaration-expected1]",
+        "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[dependency-expected2]",
+        "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[invocation-expected0]",
+        "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[commandline-2]",
+        "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default-5]",
+        "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default_map-4]",
+        "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[environment-3]",
+        "tests/test_param_processing_order.py::test_expose_value_false_dependency_is_honoured",
+        "tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[declaration]",
+        "tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[dependency]",
+        "tests/test_param_processing_order.py::test_help_output_keeps_declaration_order_and_is_unchanged",
+        "tests/test_param_processing_order.py::test_invalid_param_order_in_context_settings_raises_on_invocation",
+        "tests/test_param_processing_order.py::test_invocation_mode_keeps_today_order_and_ignores_process_after",
+        "tests/test_param_processing_order.py::test_issue_example_with_value_on_command_line",
+        "tests/test_param_processing_order.py::test_missing_required_error_follows_processing_order",
+        "tests/test_param_processing_order.py::test_no_state_leaks_between_invocations",
+        "tests/test_param_processing_order.py::test_non_eager_may_depend_on_eager_parameter",
+        "tests/test_param_processing_order.py::test_parameter_to_info_dict_process_after_only_when_non_empty",
+        "tests/test_param_processing_order.py::test_process_after_default_and_storage",
+        "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad1]",
+        "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad2]",
+        "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[user]",
+        "tests/test_param_processing_order.py::test_prompts_and_callbacks_follow_dependency_order",
+        "tests/test_param_processing_order.py::test_resilient_parsing_uses_the_order",
+        "tests/test_param_processing_order.py::test_self_cycle_is_reported",
+        "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[declaration]",
+        "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[dependency]",
+        "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[invocation]",
+        "tests/test_param_processing_order.py::test_shell_completion_runs_callbacks_in_dependency_order",
+        "tests/test_param_processing_order.py::test_subcommand_inherits_or_overrides_parent_setting",
+        "tests/test_param_processing_order.py::test_three_parameter_cycle_names_all_members",
+        "tests/test_param_processing_order.py::test_three_prompts_in_dependency_order",
+        "tests/test_param_processing_order.py::test_two_parameter_cycle_message",
+        "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[declaration]",
+        "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[dependency]",
+        "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[invocation]",
+        "tests/test_param_processing_order.py::test_validation_happens_at_command_construction_for_subclasses"
+       ]
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    },
+    "oracle": {
+     "agent": "oracle",
+     "reward": 1.0,
+     "details": {
+      "reward": 1.0,
+      "feature_tests": {
+       "passed": 69,
+       "total": 69,
+       "failed": []
+      },
+      "regression_tests": {
+       "passed": 2434,
+       "total": 2434,
+       "failed": []
+      }
+     }
+    }
+   },
+   "rival": 0.9855072463768116,
+   "proposals": 2,
+   "minutes": 6.2
+  }
+ ],
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,34 @@
+{
+ "claude-haiku-5-5": {
+  "click-command-tree-export": {
+   "reward": 1.0,
+   "feature_tests": 56,
+   "of": 56,
+   "broken_existing": 0
+  },
+  "click-context-resolved-param-types": {
+   "reward": 1.0,
+   "feature_tests": 71,
+   "of": 71,
+   "broken_existing": 0
+  },
+  "click-error-reporter": {
+   "reward": 1.0,
+   "feature_tests": 54,
+   "of": 54,
+   "broken_existing": 0
+  },
+  "click-named-help-sections": {
+   "reward": 1.0,
+   "feature_tests": 67,
+   "of": 67,
+   "broken_existing": 0
+  },
+  "click-param-processing-order": {
+   "reward": 1.0,
+   "feature_tests": 69,
+   "of": 69,
+   "broken_existing": 0
+  }
+ }
+}

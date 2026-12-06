@@ -1,0 +1,645 @@
+{
+ "taken_on": "2026-12-04",
+ "requests": [
+  {
+   "number": 2893,
+   "title": "Making all fields of an object \"nullable\"",
+   "url": "https://github.com/colinhacks/zod/issues/2893",
+   "upvotes": 65,
+   "comments": 14,
+   "excerpt": "Currently, it is possible to make an object's properties optional by using `.Partial`. However, this does **NOT** make the object properties nullable, so there would be a repetitive task of adding `nullable()` to every field as seen below. Could we have an option to make all fields all nullable? ``` const MyObjectSchema = z .object({ p1: z.string().nullable(), p2: z.number().nullable(), p3: z.boolean().nullable(), p4: z.date().nullable(), p5: z.symbol().nullable(), }) .partial(); ```"
+  },
+  {
+   "number": 3884,
+   "title": " Feature Request: Add abortEarly Mode to Stop Validation at First Error",
+   "url": "https://github.com/colinhacks/zod/issues/3884",
+   "upvotes": 42,
+   "comments": 14,
+   "excerpt": "Zod is a fantastic validation library, but many developers, myself included, face performance challenges when validating data with multiple rules, especially for expensive operations like database queries or HTTP calls. Currently, Zod validates all rules and surfaces as many errors as possible, which is excellent for debugging but not ideal for all use cases. **Problem:** - In some scenarios, such as form validation or validating HTTP payloads, it’s more efficient to stop validation as soon as the first error is encountered. For example: - Validating an email and password where only the first "
+  },
+  {
+   "number": 2062,
+   "title": "Strict by default or strict deep",
+   "url": "https://github.com/colinhacks/zod/issues/2062",
+   "upvotes": 29,
+   "comments": 11,
+   "excerpt": "Hi, I would like to either have strict on all of my types or something like `.deepStrict()` that propagates down on all sub objects in my schema. Now it's too easy to miss out on defining a schema as strict I think."
+  },
+  {
+   "number": 475,
+   "title": "`nonNullable` method that disallows `null` and `undefined`, like typescript's `NonNullable`",
+   "url": "https://github.com/colinhacks/zod/issues/475",
+   "upvotes": 11,
+   "comments": 18,
+   "excerpt": "It's great to see that `unwrap` now exists! Thanks for adding it, I had trouble finding `unwrap`, and the name isn't intuitive to me. I worry I'll have trouble finding it again in the future, since I don't use zod very often. What do you think of adding an alias for `unwrap` called `nonNullable`? It was the first thing that came to mind for me when I was searching for this feature since Typescript has a utility type called [`NonNullable`](https://www.typescriptlang.org/docs/handbook/utility-types.html#nonnullabletype)."
+  },
+  {
+   "number": 1868,
+   "title": "Discriminated Union based on nested object property?",
+   "url": "https://github.com/colinhacks/zod/issues/1868",
+   "upvotes": 10,
+   "comments": 6,
+   "excerpt": "Hi there! I've been playing around with Zod a lot lately and I've been defining a lot of different schemas. When I was reading up on discriminatedUnions, it got me thinking if the following was possible to define in zod: ```ts { subscription: { type: 'typeA' | 'typeB' }, event: { id: 1234 // only present in typeA subscriptions name: \"abc\" } } ``` I could make this property option and use `refine` to check if type is typeA and then enforce id to be present, which is what I am currently going with. However I'd like to define a discriminatedUnion based on the subscription type and then define the"
+  },
+  {
+   "number": 6653,
+   "title": "v3: `.max()` on arrays and sets doesn't stop parsing (CVE-2023-54404)",
+   "url": "https://github.com/colinhacks/zod/issues/6653",
+   "upvotes": 8,
+   "comments": 7,
+   "excerpt": "Re: https://github.com/colinhacks/zod/issues/6643#issuecomment-6061657433 v3 checks the bound first but only marks the result dirty, so every element is still parsed: ```ts z.array(z.string().uuid()).max(100).safeParse(Array(1_000_000).fill(0)); // 1,000,001 issues ``` Fix (same approach as #6652), returns `too_big` before the walk: https://github.com/dokson/zod/commit/9f5b6c52"
+  },
+  {
+   "number": 2732,
+   "title": "Unable to create an object with readonly property",
+   "url": "https://github.com/colinhacks/zod/issues/2732",
+   "upvotes": 8,
+   "comments": 6,
+   "excerpt": "Possibly related to #728, but without the need for recursive application to the object properties. ``` z.object({ id: z.string().readonly(), description: z.string(), }) ``` As of Zod 3.22.2, syntactically this is acceptable, but based on the description of `readonly()` it probably should not apply to primitive types). The resulting type drops the `readonly` and gives `{ id: string, description: string }`. I also tried an intersection of objects: ``` z.intersection( z.object({ id: z.string() }).readonly(), z.object({ description: z.string() }) ) ``` But this oddly gives `{ id: any, description:"
+  },
+  {
+   "number": 5807,
+   "title": "v4: toJSONSchema anyOf incompatibility with Gemini API Function Calling",
+   "url": "https://github.com/colinhacks/zod/issues/5807",
+   "upvotes": 3,
+   "comments": 5,
+   "excerpt": "# Zod v4 `anyOf` Incompatibility with Gemini API Function Calling ## Summary Zod v4's `z.union()` generates `anyOf` in JSON Schema (as per spec), but **Google Gemini API's Function Calling does not support `anyOf`**, causing tool calls to fail silently or return validation errors. ## Environment - **Zod Version**: 4.3.6 - **LLM Provider**: Google Vertex AI (Gemini API) - **Model**: gemini-2.5-flash-lite, gemini-2.5-flash, gemini-2.5-pro - **Framework**: Mastra v1.16.0 ## Problem ### Background: Zod v4 Behavior (Working as Intended) As documented in https://github.com/colinhacks/zod/issues/4089"
+  },
+  {
+   "number": 6615,
+   "title": "BIC validation",
+   "url": "https://github.com/colinhacks/zod/issues/6615",
+   "upvotes": 3,
+   "comments": 4,
+   "excerpt": "Hello there, I would like to propose a BIC validator to Zod. Valibot already has one, so maybe we could take as inspiration? https://valibot.dev/api/bic/"
+  },
+  {
+   "number": 1917,
+   "title": "Schema from TypeScript type",
+   "url": "https://github.com/colinhacks/zod/issues/1917",
+   "upvotes": 0,
+   "comments": 8,
+   "excerpt": "Right now Zod is useful when used from the start of a project, no doubt. However, I have some issues when it comes to the real-world usage of Zod when it comes to third-party libraries and existing codebases. For example, it's currently impossible to use types from third-party packages in your schemas without first redefining those types in your own code as Zod schemas. This makes for a horrible developer experience in the first instance as now I have to inspect the types in the third-party package in much more detail than I otherwise would and I have to write a bunch of additional boilerplate"
+  },
+  {
+   "number": 6486,
+   "title": "4.5.0+: safeParse (and likely other methods) moved off own-instance properties, breaking Vitest's vi.mock() automocking",
+   "url": "https://github.com/colinhacks/zod/issues/6486",
+   "upvotes": 1,
+   "comments": 6,
+   "excerpt": "## Summary Between `4.4.3` and `4.5.0`/`4.5.1`, schema instance methods like `.safeParse` moved from being **own, enumerable properties on each schema instance** to a **non-enumerable getter on the prototype**. This appears to be part of the 4.5 \"9x reduction in schema memory footprint\" change (`z.compile()`), but it silently breaks Vitest's `vi.mock()` automocking for any module that exports a Zod schema — a very common pattern (mocking a serializer/validator module in tests). ## Repro ``` mkdir repro && cd repro npm init -y npm install -D vitest npm install zod@4.5.1 # or zod@4.4.3 to see it"
+  },
+  {
+   "number": 5686,
+   "title": "Zod incorrectly points to CommonJS declaration when used with ESM",
+   "url": "https://github.com/colinhacks/zod/issues/5686",
+   "upvotes": 0,
+   "comments": 7,
+   "excerpt": "In Zod's [package.json](https://github.com/colinhacks/zod/blob/54902cb794f24f4ceb0cf8830e5a27b3490191f7/packages/zod/package.json#L56) `exports` setting, the main entry point for both CJS and ESM resolves to the same `index.d.cts` declarations file. In most cases, this does not cause issues. However, there is an issue that arises when declaration files are compiled for an ESM project with module `nodenext`. If I use this output in the frontend with module `ESNext`, the declaration file will not be legible and all inferred types will be `any`. This is because based on the `cts` extension, TypeS"
+  },
+  {
+   "number": 6610,
+   "title": "`~standard.validate()` re-parses async schemas, running every transform and refinement twice",
+   "url": "https://github.com/colinhacks/zod/issues/6610",
+   "upvotes": 3,
+   "comments": 1,
+   "excerpt": "I'm working on adopting Standard Schema in Astro: https://github.com/withastro/astro/pull/17892. While working on it, I encountered some issues that required me to make a local patch. Summary from Claude: `z.object()`'s compiled fastpass assumes every member parses synchronously, so an async member blew up with an opaque `TypeError` and stranded its promise as an unhandled rejection. `~standard.validate` papered over that by parsing a second time in async mode — which ran every async transform and refinement twice. I have a fix implemented at https://github.com/florian-lefebvre/zod_zod/tree/fl"
+  },
+  {
+   "number": 6719,
+   "title": "Feature request: a `.partial()` that leaves absent keys absent (`.exactPartial()`/`.partialNoDefaults()`)",
+   "url": "https://github.com/colinhacks/zod/issues/6719",
+   "upvotes": 2,
+   "comments": 3,
+   "excerpt": "Since v4, a field's `.default()` applies even when its key is optional ([changelog](https://zod.dev/v4/changelog#defaults-applied-within-optional-fields)). That's the right default for parsing, but it makes `.partial()` unusable for patch-style input: every absent key gets filled in, so a partial update turns into a full overwrite. ```ts const Settings = z.object({ theme: z.string().default(\"light\"), fontSize: z.number().default(14) }); Settings.partial().parse({ fontSize: 16 }); // { theme: \"light\", fontSize: 16 }, so theme gets reset ``` Proposed: a variant of `.partial()` that leaves an abs"
+  },
+  {
+   "number": 5042,
+   "title": "invalid type of `z.input` for conditional shapes",
+   "url": "https://github.com/colinhacks/zod/issues/5042",
+   "upvotes": 0,
+   "comments": 6,
+   "excerpt": "I noticed that the `z.input` type of a \"dynamic\" schema like the one below is rather weird. Could it be a bug? ```ts const schema = z.object({ // condiiton simplified for the sake of the example ...(true ? { name: z.string() } : { name: z.string().optional() }), street: z.string(), }) ``` ```ts { street: string; name: string; } | { // <--- pointlessly duplicated street: string; name: string; } | { // <-- invalid, this will never happen street: string; } | { street: string; name?: string | undefined; } ``` This causes a problem with the `keyof` operator, which returns only the keys that are pre"
+  },
+  {
+   "number": 6627,
+   "title": "Default with partial in zod 4",
+   "url": "https://github.com/colinhacks/zod/issues/6627",
+   "upvotes": 1,
+   "comments": 4,
+   "excerpt": "We have an API where Zod is used for type checking. Here is an example (shorter) of the schema for the POST endpoint: ```typescript z.object({ a: z.string().default('a'), b: z.string().default('b'), }); ``` We also have a PATCH endpoint. We derive the schema from the Post schema: ```typescript z.object({ a: z.string().default('a'), b: z.string().default('b'), }).partial(); ``` Passing in the following to the PATCH endpoint: ```json { \"b\": \"ddd\", } ``` In Zod 3, the parsed value would be: ```json { \"b\": \"ddd\" } ``` In Zod 4: ```json { \"a\": \"a\", \"b\": \"ddd\" } ``` This would mean we overwrite the "
+  },
+  {
+   "number": 6612,
+   "title": "Async tuple rest transforms overwrite each other at the final index",
+   "url": "https://github.com/colinhacks/zod/issues/6612",
+   "upvotes": 0,
+   "comments": 5,
+   "excerpt": "When a tuple has multiple rest elements parsed asynchronously, their results can all be written to the final tuple index. Each asynchronous callback uses the same rest-element index. By the time the promises resolve, that index points to the final position. Whichever promise resolves last overwrites that position, while earlier positions remain empty. ## Reproduction ```ts import * as z from \"zod/v4\"; const schema = z.tuple([z.string()]).rest( z.string().transform(async (value) => { // Make \"b\" finish after \"c\". await new Promise((resolve) => setTimeout(resolve, value === \"b\" ? 20 : 0) ); retu"
+  },
+  {
+   "number": 6618,
+   "title": "Custom error message handling differs between 4.4.3 and 4.5.",
+   "url": "https://github.com/colinhacks/zod/issues/6618",
+   "upvotes": 0,
+   "comments": 5,
+   "excerpt": "The handling for the custom error messages differs between zod 4.4.3 and 4.6.5 (i did not checked every version between these two versions tbh). I have a small schema like this ``` export const Schema = z.object({ value: z .string({ error: 'Expected a string', }) .min(1), }); ``` and a small test suite for this schema ``` import { Schema } from './schema.ts'; describe('test schema', () => { it(\"should throw if it's not a string value\", async () => { const parsingResult = Schema.safeParse({ value: 42 }); expect(parsingResult.success).toBeFalsy(); expect(parsingResult.error).toEqual( expect.obje"
+  },
+  {
+   "number": 6629,
+   "title": "`z.jwt()` rejects valid tokens whose header contains `-` or `_`",
+   "url": "https://github.com/colinhacks/zod/issues/6629",
+   "upvotes": 1,
+   "comments": 3,
+   "excerpt": "`isValidJWT` decodes the header segment with `atob(header)`, but JWT segments are base64url (RFC 7515). `atob` only accepts the standard alphabet, so it throws on `-` and `_`, the `catch` returns `false`, and a valid token fails with \"Invalid JWT\". Whether a token hits this depends only on what its header encodes to: a `?` or `>` anywhere in a header value produces one of those characters, so a `jku` URL with a query string is enough. ```ts import * as z from \"zod\"; const b64url = (o: object) => Buffer.from(JSON.stringify(o)).toString(\"base64url\"); const header = b64url({ alg: \"RS256\", jku: \"h"
+  },
+  {
+   "number": 6749,
+   "title": "[BUG]: `fromJSONSchema` silently drops `minItems` and `maxItems` when `items` is omitted",
+   "url": "https://github.com/colinhacks/zod/issues/6749",
+   "upvotes": 1,
+   "comments": 3,
+   "excerpt": "### Description In JSON Schema (draft-04, draft-07, and draft-2020-12), the `items` keyword is optional on an array schema. A schema defining length constraints without restricting item types (e.g. `{ type: \"array\", minItems: 2, maxItems: 4 }`) is standard. `z.fromJSONSchema` currently drops `minItems` and `maxItems` whenever `items` is omitted, causing the resulting schema to accept invalid payloads that violate the length bounds. ### Reproduction ```ts import { z } from \"zod\"; const schema = z.fromJSONSchema({ type: \"array\", minItems: 2, maxItems: 4, }); // Fails silently: accepts empty arra"
+  },
+  {
+   "number": 5666,
+   "title": "Stripping Unrecognised keys from enum record.",
+   "url": "https://github.com/colinhacks/zod/issues/5666",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "I want to validate a record created by a zod enum. I'd like to replicate the standard .object functionality where unrecognised keys are stripped from the output but do not produce a validation error. `.looseRecord` stops it erroring but also allows unrecognised values to pass through. ```ts const supportedLanguagesSchema = z.enum(['en', 'fr']); const translationsSchema = z.record(supportedLanguagesSchema, z.string()); translationsSchema.parse({ en: 'Hello', fr: 'Bonjour', de: 'Guten Tag', }); // => { en: 'Hello', fr: 'Bonjour' } ``` Is there an option for this or way of doing this that I am mi"
+  },
+  {
+   "number": 6619,
+   "title": "Rollup tries to interpret references to `@__PURE__` annotations in Zod's comments",
+   "url": "https://github.com/colinhacks/zod/issues/6619",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "Hello, using either Zod `4.6.5` or `4.5.4`, the following warnings appear during vite build that did not appear when building with Zod `4.3.5`: ```md [info] vite v5.4.3 building for production... [info] transforming... node_modules/zod/v4/core/util.js (400:0): A comment \"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.\" in \"node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be"
+  },
+  {
+   "number": 6621,
+   "title": "Non-English locales lose Infinity/-Infinity in \"invalid type\" messages",
+   "url": "https://github.com/colinhacks/zod/issues/6621",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "## Summary `en.ts` special-cases non-finite numbers when formatting the *received* type, so `Infinity` and `-Infinity` appear literally in the message. No other locale does this — all of them fall back to the generic \"number\", losing information the English message keeps. ## Reproduction ```ts import * as z from 'zod' import { ko, ja, de } from 'zod/locales' for (const [name, locale] of [['en', z.locales.en], ['ko', ko], ['ja', ja], ['de', de]]) { z.config(locale()) console.log(name, z.string().safeParse(Infinity).error.issues[0].message) } ``` zod 4.6.5: ``` en Invalid input: expected string,"
+  },
+  {
+   "number": 6741,
+   "title": "`toJSONSchema` throws on a schema with both a refinement and a `toJSONSchema` override (4.3.0 regression)",
+   "url": "https://github.com/colinhacks/zod/issues/6741",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "`z.toJSONSchema` throws a `TypeError` instead of honoring a schema's `toJSONSchema` override, when that schema also carries a refinement. Present in latest (4.6.7), regressed in 4.3.0. I reproduced this with the following: ```js import * as z from \"zod\" const s = z.string().min(1) s._zod.toJSONSchema = () => ({ type: \"string\", title: \"x\" }) z.toJSONSchema(s) ``` ``` TypeError: Cannot read properties of undefined (reading 'ref') at flattenRef (zod/v4/core/to-json-schema.js:397:18) at flattenRef (zod/v4/core/to-json-schema.js:444:13) at finalize (zod/v4/core/to-json-schema.js:470:13) at toJSONSc"
+  },
+  {
+   "number": 3824,
+   "title": "`ZodCatch` Rethrow",
+   "url": "https://github.com/colinhacks/zod/issues/3824",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "I was working on my library: https://github.com/samchungy/zod-openapi and was trying to simplify how I determine if a schema should be \"required\". `ZodCatch` I initially thought I could handle as if nothing happened, however, it seems to accept `undefined` which makes it technically optional. I believe consumers should be able to mark this as a required schema since we have `.default()` to be able to handle `undefined` values. I think it would be helpful for consumers to be able to catch the error, and to rethrow/or return a ZodError if they think it should be still flagged as invalid. eg. ```"
+  },
+  {
+   "number": 5629,
+   "title": "How to extend an `object` with `union`ed or `xor`ed objects?",
+   "url": "https://github.com/colinhacks/zod/issues/5629",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "IMO that's a quite common use-case: an object having some mutually inclusive keys (but not necessary a discriminated union). Assuming the schema: ```typescript z.object({ base: z.string(), one: z.string().optional(), another: z.string().optional(), one2: z.string().optional(), another2: z.string().optional(), }) ``` we want to have `one`/`another` to be mutualy exclusive and also `one2`/`another2` to be mutually exclusive too. Bonus points for requiring one of the options to be present. Naive approach [doesn't work currently](https://zod-playground.vercel.app?appdata=N4IgzgxgFgpgtgQxALhALwHQHs"
+  },
+  {
+   "number": 6106,
+   "title": "Staged Publishing — human 2FA gate before CI pushes to latest",
+   "url": "https://github.com/colinhacks/zod/issues/6106",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "zod already publishes with OIDC provenance (`provenance: true` in `release.yml`) and revoked dormant publisher access — better hygiene than most packages this size. One gap remains: CI pushes directly to `latest` without a human approval step. Two incidents in the last six weeks exploited this exact pattern: **TanStack (May 11):** 42 packages, 84 malicious versions in 6 minutes. The CI pipeline had OIDC provenance. All published versions had valid SLSA attestations. Attestations were correct — the CI was just building malware after an Actions cache-poisoning + OIDC token extraction attack. **R"
+  },
+  {
+   "number": 6219,
+   "title": "[Feature Request] Permissive Codecs (Asymmetric Inputs with Canonical Outputs)",
+   "url": "https://github.com/colinhacks/zod/issues/6219",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "When working with legacy data, flexible APIs, or lenient input formats (e.g., accepting both `\"123\"` and `123`, or loose string dates alongside ISO strings), we often need schemas that accept multiple \"permissive\" types on input, but strictly normalize and output a single \"canonical\" type. Currently, standard `Codec` require strict bi-directional mapping between an \"in\" schema and an \"out\" schema. Handling permissive variants currently requires manual handling of the codec, which breaks encapsulation and loses the benefits of the Codec abstraction when passing it across boundaries. I would lik"
+  },
+  {
+   "number": 6591,
+   "title": "Add z.secret() / z.secretString() to redact sensitive parsed values in logs",
+   "url": "https://github.com/colinhacks/zod/issues/6591",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "It would be good to be able to guardrail sensitive fields from appearing in the logs and trace errors. For this reason I propose adding a `z.secret()` and potentially a `z.secretString()`. These values get Zod validation but add a protection layer so they do not directly appear in logs. When parse fails, Zod already omits the raw value from issues unless you pass `reportInput: true`. When parse succeeds, the value is a normal string, so `console.log`, traces, and `JSON.stringify` still print it. ```ts const Login = z.object({ email: z.email(), password: z.string(), customerPII: z.object({ pass"
+  },
+  {
+   "number": 6625,
+   "title": "toJSONSchema({ unrepresentable: \"any\" }) silently rounds bigint literals outside the safe-integer range",
+   "url": "https://github.com/colinhacks/zod/issues/6625",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "### What the docs say `JSONSchemaGeneratorParams.unrepresentable`, `packages/zod/src/v4/core/to-json-schema.ts:52`: ``` * - `\"any\"` — Unrepresentable types become `{}` ``` A bigint literal is unrepresentable: with the default `unrepresentable: \"throw\"`, `toJSONSchema` throws `BigInt literals cannot be represented in JSON Schema` (`json-schema-processors.ts:311`). ### Reproduction (`main` at `10dda3a`) ```ts import * as z from \"zod\"; z.toJSONSchema(z.literal(9007199254740993n), { unrepresentable: \"any\" }); // => { $schema: \"...\", type: \"number\", const: 9007199254740992 } ``` Expected `{}` (plus"
+  },
+  {
+   "number": 6630,
+   "title": "feat: support trusted types for jit compilation",
+   "url": "https://github.com/colinhacks/zod/issues/6630",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "For instance DOMPurify supports trusted types, you can either supply your own policy, or it will create a default called 'dompurify'. Trusted types is available for all major browsers now, so this is the way to run dynamic code in a secure way... ref: https://github.com/colinhacks/zod/issues/5789#issuecomment-5694946199"
+  },
+  {
+   "number": 6634,
+   "title": "fromJSONSchema silently drops assertions alongside enum/const, required keys outside properties, and typeless keywords",
+   "url": "https://github.com/colinhacks/zod/issues/6634",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "`fromJSONSchema` silently drops some keywords depending on which conversion branch wins, so the resulting schema accepts values the JSON Schema rejects. Three cases, still present in 4.6.5: ### Reproduce ```ts import { z } from \"zod\"; // 1. enum or const + type-specific keywords: the assertion is dropped z.fromJSONSchema({ type: \"string\", enum: [\"a\"], minLength: 2 }).safeParse(\"a\").success; // true — should be false z.fromJSONSchema({ type: \"string\", const: \"a\", minLength: 2 }).safeParse(\"a\").success; // true — should be false z.fromJSONSchema({ type: \"number\", enum: [1, 5], minimum: 3 }).safe"
+  },
+  {
+   "number": 6636,
+   "title": "`z.union()` inside `.pipe()` loses `strictObject`'s `unrecognized_keys`",
+   "url": "https://github.com/colinhacks/zod/issues/6636",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "The minimal repro: ```ts import * as z from 'zod'; const schema = z.strictObject({a: z.string()}).pipe( z.union([ z.object({ a: z.literal('x'), }), z.object({a: z.string()}), ]), ); schema.safeParse({a: 'x', extra: 1}).success; // 4.4.3: false // 4.5.0 - 4.6.5: true ❌ ``` This is expected to return `false`. <details><summary>AI analysis</summary> **Affected:** `z.union()` with 2+ options, `.or()`, `z.lazy(() => z.union(...))`, and a `.transform()` before the union. **Not affected:** single-option `z.union()`, `z.discriminatedUnion()`, `z.xor()`. Still present on `main`. **Cause:** since #6412,"
+  },
+  {
+   "number": 6644,
+   "title": "Add `z.gtin()` string format with GS1 mod-10 checksum",
+   "url": "https://github.com/colinhacks/zod/issues/6644",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "_I've implemented this on a branch on my own fork, which is ready for review: https://github.com/Anoesj/zod/pull/1_ **Proposal** Add `z.gtin()` to Zod and Zod Mini, built the same way as `z.iban()` in #6571: just a shape regex plus a checksum. ```ts z.gtin().parse(\"4006381333931\"); // ✅ GTIN-13 z.gtin().parse(\"036000291452\"); // ✅ GTIN-12 z.gtin().parse(\"4006381333932\"); // ❌ failed checksum z.gtin().parse(\"12345678905\"); // ❌ 11 digits is not a GTIN length z.gtin().length(13); // GTIN-13 only ``` It would accept 8, 12, 13 or 14 digits with a valid GS1 check digit, covering EAN-8, UPC-A, EAN-1"
+  },
+  {
+   "number": 6682,
+   "title": "prettifyError drops an empty-string key from the path",
+   "url": "https://github.com/colinhacks/zod/issues/6682",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "`z.prettifyError` leaves an empty-string key out of the path it prints, though the issue's own `path` is right: ```ts import * as z from \"zod\"; const schema = z.object({ result: z.record(z.string(), z.array(z.number())) }); const parsed = schema.safeParse({ result: { \"\": [\"x\"] } }); console.log(parsed.error?.issues[0].path); // [ 'result', '', 0 ] console.log(z.prettifyError(parsed.error!)); // ✖ Invalid input: expected number, received string // → at result.[0] ``` I expected `result[\"\"][0]`. In `toDotPath`, an empty string does not match `/[^\\w$]/`, so it takes the dotted branch and adds onl"
+  },
+  {
+   "number": 6693,
+   "title": "Add Sinhala (si) locale",
+   "url": "https://github.com/colinhacks/zod/issues/6693",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "Zod ships locales for most South Asian languages (Tamil, Hindi, Bengali, Nepali, Gujarati, Kannada, Urdu) but not Sinhala, the main official language of Sri Lanka, spoken by around 17 million people. I'd like to add a `si` locale. I have it ready, modeled on the current `en.ts`: - new `src/v4/locales/si.ts` covering every issue code, including exact sizes, non-finite numbers, discriminator and `xor` unions - export in `locales/index.ts`, entry in `jsr.json`, and a line in the docs locale list - `locales_si.test.ts` asserting the message for each issue code, that parsed input is never echoed, a"
+  },
+  {
+   "number": 6709,
+   "title": "`~standard.jsonSchema.input()` and `.output()` don't throw for an unsupported `target`",
+   "url": "https://github.com/colinhacks/zod/issues/6709",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "`~standard.jsonSchema.input()` and `.output()` return a schema for any `target`. The [Standard JSON Schema spec](https://standardschema.dev/json-schema) says libraries \"should throw if they don't support a specified target\", as does Zod's own copy of the interface. Zod writes `$schema` for `draft-2020-12`, `draft-07` and `draft-04`, and leaves it out for `openapi-3.0`. Any other string, like `draft-03` or a typo, gets a schema without `$schema`, built with the `draft-07` keywords: a tuple comes out as an `items` array with `additionalItems`, and shared schemas go under `definitions`. A caller "
+  },
+  {
+   "number": 6713,
+   "title": "Number min/max getter tests never assert (`.toBeNull` without `()`), and v4 `minValue`/`maxValue` never return `null` despite the `number | null` type",
+   "url": "https://github.com/colinhacks/zod/issues/6713",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "In `packages/zod/src/v4/classic/tests/number.test.ts` (\"min value getters\", \"max value getters\") and `packages/zod/src/v3/tests/number.test.ts` (\"min max getters\"), 36 assertions are written as ```ts expect(z.number().minValue).toBeNull; ``` without the call parentheses, so they assert nothing. (Same pattern in `v3/tests/string.test.ts:644`: `expect(() => datetimeOffset.parse(\"2020-10-14T17:42:29+03\"));` has no matcher.) Adding the `()` is fine for v3, but the v4 tests then fail, because the v4 getters return infinities rather than `null`: ```ts import * as z from \"zod/v4\"; // 4.6.7 z.number()"
+  },
+  {
+   "number": 6747,
+   "title": "`not_multiple_of` issue types `divisor` as `number`, but `z.bigint().multipleOf()` stores a bigint there",
+   "url": "https://github.com/colinhacks/zod/issues/6747",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "`$ZodIssueNotMultipleOf.divisor` is typed `number`: https://github.com/colinhacks/zod/blob/19c40d2072288b4cafec851e9d056a72a88e5973/packages/zod/src/v4/core/errors.ts#L79 but on a bigint schema the check stores the bigint passed to `multipleOf()`, cast to `number`: https://github.com/colinhacks/zod/blob/19c40d2072288b4cafec851e9d056a72a88e5973/packages/zod/src/v4/core/checks.ts#L179 So code that treats `divisor` as a number type-checks, then throws at run time. ### Repro zod 4.6.7, TypeScript 5.9.3 with `strict: true`, Node 22.16.0: ```ts import * as z from \"zod\"; const r = z.bigint().multiple"
+  },
+  {
+   "number": 5990,
+   "title": "`z.toJSONSchema()` allows overriding `type` via metadata",
+   "url": "https://github.com/colinhacks/zod/issues/5990",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Running ```ts z.string().meta({ type: 'number' }).toJSONSchema() ``` returns ```json { \"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"number\" } ``` I would propose two solutions, maybe both together are best: 1. [\"All metadata fields get copied into the resulting JSON Schema.\"](https://zod.dev/json-schema#ztojsonschema) becomes opt-out (opt-in would've been better in my opinion but that would be a breaking change) 2. zod values take precedence and overwrite meta"
+  },
+  {
+   "number": 6036,
+   "title": "custom error messages not included in JSON schema output",
+   "url": "https://github.com/colinhacks/zod/issues/6036",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Hey, I just realized that something like: ```js z.toJSONSchema(z.string().min(1, { message: \"Required\" })) ``` converts to: ```json { \"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"minLength\": 1, \"type\": \"string\", } ``` As you can see, the error message \"Required\" is not included. I know you don't/can't support 100% schema parity on serialization/deserialization, but this feels like another type of \"metadata\" that could be supported."
+  },
+  {
+   "number": 6566,
+   "title": "No jsdoc annotations",
+   "url": "https://github.com/colinhacks/zod/issues/6566",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "It would be really useful to be able to see descriptions of what each built-in schema does"
+  },
+  {
+   "number": 6574,
+   "title": "z.compile: an async callback under z.lazy() throws a TypeError instead of $ZodAsyncError",
+   "url": "https://github.com/colinhacks/zod/issues/6574",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "A compiled schema whose `z.lazy()` wraps an async callback throws a `TypeError` from the generated code. The interpreter throws `$ZodAsyncError`, which tells the caller to use `parseAsync`. ```ts import * as z from \"zod\"; const schema = z.lazy(() => z.string().transform(async (v) => v)); schema.safeParse(\"a\"); // $ZodAsyncError: Encountered Promise during synchronous parse. Use .parseAsync() instead. z.compile(schema).safeParse(\"a\"); // TypeError: Cannot read properties of undefined (reading 'length') ``` Same with `.refine(async ...)` under `z.lazy()`, and `z.validate()` on the compiled schem"
+  },
+  {
+   "number": 6603,
+   "title": "Export `DeepPartial` type (v4)",
+   "url": "https://github.com/colinhacks/zod/issues/6603",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Zod 4.5 added `z.deepPartial`, but the corresponding type was not exported. It would be nice if this could be exported for consumers to use. CC @dokson, who authored #5928."
+  },
+  {
+   "number": 6608,
+   "title": "`parseAsync()` can return the fastest successful union option instead of the first option in order",
+   "url": "https://github.com/colinhacks/zod/issues/6608",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "When parsing a union asynchronously, an earlier option may return a promise while a later synchronous option succeeds immediately. In that case, `parseAsync()` returns the later option's result without waiting for the earlier option. For example: ~~~ts import * as z from \"zod\"; const schema = z.union([ z.string().transform(async () => { await Promise.resolve(); return \"first\"; }), z.string().transform(() => \"second\"), ]); console.log(await schema.parseAsync(\"input\")); ~~~ Actual behavior: `second` Expected behavior: `first` The documentation states: > The first value that validates successfull"
+  },
+  {
+   "number": 6611,
+   "title": "toJSONSchema deletes an id explicitly set by override",
+   "url": "https://github.com/colinhacks/zod/issues/6611",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Since **4.4.0** ([#5759](https://github.com/colinhacks/zod/pull/5759)), `toJSONSchema` deletes a caller-assigned `id` when it matches the definition name. Verified on draft-07 and draft-2020-12: preserved through 4.3.6, removed in 4.4.0 and still affected in 4.6.5. Reproduction with `zod@4.6.5`: import { z } from 'zod'; const schema = z.string(); const registry = z.registry(); registry.add(schema, { id: 'Example' }); for (const target of ['draft-07', 'draft-2020-12']) { const result = z.toJSONSchema(schema, { target, metadata: registry, override: ({ jsonSchema }) => { jsonSchema.id = 'Example'"
+  },
+  {
+   "number": 6623,
+   "title": "Input type is not inferred in error function of .refine()",
+   "url": "https://github.com/colinhacks/zod/issues/6623",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Hi there 👋 , I'm currently using v4.6.5 Given the following example schema ```ts z.object({ foo: z.int().min(5), bar: z.int().min(1) }) ``` If you want to make sure that `bar` must be smaller than `foo` using [`.superRefine()`](https://zod.dev/api#superrefine) does the job ```ts schema.superRefine((data, ctx) => { const { foo, bar } = data; if (bar > foo) { ctx.addIssue({ code: \"too_big\", message: `There is a maximum of ${foo - 1}.`, path: [\"bar\"], }); } }); ``` but I think in my case using [`.refine()`](https://zod.dev/api#refine) is \"good enough\" (requires less manual effort) ```ts schema.re"
+  },
+  {
+   "number": 6624,
+   "title": "Avoid decoded-string allocation in z.base64() validation for large inputs",
+   "url": "https://github.com/colinhacks/zod/issues/6624",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "## Summary Could `z.base64()` validate large inputs without allocating a decoded copy of the string? In Zod 4.6.5, `isValidBase64()` calls `atob(data)` and discards the result. A valid 32 MiB base64 string therefore temporarily produces a roughly 24 MiB decoded string even though validation returns the original input. This matters for multi-megabyte font/image payloads that will be decoded separately by their consumer. This is an allocation-efficiency request, not a report of incorrect acceptance or a demonstrated OOM. I am not claiming the behavior was introduced in 4.6. ## Environment - Zod "
+  },
+  {
+   "number": 6666,
+   "title": "v4: an optional key named after an Object.prototype member refuses an object that lacks it",
+   "url": "https://github.com/colinhacks/zod/issues/6666",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "An optional key whose name is an `Object.prototype` member (`constructor`, `toString`, `valueOf`, `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`) refuses a plain object that does not have it. Zod reads the inherited function as the key's value. For a schema that accepts anything, such as `z.unknown()`, it does the reverse: it accepts an object that lacks a required key, and copies the inherited function into the output. **Versions:** zod 4.6.7, and the same in 4.0.0 and 3.25.76; Node 22.22.3. ```js import * as z from \"zod\"; z.object({ constructor: z.string().option"
+  },
+  {
+   "number": 6677,
+   "title": "Type `$ZodIssueInvalidStringFormat` should include a `origin` field",
+   "url": "https://github.com/colinhacks/zod/issues/6677",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "Given the following schema: `z.uuid()`, when parsing a value that is a string but that is not a UUID formatted string, such as \"some-a-uuid\", the error returned is equal to ```ts new ZodError([ { origin: \"string\", code: \"invalid_format\", format: \"uuid\", pattern: \"/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/\", path: [], message: \"Invalid UUID\", }, ]) ``` However, if in a unit test within a TS file, that error is set for strict equality then TSC will complain with `Object l"
+  },
+  {
+   "number": 6678,
+   "title": "fromJSONSchema silently ignores $dynamicRef instead of rejecting unsupported recursive validation",
+   "url": "https://github.com/colinhacks/zod/issues/6678",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "`z.fromJSONSchema()` in Zod 4.5.0 silently accepts JSON Schema 2020-12 `$dynamicRef` as metadata. This can omit validation of a recursively referenced child. ```ts import { z } from \"zod\"; const schema = { $schema: \"https://json-schema.org/draft/2020-12/schema\" as const, $ref: \"#/$defs/node\", $defs: { node: { $dynamicAnchor: \"node\", type: \"object\" as const, required: [\"value\"], properties: { value: { type: \"number\" as const }, child: { $dynamicRef: \"#node\" }, }, }, }, }; const parsed = z.fromJSONSchema(schema).safeParse({ value: 1, child: { value: \"not a number\" }, }); console.log(parsed.succe"
+  },
+  {
+   "number": 6692,
+   "title": "Reduce npm package size: test files and fixtures and TypeScript sources next to the compiled JS ship in the tarball (~3.1 MB of 6.1 MB)",
+   "url": "https://github.com/colinhacks/zod/issues/6692",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "### Summary The published `zod` package carries files that consumers download and install but never execute. In `zod@4.6.7`, about 3.1 MB of the 6.1 MB unpacked size is not needed at runtime. ### What we measured (on zod@3.25.76, zod@4.4.3, zod@4.6.7) - test files and fixtures: 3.8 MB - TypeScript sources next to the compiled JS: 3.2 MB Largest paths: - `src/v4` (test files and fixtures, 2.94 MB) - `src/v4` (TypeScript sources next to the compiled JS, 2.63 MB) - `src/v3` (test files and fixtures, 0.85 MB) - `src/v3` (TypeScript sources next to the compiled JS, 0.57 MB) Tarball listing: https:/"
+  },
+  {
+   "number": 6742,
+   "title": "fromJSONSchema drops assertion keywords next to $ref (draft 2020-12)",
+   "url": "https://github.com/colinhacks/zod/issues/6742",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "`z.fromJSONSchema` silently discards assertion keywords that appear next to a `$ref`. Since JSON Schema draft 2019-09, a `$ref` no longer replaces its sibling keywords — siblings apply alongside the referenced schema — and draft 2020-12 is the default target of `fromJSONSchema`. The converter nevertheless returns the referenced schema as soon as it sees `$ref`, so constraints like `minLength`, `pattern`, `minimum`, or `type` written next to it never take effect. Repro: ```ts import * as z from \"zod\"; const schema = z.fromJSONSchema({ $defs: { Name: { type: \"string\" }, }, type: \"object\", proper"
+  },
+  {
+   "number": 6746,
+   "title": "`z.fromJSONSchema` rejects every value for `const`/`enum` with object or array values",
+   "url": "https://github.com/colinhacks/zod/issues/6746",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "`z.fromJSONSchema` turns a `const` or `enum` whose value is an object or array into `z.literal(value)`, which compares with `===` (and treats an array as a list of options), so the schema rejects even the exact value. ```js import * as z from \"zod\"; const show = (r) => console.log(r.success, r.error?.issues[0].message); show(z.fromJSONSchema({ const: { a: 1 } }).safeParse({ a: 1 })); show(z.fromJSONSchema({ const: [1, 2] }).safeParse([1, 2])); show(z.fromJSONSchema({ enum: [{ a: 1 }, \"x\"] }).safeParse({ a: 1 })); ``` `node t.mjs` Actual: ``` false Invalid input: expected [object Object] false "
+  },
+  {
+   "number": 6750,
+   "title": "docs: broken logo in the published zod README",
+   "url": "https://github.com/colinhacks/zod/issues/6750",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "`packages/zod/README.md` starts with `<img src=\"logo.svg\" width=\"200px\" align=\"center\" alt=\"Zod logo\" />`, but there is no `packages/zod/logo.svg`. The logo only exists at the repository root. The image is broken in both places the README is rendered: - On GitHub, when browsing `packages/zod` - On npm, because the published tarball has `package/README.md` but no `logo.svg` (checked zod 4.6.7) The simplest fix is to point the image at an absolute URL, for example `https://raw.githubusercontent.com/colinhacks/zod/main/logo.svg`. Copying the logo into `packages/zod` would also work, but `packages"
+  },
+  {
+   "number": 6766,
+   "title": "HTTPS-only URL validation bypasses the authority-format guard used by `z.httpUrl()",
+   "url": "https://github.com/colinhacks/zod/issues/6766",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "### Description When `normalize: false` is used, `z.httpUrl()` rejects HTTP(S) URLs that do not contain the expected `://` separator. However, defining an HTTPS-only schema using `z.url({ protocol: /^https$/ })` allows some of those same inputs to pass validation. This creates an inconsistency between the built-in HTTP URL validation and custom HTTPS-only validation. ### Reproduction ```ts import { z } from \"zod\"; const httpUrlSchema = z.httpUrl({ normalize: false, }); const httpsOnlySchema = z.url({ normalize: false, protocol: /^https$/, }); const input = \"https:example.com\"; console.log(http"
+  },
+  {
+   "number": 6774,
+   "title": "safeParse leaves a rejecting async refinement's promise unhandled when it throws $ZodAsyncError",
+   "url": "https://github.com/colinhacks/zod/issues/6774",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "When a schema has an async check and is parsed with `safeParse` / `parse`, zod runs the check, sees the returned promise and throws `$ZodAsyncError`. The check's promise is dropped without a rejection handler, so if the async refinement rejects, Node reports an unhandled rejection. By default (`--unhandled-rejections=throw`) that terminates the process, even though the caller already caught `$ZodAsyncError`. ```ts import { z } from 'zod'; process.on('unhandledRejection', (e) => console.log('UNHANDLED:', (e as Error).message)); const schema = z.string().refine(async () => { throw new Error('db "
+  },
+  {
+   "number": 6779,
+   "title": "z.stringFormat() silently passes when given an async predicate",
+   "url": "https://github.com/colinhacks/zod/issues/6779",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "`z.stringFormat()` types its predicate as `(input: string) => MaybeAsync<unknown>`, but `$ZodCustomStringFormat` checks `if (def.fn(payload.value)) return;` directly. Because a `Promise` is truthy, any `async` or `Promise`-returning predicate always passes instead of being awaited or throwing `$ZodAsyncError`. ### Repro (on `main`) ```ts import * as z from \"zod\"; const fmt = z.stringFormat(\"custom\", async () => false); await fmt.safeParseAsync(\"bad\"); // Actual: { success: true, data: \"bad\" } // Expected: { success: false, error: ZodError [invalid_format] } fmt.safeParse(\"bad\"); // Actual: { s"
+  },
+  {
+   "number": 6783,
+   "title": "z.enum().options drops string enum aliases and changes -0 to +0",
+   "url": "https://github.com/colinhacks/zod/issues/6783",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "## Summary In Zod Classic and Mini, `.options` drops duplicate enum member values. If two string enum members have the same value, `.options` has one entry for that value. In Classic, the keys of `schema.enum` and the elements of `schema.options` do not align by index. For an enum-like object with a value of `-0`, `.options` contains `+0`, but the result of `parse(-0)` is `-0`. This started in #6542. That change removed the entries that map numeric enum values back to TypeScript member names. It made `.options` use the parser's `Set`. A `Set` removes duplicate values and stores `-0` as `+0`. #"
+  },
+  {
+   "number": 5733,
+   "title": "`preprocess` doesn't constrain return type of `fn` to the type of the output schema",
+   "url": "https://github.com/colinhacks/zod/issues/5733",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "[`preprocess`](https://zod.dev/api?id=preprocess), roughly speaking, takes a `fn: (arg: B) => A` and a `schema: U`, but I would expect the return type of `fn` to have to match `z.infer<U>`. For example, in the following code, it is surprising that the former is not equivalent to the latter: ```typescript // ❌ not caught at compile time, only at runtime z.preprocess((input) => { return 4; }, z.string()); // ✅ caught at compile time z.pipe( z.transform((input) => 4), z.string(), ) ``` As a proof-of-concept, I implemented an alternative `preprocess` locally, which works as I would expect: ```type"
+  },
+  {
+   "number": 6014,
+   "title": "Add a way to avoid encoding defaults",
+   "url": "https://github.com/colinhacks/zod/issues/6014",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "It would be helpful if we could avoid encoding default values when encoding (e.g. back into JSON). For example suppose we have a schema with some optional fields: ```ts const EquipmentStats = z.object({ bonusHp: z.number().default(0), bonusMp: z.number().default(0), // ...other fields }); ``` We can of course parse such a value and get a record. ```ts const e = EquipmentStats.parse(JSON.parse(\"{}\")); assert.deepEqual(e, { bonusHp: 0, bonusMp: number }); ``` The problem is when an object contains many optional fields, encoding the object still causes all defaultable fields to still be written b"
+  },
+  {
+   "number": 6046,
+   "title": "Benchmark idea: failure-path error formatting with deeper issue paths",
+   "url": "https://github.com/colinhacks/zod/issues/6046",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "## Hi Zod maintainers, I am building and testing an open-source code analysis tool called Solvix: https://github.com/celpha2svx/solvix While validating it on a fresh Zod clone, I reviewed one finding manually and narrowed it to a small benchmarkable area: the v4 error formatting utilities in `packages/zod/src/v4/core/errors.ts`. This is not a bug report. The bounded observation is that the failure-path error reporting helpers, especially `z.treeifyError()`, show measurable path-depth-related cost when formatting many validation issues with deeper paths. ### Important context Solvix's graph con"
+  },
+  {
+   "number": 6604,
+   "title": "Remove redundant isNaN check in number parser",
+   "url": "https://github.com/colinhacks/zod/issues/6604",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "The [parse logic for number](https://github.com/colinhacks/zod/blob/59bbc03e10c636b9eb3c393dfeb552819774ec21/packages/zod/src/v4/core/schemas.ts#L1339) contains this conditional: ``` if (typeof input === \"number\" && !Number.isNaN(input) && Number.isFinite(input)) { ``` The `Number.isNaN` check can be removed here because `Number.isFinite` will already return `false` if `input` is `NaN`. This also aligns the conditional with [the one in compile.ts](https://github.com/colinhacks/zod/blob/59bbc03e10c636b9eb3c393dfeb552819774ec21/packages/zod/src/v4/core/compile.ts#L1126-L1127). I have this change"
+  },
+  {
+   "number": 6607,
+   "title": "Missing Class information on `z.instanceof().properties()`",
+   "url": "https://github.com/colinhacks/zod/issues/6607",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "In attempting to serialize: ```js z.instanceof(URL).properties({ protocol: z.literal(\"https:\"), hostname: z.string().regex(z.regexes.domain), }) ``` ...I find that there is no `._zod.bag.Class` on the schema as there is when no `properties` are present. Is this intentional?"
+  },
+  {
+   "number": 6616,
+   "title": "IMO number validator",
+   "url": "https://github.com/colinhacks/zod/issues/6616",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "Hey there, I would like to propose the addition of a `z.imo()` validator. IMO is a unique number assigned to vessel for cargo around the globe. It is precisely 7 numbers long, but also has checksum checks From [Wikipedia](https://en.wikipedia.org/wiki/IMO_number?wprov=sfti1#IMO_number_of_a_vessel) > The checksum of an IMO ship identification number is calculated by multiplying each of the first six digits by a factor of 7 to 2 corresponding to their position from right to left. The rightmost digit of this sum is the check digit."
+  },
+  {
+   "number": 6617,
+   "title": "Expose ZodFunction `meta` from .implement() result",
+   "url": "https://github.com/colinhacks/zod/issues/6617",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "Follow-up to https://github.com/colinhacks/zod/issues/6104 (thank you @deepshekhardas for addressing in https://github.com/colinhacks/zod/pull/6267!) I'm adding `z.function(...)` support to trpc-cli, so you'll be able to write a CLI like this: ```ts import { z } from \"zod\" export const sayHello = z .function({ input: [ z.string().meta({title: 'name', description: 'who to greet'}), // positional z .object({ enthusiasm: z.number().int().positive().describe('how many !s'), }) .optional(), // flags ], }) .implement( (name, options) => `Hello, ${name}${'!'.repeat(options?.enthusiasm || 0)}`, ) ``` "
+  },
+  {
+   "number": 6635,
+   "title": "feature request: properly RFC-compliant email address parser",
+   "url": "https://github.com/colinhacks/zod/issues/6635",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "## Premise Emails cannot be properly parsed with regex. The docs say as much. However, zod has decided to parse emails in several semi-custom ways that boil down to \"common sense\"<sup>[[1](https://github.com/colinhacks/zod/issues/5878#issuecomment-4349467225)]</sup>, the HTML5-equivalent regex according to MDN<sup>[[2](https://github.com/colinhacks/zod/blob/2bf7b0630d5378033e90bcee82cb32b0fe04628e/packages/zod/src/v4/core/regexes.ts#L47)]</sup>, or are an approximation of RFC5322<sup>[[3](https://github.com/colinhacks/zod/blob/2bf7b0630d5378033e90bcee82cb32b0fe04628e/packages/zod/src/v4/core/r"
+  },
+  {
+   "number": 6639,
+   "title": "Intersection throws \"Unmergable intersection\" when both sides produce the same NaN",
+   "url": "https://github.com/colinhacks/zod/issues/6639",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`mergeValues` decides two outputs are the same with `a === b`, which is false for NaN. When both sides of an intersection produce NaN, the merge is classed as unmergable and `safeParse` throws instead of returning a result: ```ts import * as z from \"zod\"; z.nan().and(z.nan()).safeParse(NaN); // throws: Unmergable intersection. Error path: [] z.unknown().and(z.unknown()).safeParse(NaN); // throws z.looseObject({ a: z.string() }) .and(z.looseObject({ b: z.string() })) .safeParse({ a: \"x\", b: \"y\", c: NaN }); // throws, path [\"c\"] ``` The changelog reserves that throw for \"an intersection of two i"
+  },
+  {
+   "number": 6640,
+   "title": "registry.remove() deletes an id that now belongs to another schema, dropping it from toJSONSchema(registry)",
+   "url": "https://github.com/colinhacks/zod/issues/6640",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`add()` lets a later schema take over an id (#5574, pinned by the \"re-registering same id silently overwrites\" test), but `remove()` deletes `_idmap[id]` for any schema whose metadata carries that id, including one that no longer owns it: ```ts import * as z from \"zod\"; const r = z.registry<{ id?: string }>(); const a = z.string(); const b = z.number(); r.add(a, { id: \"x\" }); r.add(b, { id: \"x\" }); r.remove(a); r.has(b); // true z.toJSONSchema(r); // { schemas: {} } expected { schemas: { x: { type: \"number\" } } } ``` Reproduced on `main` at 2bf7b06. The fix is a one-line guard in `remove()` (o"
+  },
+  {
+   "number": 6664,
+   "title": "z.cidrv6() accepts fractional prefix lengths (e.g. \"2001:db8::/64.5\")",
+   "url": "https://github.com/colinhacks/zod/issues/6664",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`z.cidrv6()` accepts CIDRs whose prefix length is a decimal, which isn't a valid CIDR. `z.cidrv4()` rejects the same thing, and so does the JSON Schema pattern zod emits for `cidrv6`. ```ts import { z } from \"zod\"; z.cidrv6().safeParse(\"2001:db8::/64.5\").success; // true, expected false z.cidrv6().safeParse(\"2001:db8::/0.5\").success; // true, expected false z.cidrv4().safeParse(\"10.0.0.0/8.5\").success; // false new RegExp(z.toJSONSchema(z.cidrv6()).pattern!).test(\"2001:db8::/64.5\"); // false ``` Tested on zod 4.6.5 and on `main` (4.6.7). `isValidCIDRv6` checks that the prefix round-trips throu"
+  },
+  {
+   "number": 6668,
+   "title": "multipleOf accepts odd integers above ~1e15",
+   "url": "https://github.com/colinhacks/zod/issues/6668",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`multipleOf` with an integer step accepts odd numbers once they get large enough: ```ts z.number().multipleOf(2).parse(2000000000000001); // passes, should fail z.number().multipleOf(2).parse(Number.MAX_SAFE_INTEGER); // passes too ``` The tolerance in `floatSafeRemainder` scales with `val / step`, so past ~1e15 it's bigger than 0.5 and any remainder gets rounded away. `1000000000000001` is still rejected correctly. For an integer step `%` is already exact, so it can skip the tolerance entirely. Happy to send a PR."
+  },
+  {
+   "number": 6673,
+   "title": "Flatten nested unions in `toJSONSchema`",
+   "url": "https://github.com/colinhacks/zod/issues/6673",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "The current output is valid; this is about its shape. `z.toJSONSchema` already flattens most nesting: an intersection of intersections becomes one `allOf`, and `compactTypeUnion` turns a union of bare types, nested ones included, into a `type` array. A union whose options are anything more than a bare `type`, like objects, stays nested, though. Making it nullable, or putting it in another union, writes it as an `anyOf` inside an `anyOf`. ### Current output ```ts import { z } from 'zod'; const Person = z.object({ name: z.string() }); const Company = z.object({ company: z.string() }); const Team"
+  },
+  {
+   "number": 6681,
+   "title": "Feature request: support JSON Schema `uri-reference` format (relative URLs)",
+   "url": "https://github.com/colinhacks/zod/issues/6681",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "## Problem Zod has no validator for the JSON Schema / OpenAPI `uri-reference` format (RFC 3986 URI-reference: an absolute URI **or** a relative reference such as `/media/picture.jpg`). `z.url()` requires an absolute URL, so it rejects valid relative references. `z.fromJSONSchema` currently maps both formats to the same check (`v4/classic/from-json-schema.js`): ```js else if (format === \"uri\" || format === \"uri-reference\") { stringSchema = stringSchema.check(z.url()); } ``` So a JSON Schema with `{ \"type\": \"string\", \"format\": \"uri-reference\" }` produces a Zod schema that rejects `/media/picture"
+  },
+  {
+   "number": 6691,
+   "title": "v4.6: object with a bare z.any()/z.unknown() field rejects input that omits the key (regression from 4.3)",
+   "url": "https://github.com/colinhacks/zod/issues/6691",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "### Summary In zod 4.6, an object schema whose field is a bare `z.any()` or `z.unknown()` now **rejects** input that omits that key, emitting an `invalid_type` issue. In 4.3 the same schema **accepted** the missing key (treating `any`/`unknown` fields as optional-by-omission, as the docs and #3730 describe). This is a behavior change that silently breaks validation of optional fields — especially painful because JSON serialization drops `undefined`, so any absent optional `any`/`unknown` field now fails. ### Reproduction ```ts import { z } from \"zod\"; z.object({ a: z.any() }).safeParse({}).suc"
+  },
+  {
+   "number": 6711,
+   "title": "Zod’s emoji regex is super slow on Safari",
+   "url": "https://github.com/colinhacks/zod/issues/6711",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "The regex used by z.emoji() in Zod 4.6.7 takes approximately 14 seconds to reject 200,000 repetitions of Ā (U+0100), blocking Safari's main thread. The same input takes about 2 ms in Chrome. ```js const regex = /^(?=[\\s\\S]*[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u20E3])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$/u; const value = \"Ā\".repeat(200_000); const start = performance.now(); console.log(regex.test(value), performance.now() - start); ``` |Repetitions | WKWebView | Chrome| |-- | -- | --| |50,000 | 855 ms | 0.6 ms| |100,000 | 3,599 ms | 1.1 ms| |200,000 | 13,983 ms | 2.1 ms| "
+  },
+  {
+   "number": 6718,
+   "title": "Feature request: `.defaults()` to read an object schema's defaults",
+   "url": "https://github.com/colinhacks/zod/issues/6718",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "There's no way to read an object schema's defaults as a typed value. The usual workaround, `schema.parse({})`, throws as soon as any field without a default is required. The other workaround, picking fields by `instanceof ZodDefault`, misses `.prefault()` and anything that _wraps_ a default. ```ts const Settings = z.object({ name: z.string(), theme: z.string().default(\"light\"), size: z.number().prefault(14), }); Settings.parse({}); // ❌ name is required ``` Proposed: `.defaults()` on objects, and `z.defaults()` in mini, returning what each defaulted field fills in for an absent key, typed as j"
+  },
+  {
+   "number": 6720,
+   "title": "Feature request: an array that drops invalid elements instead of failing",
+   "url": "https://github.com/colinhacks/zod/issues/6720",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`z.array(x).catch(...)` is all-or-nothing. For stored data written against an older shape, or edited by hand, one bad entry costs the whole array, and whatever contains it. ```ts const Tags = z.array(z.object({ id: z.number() })); Tags.parse([{ id: 1 }, { legacy: true }, { id: 2 }]); // ❌ the whole array fails ``` The userland workaround is `z.array(x.optional().catch(undefined)).transform(filter)`. It has two problems: - **It breaks for elements that accept `undefined`.** `undefined` is the marker for a dropped entry, so a legitimate `undefined` element gets dropped along with the bad ones. -"
+  },
+  {
+   "number": 6722,
+   "title": "Feature request: a union of objects that rejects another option's keys but still strips unknown ones",
+   "url": "https://github.com/colinhacks/zod/issues/6722",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "`z.xor()` fails when more than one option matches. But with default (strip) objects, an input carrying a key from another option usually still matches just one, because the extra key is simply stripped: ```ts const Contact = z.xor([ z.object({ email: z.string() }), z.object({ phone: z.string(), extension: z.string().optional() }), ]); Contact.parse({ email: \"a@b.c\", extension: \"12\" }); // ✅ { email: \"a@b.c\" }, `extension` silently dropped ``` Making the options strict fixes that, but it also rejects every key that *no* option declares. That rules out composing the union into a larger object (i"
+  },
+  {
+   "number": 6724,
+   "title": "Circular import between `v4/core/core.js` and `v4/core/util.js`",
+   "url": "https://github.com/colinhacks/zod/issues/6724",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "### Describe the bug `zod/v4/core/core.js` and `zod/v4/core/util.js` import each other. Webpack's `circular-dependency-plugin` reports the cycle for any entry that imports `zod` or `zod/mini`. I see it in 4.5.0 through 4.6.7. This is a different cycle from the `classic/schemas` <-> `classic/iso` one in #5275, which #5926 fixed. The `check:circular` script excludes `v4/core`, which is probably why CI didn't catch it. It blocks us from upgrading. Our build platform fails on any cycle in the module graph, so we can't move to 4.6.6+ for the GHSA-mrhx-c7xc-m3w5 fix. ### Reproduction ```sh npm i web"
+  },
+  {
+   "number": 6731,
+   "title": "docs: five examples in api.mdx and codecs.mdx throw or contradict their comments",
+   "url": "https://github.com/colinhacks/zod/issues/6731",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "Five examples in `packages/docs/content/api.mdx` and `packages/docs/content/codecs.mdx` are wrong when run against `zod@4.6.7`. They fail in different ways: a callback context that is not the type the comment names, input that never reaches the refinement it is meant to demonstrate, a sync parse of an async transform, a date literal whose result depends on the machine timezone, and a section that throws on `zod/mini`. They are separate fixes. A patch for all five is at https://gist.github.com/superbot-helper/318386029f96b5af91b5991d957db658 and applies to `main` at 93b7a62 with `git apply`. Ev"
+  }
+ ]
+}

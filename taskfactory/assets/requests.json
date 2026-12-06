@@ -1,0 +1,477 @@
+{
+ "taken_on": "2026-12-03",
+ "requests": [
+  {
+   "number": 2033,
+   "title": "[Feature] Basic `async` support",
+   "url": "https://github.com/pallets/click/issues/2033",
+   "upvotes": 53,
+   "comments": 23,
+   "excerpt": "This is a resumption of #85 which was closed more than _7 years ago_ when `asyncio` was at a _completely_ different stage in the python ecosystem. The goal of this issue is basically to enable users to do the following: ```python3 @click.command() async def cli(): await asyncio.sleep(1) click.echo(\"Hello World\") if __name__ == \"__main__\": cli() ``` Currently a workaround is to wrap every such function with a decorator like the following: ```python3 def make_sync(func): @functools.wraps(func) def wrapper(*args, **kwargs): return asyncio.run(func(*args, **kwargs)) return wrapper @click.command()"
+  },
+  {
+   "number": 561,
+   "title": "[Feature] Add Custom Formatter System",
+   "url": "https://github.com/pallets/click/issues/561",
+   "upvotes": 14,
+   "comments": 3,
+   "excerpt": "Right now there is just one way to format everything and it does not make everybody happy. Also it makes it hard for us to change it without potentially breaking things. So I propose the following: - add a context setting to override a formatter class - that formatter has attributes and methods to customize how things are emitted - we have two classes for this: a default formatter that we keep improving and a legacy formatter that is as it looked like in click 5 which is super stable if you need a stable target Things this would be used for: - usage rendering - wrapping of text - colorization "
+  },
+  {
+   "number": 2303,
+   "title": "Context different in `click.pass_context`  and `shell_complete`",
+   "url": "https://github.com/pallets/click/issues/2303",
+   "upvotes": 14,
+   "comments": 1,
+   "excerpt": "### Discussed in https://github.com/pallets/click/discussions/2302 <div type='discussions-op-text'> <sup>Originally posted by **amal-thundiyil** June 2, 2022</sup> ## Description - The `click.core.Context` is different in `click.pass_context` and `shell_complete`. - Related to [click (issue) #942](https://github.com/pallets/click/issues/942) and [click (discussion) #2170](https://github.com/pallets/click/discussions/2170) ## Steps to reproduce 1. Run `pip install .` in the folder with `yourscript.py` and `setup.py` in a virtual environment. 2. Setup shell completion by [following the docs](htt"
+  },
+  {
+   "number": 373,
+   "title": "Equivalent of argparse's add_argument_group, help sections",
+   "url": "https://github.com/pallets/click/issues/373",
+   "upvotes": 0,
+   "comments": 28,
+   "excerpt": "Is this possible to have some kind of help sections? I have a rather long list of options and arguments, I'd like to classify them somehow in the rendered help. argparse has a add_argument_group which renders [like this](http://subliminal.readthedocs.org/en/latest/api/cli.html#module-subliminal.cli) Is it possible to achieve the same behavior?"
+  },
+  {
+   "number": 473,
+   "title": "The leftover arguments are empty in Click 6.0 Context",
+   "url": "https://github.com/pallets/click/issues/473",
+   "upvotes": 0,
+   "comments": 28,
+   "excerpt": "According to [documentation](http://click.pocoo.org/5/api/#context) args were accessed until Click < 6. > args = None > the leftover arguments. Is this API removed in 6.0?"
+  },
+  {
+   "number": 1428,
+   "title": "allow checking for path non-existance",
+   "url": "https://github.com/pallets/click/issues/1428",
+   "upvotes": 8,
+   "comments": 5,
+   "excerpt": "right now, using click.Path() allows a user to set the following params: `exists=True`: aborts if path does not exists `dir_okay=False`: aborts if path (exists and) is a dir `file_okay=False`: aborts if path (exists and) is a file (notice that for the each case, the opposite value will make the check to be simply skipped) However, I believe that in many times, the programmer will want to write a program that verifies that a given path does not exists, (e.g. for purpose of creating it without overwriting anything) for this case, I believe this set of parameters is better: `exists_okay=False`: a"
+  },
+  {
+   "number": 928,
+   "title": "dynamic choice options",
+   "url": "https://github.com/pallets/click/issues/928",
+   "upvotes": 8,
+   "comments": 2,
+   "excerpt": "We have [dynamic default values](http://click.pocoo.org/dev/options/#dynamic-defaults-for-prompts) via lambda, I'd see myself often hacking around what could be achieved with dynamic types, ideally with the context available to react upon already parsed options/arguments: ``` @click.group() @click.option('--foo') def cmd(foo): pass @cmd.command() @click.option('--bar') @click.option('--tag', type=lambda ctx: click.Choice(dynamic_list_depending_on_foo_and_bar)) ``` With the above I see the issue often knowing how many arguments tag is going to eat from the command line. Maybe better: ``` @click"
+  },
+  {
+   "number": 2834,
+   "title": "Meta Issue for Future Parser Changes",
+   "url": "https://github.com/pallets/click/issues/2834",
+   "upvotes": 0,
+   "comments": 16,
+   "excerpt": "We are not adding anything to #2205. This is for changes after #2205 is merge. We need to have a grasp on the parser as a whole. For each requested new parser change we need: - a minimal example of the desired behavior - can it be done with current parser - If it can be, it is documented Issues already slated for addition in parser rewrite are not included in the list. # In-Progress Rewrite - #2205 # Preparation for Future Additions - #2835 # Issues - [ ] #2771 - have example - yes - can be done now - yes - documented - No - status - tbd - [ ] #2783 - have example - yes - can be done now - no "
+  },
+  {
+   "number": 1997,
+   "title": "Testing output is dependent on terminal width",
+   "url": "https://github.com/pallets/click/issues/1997",
+   "upvotes": 3,
+   "comments": 8,
+   "excerpt": "~After https://github.com/pallets/click/pull/1829~, while using ```py runner = CliRunner() result = runner.invoke(...) ``` `result.output` contains the newline introduced by the wrappings due to auto detected terminal width. This is undesirable in test cases. As the docs says that these tools are made for testing only, IMO it would be better if the terminal width wrapping could be avoided in the output. For now, I'm using `runner.invoke(terminal_width=1000, ...)` in my test cases. Maybe having `terminal_width=0` or a negative number could be treated an infinitely large terminal. Environment: -"
+  },
+  {
+   "number": 944,
+   "title": "[Feature] Color support for Exceptions",
+   "url": "https://github.com/pallets/click/issues/944",
+   "upvotes": 3,
+   "comments": 6,
+   "excerpt": "Right now, the click module gives us the option of using colors only through click.echo and click.secho commands. I was thinking that if we can tweak the classes inside the exceptions.py file and use secho inside them in place of echo, then we can give the users an option of colorizing error/exception messages."
+  },
+  {
+   "number": 742,
+   "title": "Allow for prohibiting the no-blank way of specifying short option with option argument",
+   "url": "https://github.com/pallets/click/issues/742",
+   "upvotes": 1,
+   "comments": 8,
+   "excerpt": "The command line parsing implemented by Click allows for specifying a short option followed directly by its option argument without an intervening blank. Click also supports grouping short options behind a single hyphen. These two features together (although they are backed by the POSIX-1.2008 \"Command Syntax Guidelines\") result in a confusing number of ways to specify short options, that can easily be misunderstood. Request: I'd like to have a way to define a click option such that it requires at least one whitespace between the option name and its option argument. The default should be the c"
+  },
+  {
+   "number": 3154,
+   "title": "Click 9.0",
+   "url": "https://github.com/pallets/click/issues/3154",
+   "upvotes": 0,
+   "comments": 10,
+   "excerpt": "Theme: reduce overhead and actually fix hacks that we had to make to patch bugs Tentative Guidelines: - make sure to add guidance to the upgrade guide - Remove deprecations made in 8.5.0 - https://github.com/pallets/click/pull/3827 - https://github.com/pallets/click/discussions/3147#discussioncomment-14998543"
+  },
+  {
+   "number": 2771,
+   "title": "Allow `nargs=-1` in options with a non-whitespace separator",
+   "url": "https://github.com/pallets/click/issues/2771",
+   "upvotes": 1,
+   "comments": 7,
+   "excerpt": "# What should this feature do? Allow parsing command line *options* with an arbitrary number of values. This would allow to type ```bash cli arg1 arg2 --option 1, 2, 3 ``` instead of the more tedious and less familiar ```bash cli arg1 arg2 --option 1 --option 2 --option 3 ``` This has been suggested in #2537. This request is different in that options with `nargs=-1` would require an additional `separator` parameter, that has to be set to a non-whitespace character. This would mitigate the ambiguity issues of #2537. I have contributed this feature to a downstream CLI library (https://github.com"
+  },
+  {
+   "number": 2881,
+   "title": "Allow epilog without indentation.",
+   "url": "https://github.com/pallets/click/issues/2881",
+   "upvotes": 3,
+   "comments": 3,
+   "excerpt": "When adding an epilog to a group, the text appears to be indented under the commands list. ```python @click.group( context_settings={\"max_content_width\": 100, \"show_default\": True}, epilog=\"\"\"\\b Example Usage: # Run this stuff first $ some-command # Then run this command my-click-script go \"\"\", ) def regression() -> None: \"\"\"This is a tool with lots of commands.\"\"\" pass ``` ```txt $ regression --help Usage: regression [OPTIONS] COMMAND [ARGS]... This is a tool with lots of commands. Options: --help Show this message and exit. Commands: bundle Wrap it all up. guard Run lots of verifications. re"
+  },
+  {
+   "number": 3010,
+   "title": "Impossible to get single newlines in help text",
+   "url": "https://github.com/pallets/click/issues/3010",
+   "upvotes": 0,
+   "comments": 9,
+   "excerpt": "The expected format is: ``` --annotations [disabled|comment] Specify the type of annotations to include in the XML output. 'Disabled' - no annotations. 'Comment' - annotations as comments. ``` The actual format is either: ``` --annotations [disabled|comment] Specify the type of annotations to include in the XML output. 'Disabled' - no annotations. 'Comment' - annotations as comments. ``` or: ``` --annotations [disabled|comment] Specify the type of annotations to include in the XML output. 'Disabled' - no annotations. 'Comment' - annotations as comments. ``` However the text either has _no_ new"
+  },
+  {
+   "number": 3156,
+   "title": "Remove deprecated code for 9.0",
+   "url": "https://github.com/pallets/click/issues/3156",
+   "upvotes": 0,
+   "comments": 7,
+   "excerpt": "<!-- Replace this comment with a description of what the feature should do. Include details such as links to relevant specs or previous discussions. --> <!-- Replace this comment with an example of the problem which this feature would resolve. Is this problem solvable without changes to Click, such as by subclassing or using an extension? -->"
+  },
+  {
+   "number": 531,
+   "title": "customizable augment_usage_errors",
+   "url": "https://github.com/pallets/click/issues/531",
+   "upvotes": 3,
+   "comments": 0,
+   "excerpt": "I was looking for a global and clean way to process exception raised inside the command callback. Something like [flask.errorhandler](http://flask.pocoo.org/docs/0.10/api/#flask.Flask.errorhandler). I read a lot of click code and actually it is not easy to customize because it is all built to be use with decorator. Finally I found `augment_usage_errors`, a contextmanager used to wrap the command callback. I think that will be nice to have a way to customize the exception handling and maybe `augment_usage_errors` is the starting point to do that. I'm not so confident with the click code thus I'"
+  },
+  {
+   "number": 680,
+   "title": "Subcommand path from a top/root context",
+   "url": "https://github.com/pallets/click/issues/680",
+   "upvotes": 2,
+   "comments": 2,
+   "excerpt": "I have a blocked issue https://github.com/platformio/platformio/issues/349 that depends on `ctx.args` option that was broken/removed? in Click 6 ( https://github.com/pallets/click/issues/473 ). @mitsuhiko proposed to use Click 5 and what I've been doing last year. I don't see any progress on #473 and thought that maybe is something wrong with implementation? Really, I need `ctx.args` leftover arguments on TOP level to determine different options from subcomamnds. For example, if deep subcommand supports `--json` option and developer uses it, I should be \"silent\" and don't print any info to std"
+  },
+  {
+   "number": 2205,
+   "title": "rewrite the parser",
+   "url": "https://github.com/pallets/click/issues/2205",
+   "upvotes": 0,
+   "comments": 6,
+   "excerpt": "Click currently uses a modified copy of optparse to parse command line arguments. In order to use it, Click creates an entire optparse class structure mirroring the structure that users write, which seems like unnecessary overhead. Click also goes beyond what optparse was intended for, which means there's a lot of working around how optparse works. There are old issues about the processing being an issue, and newer features are also affected because it's hard to manage whether the parser or the processing will get values or raise errors. Most of the code in our parser copy isn't even the actua"
+  },
+  {
+   "number": 2676,
+   "title": "Support for Automatically Parsing Negative Number Arguments",
+   "url": "https://github.com/pallets/click/issues/2676",
+   "upvotes": 1,
+   "comments": 4,
+   "excerpt": "I would like to re-open the discussion from issue #555 and #1624. My program makes heavy use of numeric arguments, including negative numbers, special float values (NaN, Infinity..), negative hex numbers, etc. At the moment I'm using the following monkey patch as a work-around: ```python from click.parser import OptionParser, ParsingState def _is_number(arg: str) -> bool: try: _ = int(arg, 0) except ValueError: try: _ = float(arg) except ValueError: return False return True # Allow negative numbers as arguments # # Based on click/parser.py v8.1.7 # def _process_args_for_options(self, state: Pa"
+  },
+  {
+   "number": 1370,
+   "title": "click.confirm fails when piping input",
+   "url": "https://github.com/pallets/click/issues/1370",
+   "upvotes": 0,
+   "comments": 5,
+   "excerpt": "I string a lot of my programs together through piping, but some of them work best with confirmation prompting. However, if I pipe program A's output into program B and B asks for confirmation, click.confirm will not be able to get keyboard input since stdin is the pipe, not the terminal. It seems that a work around would be to use click.getchar, which uses the terminal no matter what, but this would mean a few lines of code + an if statement to get the the same functionality. Would it be possible to get click.confirm to always get input from the terminal? Or at least include an option for that"
+  },
+  {
+   "number": 2778,
+   "title": "Indicate multiple use options in help",
+   "url": "https://github.com/pallets/click/issues/2778",
+   "upvotes": 2,
+   "comments": 1,
+   "excerpt": "I think it would be nice to append a `...` to the metavar when `multiple` is true. Using curl as an example, `-H TEXT` would become `-H TEXT...`."
+  },
+  {
+   "number": 730,
+   "title": "[Feature] Allow client to specify declaration order for parameter-handling precedence",
+   "url": "https://github.com/pallets/click/issues/730",
+   "upvotes": 1,
+   "comments": 2,
+   "excerpt": "Since Click changed its parameter-handling precedence to invocation order rather than declaration order, I've had to apply hideous hacks to force declaration-order precedence. To be clear, I have absolutely no use for invocation-order precedence, and I need completely fine-grained control over parameter precedence (I have a couple dozen options to one of my CLI commands, with tricky dependencies). I'll have to fork Click to work around this if there's no supported way to force declaration-order precedence."
+  },
+  {
+   "number": 2679,
+   "title": "Allow Hiding of Range Values for IntRange Option in --help",
+   "url": "https://github.com/pallets/click/issues/2679",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "Related to #1525 Would it be possible to add a parameter or option that would disable the range output in the help message when using type `click.IntRange`. It looks like it was introduced as a fix and is always present, but in the expected behavior it seemed to indicate some desire to be able to toggle that on or off as needed. Maybe I'm misreading that though. For example, I'm using count to set a log level / increase verbosity and I want to have a min/max range that I can specify, but I don't need it display the range. I'm OK with it silently defaulting to whatever the min / max are for the"
+  },
+  {
+   "number": 2740,
+   "title": "Display exception notes when raising `ClickException`",
+   "url": "https://github.com/pallets/click/issues/2740",
+   "upvotes": 1,
+   "comments": 2,
+   "excerpt": "Since 3.11 Python supports [adding notes on exceptions](https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes). Basically this is completion of the exception message, and it can be useful to add context. Notes are currently not displayed when `ClickException` are raised: ```python import click @click.command() def foobar(): exc = click.ClickException(\"foo\") exc.add_note(\"bar\") raise exc if __name__ == '__main__': foobar() ``` ```shell $ python foobar.py Error: foo ``` I suggest to display the notes in addition to the main message. What do you think?"
+  },
+  {
+   "number": 2917,
+   "title": "Add e2e completion testing",
+   "url": "https://github.com/pallets/click/issues/2917",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "Currently it's a bit hard to know whether our completions actually work end-to-end. Whether when it's all installed, that we actually get the completions we're expecting in our API. It would be nice if we added some way that we could test this. This would've been helpful in #2846. We might be able to use [scrut](https://github.com/facebookincubator/scrut?rgh-link-date=2025-05-14T21%3A48%3A40Z) to create a test for it. My team created this tool for our work and it basically allows you to easily create E2E tests. If you can make autocompletions show by running a command on the commandline, you c"
+  },
+  {
+   "number": 3652,
+   "title": "Automatically append ellipsis (`...`) to metavars when `multiple=True` in options",
+   "url": "https://github.com/pallets/click/issues/3652",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "When building a command-line interface with `click.option(..., multiple=True)`, the auto-generated usage string does not visually signal to the user that the option can be repeated. For instance, an option --foo=FOO looks identical whether it accepts single or multiple arguments. This is different from the common convention for multi-value items in shell interfaces often suggests adding an ellipsis like `--foo=FOO...` Expected behavior if option \"foo\" has `multiple=True`: ``` Usage: script.py [OPTIONS] Options: --foo TEXT... A list of foo strings. --help Show this message and exit. ```"
+  },
+  {
+   "number": 1269,
+   "title": "Chained command with argument and option results in \"No such command\"",
+   "url": "https://github.com/pallets/click/issues/1269",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "Chained command with argument *and* option results in \"No such command\"; according to [the documentation](https://click.palletsprojects.com/en/7.x/commands/#multi-command-chaining), > Other than that [`nargs=-1` being allowed only on the last chained command] there are no restrictions on how they [chained commands] work. They can accept options and arguments as normal. Reproduced on Ubuntu 18.04 with Python 3.5, 3.6 and 3.7, for all tagged Click versions between 3.0 and 7.0 (`chain=` does not seem to be supported for the ones before that). Minimal repro (removing the argument allows the option"
+  },
+  {
+   "number": 1279,
+   "title": "provide access to a normalized list of args that will result in the same params",
+   "url": "https://github.com/pallets/click/issues/1279",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "In pip-tools I want to be able to store the args that pip-compile was called with in its output. However I want to normalize the output so that syntactic arg changes are ignored. Effectively, I want to be able to serialize a Context object into a list of args, such that all equivalent Context objects generate the same list of arg strings. https://github.com/jazzband/pip-tools/issues/788"
+  },
+  {
+   "number": 2184,
+   "title": "Click option completion callback doesn't have access to context.params for parsed values of already typed arguments.",
+   "url": "https://github.com/pallets/click/issues/2184",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "Click option completion callback doesn't have access to context.params for parsed values of already typed arguments during shell completion: ```python import click def test_completer(ctx, param, incomplete): import sys print(f\"1: {param= }\", file=sys.stderr) print(f\"2: {incomplete= }\", file=sys.stderr) print(f\"3: {ctx.params = }\", file=sys.stderr) return [] @click.command() @click.argument('type', shell_complete=test_completer) @click.option('--test', shell_complete=test_completer) def app(type, count): pass ``` Output: ``` app foo --test [TAB] [TAB] 1: param= <Option test> 2: incomplete= '' 3"
+  },
+  {
+   "number": 3022,
+   "title": "Support `FORCE_COLOR` and `NO_COLOR` environment variables",
+   "url": "https://github.com/pallets/click/issues/3022",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "It would be great if the `FORCE_COLOR` and `NO_COLOR` environment variables could be used during calls to `click.echo`/`click.secho` to determine the default preference for colouring of stdout/stderr when an explicit preference for outputting colour is not set. It appears that currently, click simply inspects whether the output stream considers itself to be a physical TTY. This is problematic on build systems such as GitLab or Jenkins or GitHub Actions, as logs that could be output in colour will not be since the output stream is still technically a file. Supporting this would allow simpler ca"
+  },
+  {
+   "number": 3089,
+   "title": "Help (--help) page customization high level design",
+   "url": "https://github.com/pallets/click/issues/3089",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "# Intro This is a possible high level design for help page(passing in --help) customization. I hope to come to an ideal design that supports the standard and advanced user. I will put together my thoughts then try to work with the community to improve it. # Design Help pages are basically an infinite space for customization with a large number of edge cases. The edge cases stem from the historical development of terminals and the very many shells and terminal emulators, each running on one or more operating systems. Because of this, I think Click should have 2 ways to generate help: 1. Help pa"
+  },
+  {
+   "number": 2361,
+   "title": "[Feature] for embedding Click with custom stdout/stderr instances",
+   "url": "https://github.com/pallets/click/issues/2361",
+   "upvotes": 1,
+   "comments": 0,
+   "excerpt": "Along with #2360, I also encountered another issue that there is no public API to override the stdout/stderr instances used by Click *contextually and globally*. The only way found is that manually replacing [`click.utils._default_text_stdout` and `click.utils._default_text_stderr` private functions](https://github.com/pallets/click/blob/fb4327216543d751e2654a0d3bf6ce3d31c435cc/src/click/utils.py#L8-L9) internally used by `click.echo()` and other console output handlers in Click. Could we have a public API to achieve this? ```python import sys from contextvars import ContextVar, copy_context f"
+  },
+  {
+   "number": 2835,
+   "title": "Document existing parser fully",
+   "url": "https://github.com/pallets/click/issues/2835",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "The existing Click API is very large and a lot of edge cases are undocumented. Additionally there are lots of combinations between parameters and options. I am not sure what is the best way to document all the combinations. There are enough combinations that it is hard to remember them all. Maybe a table with with tests that correlate to the table entry?"
+  },
+  {
+   "number": 2853,
+   "title": "The call stack is displayed when an exception is returned when an invalid parameter is displayed during command line association.",
+   "url": "https://github.com/pallets/click/issues/2853",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "```python def resolve_command( self, ctx: Context, args: list[str] ) -> tuple[str | None, Command | None, list[str]]: cmd_name = make_str(args[0]) original_cmd_name = cmd_name # Get the command cmd = self.get_command(ctx, cmd_name) ``` when `get_command` return `ctx.fail`，the call stack is displayed ```pytb Traceback (most recent call last): File \"/usr/local/bin/config\", line 8, in <module> sys.exit(config()) File \"/usr/local/lib/python3.9/site-packages/click/core.py\", line 829, in __call__ return self.main(*args, **kwargs) File \"/usr/local/lib/python3.9/site-packages/click/core.py\", line 777,"
+  },
+  {
+   "number": 3097,
+   "title": "WIP: Help page customization low level api",
+   "url": "https://github.com/pallets/click/issues/3097",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "# Work in Progress ... # General - help kwarg stays as is. - for Commands and Groups, there are new kwargs - custom_help : None | Subclass of CustomHelp = a custom help class - custom_help_settings : None | Subclass of CustomHelpLoad = for lightly customized custom help classes - custom_help_settings_call: None | function = for heavily customized help classes - There are two general types of help page, Group help page and Command help page. - Help pages may be invoked directly, or shown following an error. - ??? custom_help_cascade : bool = True whether or not a custom help formatter cascades "
+  },
+  {
+   "number": 304,
+   "title": "Should prompts work when the input file is stdin?",
+   "url": "https://github.com/pallets/click/issues/304",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I'm trying to use the confirmation_option decorator. When I add an argument of type click.File('r') and give it '-' on the command line - the confirmation prompt is reading stdin instead of /dev/tty I expect the confirmation prompt to be read from /dev/tty when the input file is stdin. Is there a way to do this? Apologies if I missed it in the documentation. I understand there's getchar to read characters from the terminal."
+  },
+  {
+   "number": 590,
+   "title": "Click Processing Pipeline Rewrite",
+   "url": "https://github.com/pallets/click/issues/590",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "Click evolved unfortunately really badly the last two releases because the internal logic just grew too complex and it's totally not sound. This needs to be cleaned up but I'm not yet sure how. Click needs to somehow become a pipeline that is clearly separated to be able to work better. Starting with parsing, handling of value callbacks and then invoking the callbacks. Maybe we need to split this pipeline into more steps where we can have args that are not yet processed by callbacks somehow? Some effects of the current broken handling: - https://github.com/pallets/flask/issues/1124 (auto help "
+  },
+  {
+   "number": 1322,
+   "title": "Subcommands prefixed with a forward slash are seemingly ignored",
+   "url": "https://github.com/pallets/click/issues/1322",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I don't actually have any clue what's going on here, but I've tracked the misbehavior down to a specific commit, with a failing test fails on this commit, but succeeds on the previous commit. Let's start with the test case: ```python def test_bad_command(runner): @click.group() def cli(): pass @cli.command() def wups(): pass result = runner.invoke(cli, ['other']) assert 'No such command' in result.output result = runner.invoke(cli, ['/other']) assert 'No such command' in result.output ``` This probably explains the issue better. In normal situations, we'd expect some call to `cli other` to com"
+  },
+  {
+   "number": 1378,
+   "title": "Feature to only update atomic file when changed",
+   "url": "https://github.com/pallets/click/issues/1378",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I have various programs that are generating source files for use in a C project build. Often these files get generated the same each time but since they are written regardless they trigger cascading rebuilds of that file and those that depend on it. https://github.com/pallets/click/blob/38a2712d596a5df9288c1817748b71197d8c7c57/click/_compat.py#L536-L546 I didn't implement it yet but it seems like it wouldn't be particularly difficult to add a changed check right after `self._f.close()`. Perhaps right before to avoid reopening the new content? I would _not_ expect this changed check to be atomi"
+  },
+  {
+   "number": 1574,
+   "title": "Context.params isn't setup in the MultiCommand.list_commands method",
+   "url": "https://github.com/pallets/click/issues/1574",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "### Expected Behavior I can refer parsed options in MultiCommand.list_commands method. ### Actual Behavior I can't. Options aren't initialized in the list_commands. I'm creating a CLI tool that dynamically loads subcommands from a file. And the location of the file is specified by an option of the CLI tool. I can refer the parsed option in MultiCommand.get_command but I can't refer it in MultiCommand.list_commands method. I think the list_command method is called before finishing the parse_args method so we can't use parsed options in the list_commands. https://github.com/pallets/click/blob/fe"
+  },
+  {
+   "number": 2360,
+   "title": "[Feature] embedding Click inside asyncio-based apps",
+   "url": "https://github.com/pallets/click/issues/2360",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "#2033 and #85 addresses how to run \"self-contained\" async functions inside Click commands and it is easily achievable by using `asyncio.run()`. Here \"self-contained\" means that each function runs to the completion of the entire event loop's lifecycle (i.e., when Click serves a CLI app). Though, I feel there is lack of support from Click when I try to *embed* Click inside an asyncio event loop that is already established and invoke coroutines inside the synchronous command functions (e.g., in a telnet server handler of `prompt_toolkit`), because `asyncio.run()` and `loop.run_until_complete()` c"
+  },
+  {
+   "number": 2429,
+   "title": "for argument type File, `lazy` does not work on Windows",
+   "url": "https://github.com/pallets/click/issues/2429",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "` @click.argument( \"csv_file\", default=\"goodreads_library_export.csv\", type=click.File( \"r\", lazy=True, ), nargs=1, ) ` That work as expected in Linux - if I do not open the file it works even if there is no such file. But in Windows it fails https://github.com/andgineer/goodreads-export/actions/runs/3867907090/jobs/6593008354 `Usage: main [OPTIONS] [CSV_FILE] Try 'main --help' for help. Error: Invalid value for '[CSV_FILE]': 'goodreads_library_export.csv': No such file or directory` Environment: - Python version: 3.9 - Click version: 8.1.3"
+  },
+  {
+   "number": 2753,
+   "title": "get_parameter_source does not work with invoke or forward",
+   "url": "https://github.com/pallets/click/issues/2753",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "When invoking one Click command from another using either `invoke` or `forward`, `get_parameter_source` does not appear to work as it does if the command were called directly. Sample code: ``` import click cli = click.Group() @cli.command() @click.option('--count', default=1) @click.pass_context def test(ctx, count): click.echo(f'Count: {count}') click.echo(f'ctx.get_parameter_source: {ctx.get_parameter_source(\"count\")}') click.echo(f'ctx.parent.get_parameter_source: {ctx.parent.get_parameter_source(\"count\") if ctx.parent else None}') @cli.command() @click.option('--count', default=1) @click.p"
+  },
+  {
+   "number": 2768,
+   "title": "Unexposed option name is `None` when the parameter name is not a python identifier",
+   "url": "https://github.com/pallets/click/issues/2768",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I would like to have dots in option names. As click requires option names to be valid python identifiers, I would like to use unexposed options to make dots in option names possible, and a custom callback to store the option name somewhere: ```python import click def option_callback(ctx, param, value): ctx.ensure_object(dict) ctx.obj.setdefault(\"params\", {})[param.name] = value return value @click.command() @click.option(\"--foo.foo\", expose_value=False, callback=option_callback) @click.option(\"--bar-bar\", expose_value=False, callback=option_callback) @click.pass_obj def cli(obj): click.echo(ob"
+  },
+  {
+   "number": 2786,
+   "title": "Multi-value options override the value returned from `callback` when not all specified",
+   "url": "https://github.com/pallets/click/issues/2786",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I discovered this when I wanted to add a `flag_value`-style option to shortcut a custom `str` parameter option. I want to have 2 options: 1. one that accepts a parameter of any `str` value like the name of a file or something 2. another that is a flag that fetches the value from a remote server instead of me specifying it Since these both represent the same thing, my initial thought was just to pass them under the same parameter name to the function, which seems to almost work. the problem seems to be that if the \"custom\" value is not specified while the \"flag\" option is set, then click will u"
+  },
+  {
+   "number": 2824,
+   "title": "Opinion: Arguments should not be required for Variadics",
+   "url": "https://github.com/pallets/click/issues/2824",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "Docs: - Arguments: If you come from argparse, you might be missing support for setting nargs to + to indicate that at least one argument is required. This is supported by setting required=True. However, this should not be used if you can avoid it as we believe scripts should gracefully degrade into becoming noops if a variadic argument is empty. The reason for this is that very often, scripts are invoked with wildcard inputs from the command line and they should not error out if the wildcard is empty. Reasoning: Beyond the reasoning stated, I don't know of any. Feature unlocked: N/A"
+  },
+  {
+   "number": 2847,
+   "title": "Long option completion with = broken",
+   "url": "https://github.com/pallets/click/issues/2847",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "When using Click shell completion in bash and zsh, long option completion is not working properly when = is used to separate the option from the value (e.g., `command --long-option=value` vs. `command --long-option value`). In zsh, the option being completed is replaced with the incomplete value or matched value, essentially \"gobbling\" up the option. In bash, the option isn't completed at all. I did not test fish. ## Steps to reproduce the issue 1. Create the following script and place it in the bin directory of an activated virtual environment with *click* installed: ```python # gobble #!/usr"
+  },
+  {
+   "number": 2882,
+   "title": "Add help string formatters that don't use escaped characters.",
+   "url": "https://github.com/pallets/click/issues/2882",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I'd love to use the `\\f` and `\\b` in my docstrings to have a single source of help text. However, [Ruff D301](https://docs.astral.sh/ruff/rules/escape-sequence-in-docstring/) enforces [PEP 257](https://peps.python.org/pep-0257/#what-is-a-docstring) which requires docstrings to be raw (`r\"\"\"…\"\"\"`) if they have any backslashes in them. Doing _that_ breaks the VS Code syntax highlighting to no longer treat the string as a docstring. So, I've had to move documentation out of the docstring for the function and into the `help` argument, repeating the docstring first line, all because I want to use `"
+  },
+  {
+   "number": 3094,
+   "title": "Document help page generation for maintainers",
+   "url": "https://github.com/pallets/click/issues/3094",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "After reading the code, it is not clear to me how exactly help pages are generated. Before any changes can be considered, we should have a shared understanding of the exact path for generating help pages. At some point, I will play around in a debugger and work this out. If anyone knows, feel free to chime in."
+  },
+  {
+   "number": 3840,
+   "title": "`click.edit` on Windows throws WinError 14001 or 87",
+   "url": "https://github.com/pallets/click/issues/3840",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I found this bug while testing my own Click application. In about half the times `click.edit()` is attempted on Windows, `notepad.exe` will fail to launch with one of these two error messages (output under spoilers): <details> <summary>OSError: [WinError 87] The parameter is incorrect</summary> ``` PS C:\\Users\\Emory> python .\\click-notepad-me.py Traceback (most recent call last): File \"C:\\Users\\Emory\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\click\\_termui_impl.py\", line 729, in edit_files c = subprocess.Popen( args=shlex.split(editor) + list(filenames), env=environ, ) File \"C:\\"
+  },
+  {
+   "number": 2402,
+   "title": "resolve_command fails if cmd is None",
+   "url": "https://github.com/pallets/click/issues/2402",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "On the documentation, an example is given for how to implement [AliasedGroups](https://click.palletsprojects.com/en/8.1.x/advanced/#command-aliases) We have a command, which is intended to be run like this ```console axii workspace add ``` tab completion should then suggest the package names, which works. However, if there is a typo in the command, the command errors out with an ugly stack-trace if implemented according to the documentation. ```console axii workspaceTYPO add ``` ```console ~/git/axii$ axii workspaceTYPO add Traceback (most recent call last): File \"/home/tobiasjacob/git/axii/ax"
+  },
+  {
+   "number": 2614,
+   "title": "Click evaluates default callbacks during tab-completion",
+   "url": "https://github.com/pallets/click/issues/2614",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "In our app we pass certain defaults via callbacks because they are expensive to calculate. Specifically we want a snappy tab completion. However, it seems that since Click 8.0 the defaults are evaluated even during the tab-autocompletion. I am not sure if this is an expected behaviour or a bug? It seems that before v8 the behaviour was different. You can see that in the API docs, in an (apparently outdated) comment about `resilient_parsing` context parameter. https://click.palletsprojects.com/en/8.1.x/api/#click.Context > resilient_parsing ([bool](https://docs.python.org/3/library/functions.ht"
+  },
+  {
+   "number": 2645,
+   "title": "Eager open/close of a LazyFile for error handling can make fifo reading fail",
+   "url": "https://github.com/pallets/click/issues/2645",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "### Overview When a `click.File('rb', lazy=True)` is used on Linux named pipes (fifos), the results are not guaranteed to be a simple \"lazy read\". LazyFile opens and closes the file eagerly to check for errors (I presume permissions and existence, primarily). If too long passes between the open/close and the subsequent open for reading, the fifo contents may be emptied. If the period between the two open calls is short, _something I don't quite understand happens_ and the read will succeed. ### Reproducer Here's a reproducer which waits 1 second before reading: ```python import time import cli"
+  },
+  {
+   "number": 2683,
+   "title": "feature: allow substituting command_path in command help and epilog text ",
+   "url": "https://github.com/pallets/click/issues/2683",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "Given: ``` @click.command(help=\"Example: %(prog)s --do-this\") def cli(): pass ``` Will result in: ``` $ ./command --help Example: ./command --do-this $ python -m command --help Example: python -m command --do-this ``` The problem is that it is not possible to template the command from within the help text itself. There is `%(prog)s` for version string, but not for help or epilog. It would be nice to have them there, also `%(version)s`. Thank you, click is great."
+  },
+  {
+   "number": 2992,
+   "title": "Add output of get_usage() to get_info_dict()",
+   "url": "https://github.com/pallets/click/issues/2992",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "## Context I am generating some of my user-facing documentation using `get_info_dict()`, and was looking for a way to automate the usage as well without having to hardcode it in the docstrings. ## Potential solution Using the calls of `get_info_dict()` to add a `usage` key with the value being the output of `get_usage()`. Other relevant issues: #2762 ## Workaround For now I'm using `get_info_dict()`, then looping through the context to get groups and commands, and using `get_usage()` on each, then adding it to that dictionary. The code looks something like this (with the for loop matching the "
+  },
+  {
+   "number": 3016,
+   "title": "Improve text wrapping",
+   "url": "https://github.com/pallets/click/issues/3016",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "[Currently click has 2 modes to display a help text](https://click.palletsprojects.com/en/stable/documentation/#escaping-click-s-wrapping): 1. Word-wrap the entire blob, and remove all other whitespaces 2. Preserve newlines, but disable word-wrapping 1) with a console width of 60, visualized with the `*`: ``` ************************************************************ Usage: click_wrapping.py [OPTIONS] Options: --test [value1|value2] Example text to show word wrapping. 'Value1' - short comment. 'Value2' - A longer comment that should wrap to the next line. --help Show this message and exit. *"
+  },
+  {
+   "number": 3914,
+   "title": "`show_envvar=True` Drops Environment Variable from Error Messages When Using `auto_envvar_prefix`",
+   "url": "https://github.com/pallets/click/issues/3914",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "<!-- This issue tracker is a tool to address bugs in Click itself. Please use the Pallets Discord (https://discord.gg/pallets) for questions about your own code. Replace this comment with a clear outline of what the bug is. --> ### Bug Description When an option is configured with `show_envvar=True` and the command or context defines an `auto_envvar_prefix`, the help output correctly lists the derived environment variable (e.g. `[env var: MYAPP_PORT]`). However, if that option is omitted or has an invalid value at runtime, the error hint produced by `Option.get_error_hint()` omits the environm"
+  },
+  {
+   "number": 3915,
+   "title": "PowerShell completion mangles Windows paths: arguments are split with POSIX rules",
+   "url": "https://github.com/pallets/click/issues/3915",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "### Bug description `PowerShellComplete.get_completion_args()` splits the `COMP_WORDS` environment variable with `split_arg_string()`, which is implemented on top of `shlex` with `posix=True`. In PowerShell a backslash is an ordinary character (it is the path separator on Windows), while in POSIX shells it escapes the next character, so every backslash in an unquoted Windows path is dropped before the completion code ever sees the argument. Completion for a path argument therefore receives a different string than the user typed and cannot match anything. The generated script has a second probl"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "step": "audit",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "b8b6904384baa2a7195204730819e75a056fe3da61910fe7378cf63b2610209e",
+ "seconds": 66.4,
+ "usage": {
+  "input_tokens": 14983,
+  "output_tokens": 8209
+ },
+ "reply": "```json\n{\n  \"gaps\": [\n    \"test_completion_swallows_callable_errors[Boom] expects the completion run (resilient parsing) to exit 0 and fall back to the static choices when the callable raises Boom for `--tag` given with no value. This only works if `process_value` does not call the callable when the parameter has no value at all (command line value absent, no env, no default_map, no default, no prompt). Otherwise Boom would propagate out of `make_context`, because the requirement says other exceptions propagate unchanged. The requirement never says whether the callable runs for a parameter whose value is missing/UNSET. It also never says whether a failed or skipped resolution during parsing is retried later by `shell_complete`.\",\n    \"test_prompt_revalidates_against_resolved_type asserts the prompt text is exactly 'Tag: ' even though the resolved type is Choice(['x1','x2']). Click's prompt appends the choices, giving 'Tag (x1, x2): ', when it is handed a Choice type. The requirement says the prompt text is 'shown as before' but does not say that the choice suffix and any default or metavar display must come from the static type. Only the validation of re-prompted input uses the resolved type.\"\n  ],\n  \"requirement_changes\": \"In `Parameter.process_value`, `resolve_type` is called only when a value was actually obtained (command line, environment variable, `default_map`, default or prompt). If the parameter has no value (missing/UNSET and no default), the callable is not invoked and no conversion with a resolved type happens. This holds under `resilient_parsing` and during shell completion, so an exception such as a custom one raised by the callable does not escape from parsing in that case. In `Option.prompt_for_value`, the prompt text, including any choices suffix, the default display and the metavar, is built from the static `type` exactly as before. Only the validation or conversion of the entered text uses the resolved type.\"\n}\n```"
+}

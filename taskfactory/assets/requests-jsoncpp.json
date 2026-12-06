@@ -1,0 +1,357 @@
+{
+ "taken_on": "2026-12-04",
+ "requests": [
+  {
+   "number": 572,
+   "title": "JSON Schema Support",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/572",
+   "upvotes": 21,
+   "comments": 1,
+   "excerpt": "Are there any future plans to include JSON schema validation as part of JSONCPP? I'm aware it can be done using a project called valijson which is compatible with JSONCPP. It would be preferable to have this functionality as part of JSONCPP as valijson shows little regard for version control or backwards compatibility which is a concern when include in an important project (all work is done in master branch, no version tags or branches too lock to, at some point decision was made to drop pre C++11 standards support but instead of creating a BC tag just committed it right over the top). At the "
+  },
+  {
+   "number": 1202,
+   "title": "Keep order of fields as they are added, not sorting alphabetically",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1202",
+   "upvotes": 7,
+   "comments": 21,
+   "excerpt": "To use json files in a context where human readability makes sense, order of the fields insertion can make sense. As jsoncpp is sorting them alphabetically, it becomes hard to read the file and find related fields in ddifferent ends of the object. For example Json::Value root; root[\"name\"] = \"Test;\" root[\"host\"] = \"127.0.0.1\"; root[\"port\"] = 80; would be nice to have printed as { \"name\" : \"Test, \"host\" : \"127.0.0.1\", \"port\" : 80 } and not as { \"host\" : \"127.0.0.1\", \"name\" : \"Test, \"port\" : 80 } I actually succeeded to have this feature by replacing a container used by Json::Value with a custom"
+  },
+  {
+   "number": 1137,
+   "title": "Make Json::Value(std::string) etc... explicit",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1137",
+   "upvotes": 3,
+   "comments": 8,
+   "excerpt": "**Describe the bug** As it stands, we cannot write code like: ```c++ error_code write(std::ostream& in, const string_view s) noexcept; // 1 error_code write(std::ostream& in, const Json::Value& o) noexcept; ``` Because the call to '1' this is ambiguous: ```c++ write(in, \"foo\"s); ``` The problem is that C++ detects that it can automagically convert `\"foo\"s` to either a `string_view` OR a `Json::Value`. It's an annoying reality that `explicit` isn't the default for constructors. It should be. Be that as it may, `Jsoncpp` would play nicer if it did use `explicit`. **To Reproduce** Steps to reprod"
+  },
+  {
+   "number": 1352,
+   "title": "Add support for std::string_view to Json::Value::operator[]",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1352",
+   "upvotes": 3,
+   "comments": 4,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** We use `std::string_view` for names of object entries. However, when accessing values with `Json::Value::operator[]`, we always have to convert the name a `std::string` first. This incurs an unnecessary allocation and adds boilerplate code. **Describe the solution you'd like** I would like `Json::Value::operator[]` to support `std::string_view`. **Describe alternatives you've considered** As mentioned an alternative is to convert the name to `std::string` first, but this is less readable and slower. Converting to `const char*` "
+  },
+  {
+   "number": 439,
+   "title": "Parsing breaks because it is locale sensitive",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/439",
+   "upvotes": 0,
+   "comments": 7,
+   "excerpt": "I'm seeing this with version 1.6.5 on Ubuntu 16.04 (xenial). Below is a trivial test program . (It requires the German locale to be installed.) With the line that sets the locale commented out (assuming your are in a locale that uses '.' as the decimal point), everything works fine. With the locale setting enabled, the call fails and the error message is '3.14' is not a number. There is a related discussion in bug #283, but the issue below is different, I believe. ``` #include <jsoncpp/json/reader.h> #include <iostream> #include <locale> int main(int, char **) { using namespace std; locale::gl"
+  },
+  {
+   "number": 618,
+   "title": "Accessing file location from Json::Value",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/618",
+   "upvotes": 0,
+   "comments": 7,
+   "excerpt": "For projects using jsoncpp to parse JSON configuration files, it would be useful to be able to obtain the actual file location (i.e. line, column) of a given JSON value. This way, it would be possible to print the line and column when reporting config validation errors, which would make such error messages more user/developer friendly. If adding this functionality to the jsoncpp API is not desirable, is there an API to extend the parser to add such a feature?"
+  },
+  {
+   "number": 1159,
+   "title": "Make Value( bool value ) etc explicit",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1159",
+   "upvotes": 1,
+   "comments": 3,
+   "excerpt": "when passing a Json::Value pointer to a const Json::Value &; compiler will automatically transform the pointer to bool then to a json::value; ```cpp void LogJson(const Json::Value& value) { LOG(ERROR) << value.toStyledString(); } int main() { Json::Value json = Json::Value(Json::objectValue) const Json::Value *json_p = &json; LogJson(json); LogJson(json_p); } ``` the first LogJson will log a \"{}\" the second LogJson will log a \"true\", caused by implict conversation Expecte the second LogJson will compile fail."
+  },
+  {
+   "number": 1422,
+   "title": "Change signature of newCharReader to return uniqu_ptr",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1422",
+   "upvotes": 0,
+   "comments": 5,
+   "excerpt": "Description The current implementation of Json::CharReaderBuilder.newCharReader(), allocates memory, while there is no one to release it, this issue causes a leak because when we upgraded to the new version, we didn't understand we should wrap the pointer with std::unique_ptr Solution Make the function return std::unique_ptr Context I opened that PR: https://github.com/open-source-parsers/jsoncpp/pull/1420, and that closed because it is a breaking change. While I see the point of that, I actually think that if it will break someone's code, there is a good chance that it will save him from a me"
+  },
+  {
+   "number": 372,
+   "title": "Add support for a buffer stream with parseFromString and parseFromChar methods",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/372",
+   "upvotes": 1,
+   "comments": 2,
+   "excerpt": "Hi, I am using boost::interprocess::bufferstream to avoid extra memory copy when you use stringstream in order to parse a char\\* or string. But it has a dependency on Boost and most of people wouldn't want it. I think general or simplified bufferstream could be easily implemented and embedded into jsoncpp and then you could provide parseFromString or parseFromChar with no memory copy. What do you think? Regards, Ian"
+  },
+  {
+   "number": 1136,
+   "title": "Different test result with meson and cmake/ninja build?",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1136",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "**After cmake build, the default tests are OK** ```shell ninja .... Testing BuilderTest/settings: OK Testing IteratorTest/convert: OK Testing IteratorTest/decrement: OK Testing IteratorTest/reverseIterator: OK Testing IteratorTest/distance: OK Testing IteratorTest/nullValues: OK Testing IteratorTest/staticStringKey: OK Testing IteratorTest/names: OK Testing IteratorTest/indexes: OK Testing IteratorTest/constness: OK Testing RValueTest/moveConstruction: OK Testing FuzzTest/fuzzDoesntCrash: OK Testing MemberTemplateAs/BehavesSameAsNamedAs: OK Testing MemberTemplateIs/BehavesSameAsNamedIs: OK All"
+  },
+  {
+   "number": 1196,
+   "title": "Crash on Value::releasePayload()",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1196",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "**Describe the bug** Random crash when parsing a document. This happens once in a while on a dozens of remote clients. Almost exact stack trace can be seen with v.0.7.0 **To Reproduce** 1. I couldn't reproduce with any json. **Expected behavior** No crash. **Desktop (please complete the following information):** - OS: Windows 7 - Visual Studio 2019 **Additional context** ``` Crash reason: EXCEPTION_ACCESS_VIOLATION_READ Crash address: 0xf56bfd4 Assertion: Unknown assertion type 0x00000000 Process uptime: 64714 seconds Thread 9 (crashed) 0 ntdll.dll + 0x51ffe 1 ntdll.dll + 0x51faf 2 ucrtbase.dl"
+  },
+  {
+   "number": 1201,
+   "title": "Possibility of aligning \":\" in output",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1201",
+   "upvotes": 0,
+   "comments": 4,
+   "excerpt": "To use json files in a context where human readability makes sense, it's nice to have \"name : value\" pairs aligned on \":\" at least within one object."
+  },
+  {
+   "number": 1507,
+   "title": "GDB pretty print support",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1507",
+   "upvotes": 2,
+   "comments": 0,
+   "excerpt": "It's pretty hard to debug programs with a complex JSON structure such as Json::Value, thinking on that. I did create a very simple pretty print gdb script that would help you debug and see the content under yours JSON objects. ``` import gdb import json class JsonValuePrinter: def __init__(self, val): self.val = val def _invoke_to_styledString_(self): eval_string = f\"(({self.val.type.name}*){self.val.address})->toStyledString().c_str()\" output = json.loads(gdb.parse_and_eval(eval_string).string()) return str(output) def to_string(self): return self._invoke_to_styledString_() def build_pretty_p"
+  },
+  {
+   "number": 550,
+   "title": "Feature Request: Release package signing",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/550",
+   "upvotes": 1,
+   "comments": 1,
+   "excerpt": "Hello, There is currently no way to verify the complete integrity of releases. Please consider signing your releases so that package maintainers can verify the sources prior to packaging. See here for how-to and complete details: https://wiki.debian.org/Creating%20signed%20GitHub%20releases Thank you"
+  },
+  {
+   "number": 1035,
+   "title": "Need 128bit unsigned. (supported by GCC)",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1035",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "Greetings, Is there a plan to support uint128_t? GCC has native 128bit unsigned integer support via __int128. I can try add it, but will need it to be upstreamed for good reasons. My use case is NETFLOW 9+ protocol can send 16byte length values in fields which I need to process into JSON. An example is IPV6 Address which needs stay in numeric form. Thank you in advance."
+  },
+  {
+   "number": 1349,
+   "title": "Large floats not accepted anymore",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1349",
+   "upvotes": 0,
+   "comments": 3,
+   "excerpt": "**Describe the bug** Version 1.9.2 no longer accepts `1+e9999` (or `2e+308` and anything above), regardless of `allowSpecialFloats` setting. **To Reproduce** Steps to reproduce the behavior: ```c++ #include <iostream> #include <json/json.h> #include <sstream> int main(int argc, const char* argv[]) { Json::CharReaderBuilder reader; reader[\"allowSpecialFloats\"] = true; // Makes no difference std::string s = \"1e+9999\"; Json::Value val; std::string errors; std::stringstream json(s); if (Json::parseFromStream(reader, json, &val, &errors)) { std::cout << s << \" -> \" << val.asDouble() << \"\\n\"; } else"
+  },
+  {
+   "number": 6,
+   "title": "Decouple encodings from JSON parsing",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/6",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "A. For reading, we should first parse JSON into nested tables, arrays, and strings. We should _then_ interpret the strings only as needed. B. For writing, the caller should generate the string, and we should simply store it into the nested data structures. Utility libraries could help the caller convert numbers to strings. As an experiment, I intend to separate these layers. The jsoncpp API would remain, for convenience, but under the covers there can be an _extremely_ fast, efficient reader (maybe based on [gason](https://github.com/vivkin/gason)), which can be used directly by anyone who wan"
+  },
+  {
+   "number": 335,
+   "title": "Provide facility for large arrays to be output over long multiple lines",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/335",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "When you have a large array (let's say 1000 integers) that needs to be written out, it will be written out one int per line. It would be very useful to be able to specify how many items (or a max line length) are output per line to improve formatting and remove the need for a lot of CR's e.g, with a max items per line of 10 { \"array\" : [ 0,1,2,3,4,5,6,7,8,9 10,11,12,13,14,15,16,17,18,19 20,21,22,23,24,25,26,27,28,29 ], }"
+  },
+  {
+   "number": 417,
+   "title": "Hide implementation of Value",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/417",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "And I guess the iterators too. Then again, since this will be a major version bump, maybe we should drop the iterators, and later consider the ideas in #288. This will help with #120 and #6. It will also let us use a \"wiping allocator\" as for #415 and #152."
+  },
+  {
+   "number": 1069,
+   "title": "CMake: Specify a DEBUG_LIBNAME_SUFFIX by default?",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1069",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "**Describe the bug** When doing a CMake `install` of both Debug and Release versions into the same directory (which is the typical case, at least on Windows), the library of the configuration installed last overwrites the one installed last. **To Reproduce** Steps to reproduce the behavior: 1. Create a new CMake build configuration for any recent Visual Studio. Make sure that `JSONCPP_WITH_CMAKE_PACKAGE` is `ON`. 2. Install both Debug and Release versions. From the command line, it'd be ``` cmake --build . --target install --config Debug cmake --build . --target install --config Release ``` 3."
+  },
+  {
+   "number": 1309,
+   "title": "rbegin/rend iterators for Json::Value",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1309",
+   "upvotes": 0,
+   "comments": 2,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** Need to iterate Json::Value from the end **Describe the solution you'd like** Implement rbegin/rend iterators for Json::Value **Describe alternatives you've considered** An alternative is to iterate from the beginning and save results to an external container. Then iterate the container from the end, which is not really a solution **Additional context** No additional context"
+  },
+  {
+   "number": 1372,
+   "title": "Does this support json5",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1372",
+   "upvotes": 1,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** A clear and concise description of what the problem is. Ex. I'm always frustrated when [...] **Describe the solution you'd like** A clear and concise description of what you want to happen. **Describe alternatives you've considered** A clear and concise description of any alternative solutions or features you've considered. **Additional context** Add any other context or screenshots about the feature request here."
+  },
+  {
+   "number": 419,
+   "title": "Use std::ostringstream for numeric formatting",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/419",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "We've had lots of problems with `std::snprintf`. E.g. #418. As BillyGoto says: > Could we switch to std::ostringstream instead? Its numeric formatting is actually specified in terms of printf's output, and it's everywhere."
+  },
+  {
+   "number": 982,
+   "title": "Delete JSON_USE_NULLREF and null, nullRef legacy singletons.",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/982",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": ""
+  },
+  {
+   "number": 1400,
+   "title": "Float to JSON with specific format",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1400",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "I have a JSON object struct and there is only one specific float type member which I have to export to JSON with exactly one decimal digit after the comma ... C like formatting \"example\": `printf(\"%.1f\", floatValue)` Is there any direct or indirect way to do this? (I mean with(in) jsoncpp feature set :) )"
+  },
+  {
+   "number": 1464,
+   "title": "runtime function giving the version (as a string)",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1464",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "**Runtime description of the version of the library** I am using *JsonCPP* in a program (like [RefPerSys](http://refpersys)) following GNU conventions on Linux. When running as `./refpersys --version` that program gives the version of all relevant runtime libraries. **Describe the solution you'd like** Some `extern \"C\" const char* jsoncpp_give_runtime_version(void);` function returning the runtime semantic version of the library. **Describe alternatives you've considered** Using macros like `JSONCPP_VERSION_STRING` is less accurate. It gives the version at compile time of my `refpersys` execut"
+  },
+  {
+   "number": 1496,
+   "title": "May it better that using ArrayIndex= size_t rather than ArrayIndex=unsigned int?",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1496",
+   "upvotes": 0,
+   "comments": 1,
+   "excerpt": "When I use size_t in 32bit version,it can work for get index of object.But when i transform my code compile to 64bit,it will error with match more than one opeartor. Finally,I find jsoncpp using ArrayIndex=unsigned int.It equal size_t which is usigned int in 32bit too.But size_t is usigned long long in 64bit. So,may it better that using ArrayIndex= size_t rather than ArrayIndex=unsigned int?Let cpp compiler tool chain decide to use unsigned int or usigned long long."
+  },
+  {
+   "number": 120,
+   "title": "decouple parsed Value from partial Value",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/120",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "This will make the parser a little more clear, and it may eventually allow us to provide a fast wrapper for sparse queries."
+  },
+  {
+   "number": 423,
+   "title": "New Thing -- API for 2.0.0",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/423",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "Set up pull-requests to discuss the new API, on the temporary `Thing` class."
+  },
+  {
+   "number": 960,
+   "title": "Change Json::Value getters to be constexpr",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/960",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** A clear and concise description of what the problem is. Ex. I'm always frustrated when [...] **Describe the solution you'd like** A clear and concise description of what you want to happen. **Describe alternatives you've considered** A clear and concise description of any alternative solutions or features you've considered. **Additional context** Add any other context or screenshots about the feature request here."
+  },
+  {
+   "number": 972,
+   "title": "Improve JSON_USE_EXCEPTION=0 workflow",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/972",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** Currently, JSON_USE_EXCEPTION=0 results in abort() calls instead of exception throwing, which may be undesirable for some clients. **Describe the solution you'd like** A more rigorous solution allowing the client to determine if they want to abort, or just ignore/retry/handle the error some other way."
+  },
+  {
+   "number": 1283,
+   "title": "No way to get location of string key in a parsed file",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1283",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** I would like to be able to determine exactly where in a file a string key in an object came from, so that I can emit useful error messages related to the contents of the key itself (not the value associated with it). **Describe the solution you'd like** I would like to add four new member functions to `Json::Value`: ```c++ void setKeyOffsetStart(const char* begin, const char* end, ptrdiff_t start); void setKeyOffsetLimit(const char* begin, const char* end, ptrdiff_t limit); ptrdiff_t getKeyOffsetStart(const char* begin, const c"
+  },
+  {
+   "number": 1308,
+   "title": "Missing Doc: VS compiler version compatibility",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1308",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Describe the bug** jsoncpp is not building on VS2013. I do not see in the documentation what version of jsoncpp can be used for VS2013. **To Reproduce** I select the **latest** version of the sources from git and try to build on VS2013. **Expected behavior** Successful build. Or instructions in the documentation which version of jsoncpp (tag or git hash commit) to use for VS2013. **Desktop (please complete the following information):** - OS: Windows 10 Visual Studio Ultimate 2013 Update 5 **Additional context** Add any other context about the problem here."
+  },
+  {
+   "number": 1311,
+   "title": "Add ready-to-use amalgamation to Releases",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1311",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** I use cmake `FetchContent` to download and build amalgamation automatically. It works fine, but unfortunately makes my build dependent on python. Not big deal but it is kinda frustrating ```cmake # Download & build jsoncpp from amalgamation FetchContent_Declare ( jsoncpp-dl URL https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/1.9.4.tar.gz URL_HASH SHA1=d0cceda7df8d6e77d6acde6b9dea0ff604be6b36 PATCH_COMMAND python amalgamate.py # Would be nice if I could get rid of this ) FetchContent_Populate(jsoncpp-dl) add_lib"
+  },
+  {
+   "number": 1336,
+   "title": "Braces/brackets on the same line",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1336",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** When printing JSON (`std::cout << json`, `StreamWriterBuilder`+`BuiltStyledStreamWriter`), if an object contains another object or an array, it looks like this: ```json { \"hello\" : { \"world\" : \"!\" }, \"world\" : [ \"!\" ] } ``` while I want it to look like this: ```json { \"hello\" : { \"world\" : \"!\" }, \"world\" : [ \"!\" ] } ``` Also, currently there's trailing whitespace after the colons which is annoying. **Describe the solution you'd like** To solve both problems at once, whenever the opening `{` or `[` of an object or array is print"
+  },
+  {
+   "number": 1395,
+   "title": "Unsigned Long Support",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1395",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** I have to cast to long or long long from DWORD (unsigned long) every time I want to insert or extract an unsigned long value. It's a little tedious... **Describe the solution you'd like** Ideally support for unsigned long is added to the project."
+  },
+  {
+   "number": 1396,
+   "title": "Converting string values to other types",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1396",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** If you use asString() on ANY type it will convert that value to a string (even if it is not of type string). However, if we try to use asInt, asBool, etc on a string type it results in an exception being thrown. Looking at the code, it doesn't even attempt to convert string types into the desired type (string type is not in the switch statements for integer values). **Describe the solution you'd like** Ideally, the other as functions attempt to convert the string value to the expected value. **Describe alternatives you've consi"
+  },
+  {
+   "number": 1492,
+   "title": "Serialization",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1492",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "Hello, it's the first time I create an issue under an opensource. We use jsoncpp 0.5.0 version as a third lib. Recently I realize json to struct function base on jsoncpp's `Json::Value`. Here is my `serializer.h`. ```c++ namespace Json { template <typename T, T... S, typename F> constexpr void for_sequence(std::integer_sequence<T, S...>, F&& f) { using unpack_t = int[]; (void)unpack_t{(static_cast<void>(f(std::integral_constant<T, S>{})), 0)..., 0}; } template<typename Class, typename T> struct PropertyImpl { constexpr PropertyImpl(T Class::*aMember, const char* aName) : member{aMember}, name{"
+  },
+  {
+   "number": 1536,
+   "title": "Is it necessary to add a function that filters out json format strings?",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1536",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "In my project,I meet a problem. the string format is: \"[{xxxx},{xxxx},{xxxx},{xxxx},{xxxx}......]\" It seems that jsoncpp only can process string like this format: {xxxx} so I can't parse this string. I had deal with this problem by regex like this: ![1716298570192](https://github.com/open-source-parsers/jsoncpp/assets/121448413/91e67825-7b3a-41d3-94c4-7bd3efe53b23) the code is not complete,when the code meet a json in json, like this:{ A , B , { C , D } , { E } , F }, I think the code will get wrong result. But i will make it work well. can I add this function to jsoncpp?"
+  },
+  {
+   "number": 1725,
+   "title": "Samsung",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1725",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "**Is your feature request related to a problem? Please describe.** A clear and concise description of what the problem is. Ex. I'm always frustrated when [...] **Describe the solution you'd like** A clear and concise description of what you want to happen. **Describe alternatives you've considered** A clear and concise description of any alternative solutions or features you've considered. **Additional context** Add any other context or screenshots about the feature request here."
+  },
+  {
+   "number": 1726,
+   "title": "https://github.com/open-source-parsers/jsoncpp/issues/1712",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1726",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "https://github.com/open-source-parsers/jsoncpp/issues/1712"
+  },
+  {
+   "number": 1727,
+   "title": "6u",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1727",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "https://github.com/open-source-parsers/jsoncpp/actions/runs/30530997376/job/96595249677"
+  },
+  {
+   "number": 1732,
+   "title": "Doc comments still say \\deprecated after 1.9.5 dropped JSONCPP_DEPRECATED (-Wdocumentation-deprecated-sync)",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1732",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "Since 1.9.5 (\"Dropped compile-time deprecation warnings\") Reader and the old writer classes carry no `JSONCPP_DEPRECATED` attribute, but their doc comments still use the `\\deprecated` command. Clang's `-Wdocumentation`, on by default in new Xcode projects, reports the mismatch in every translation unit that includes `json/json.h`: ``` json/reader.h:34:5: warning: declaration is marked with '\\deprecated' command but does not have a deprecation attribute [-Wdocumentation-deprecated-sync] json/reader.h:54:7 (Reader()), json/reader.h:59:7 (Reader(const Features&)), json/writer.h:149:5 (Writer): th"
+  },
+  {
+   "number": 1736,
+   "title": "lanzo",
+   "url": "https://github.com/open-source-parsers/jsoncpp/issues/1736",
+   "upvotes": 0,
+   "comments": 0,
+   "excerpt": "https://github-production-user-asset-6210df.s3.amazonaws.com/169574051/702008005-343eb691-89b3-408f-a327-63988670be9a.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20261111%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261111T072339Z&X-Amz-Expires=300&X-Amz-Signature=38c63e41601814e8aa0bfc00ee473c2f375e1105aef5d7bd65e5876034f8ef24&X-Amz-SignedHeaders=host&response-content-type=image%2Fpng"
+  }
+ ]
+}

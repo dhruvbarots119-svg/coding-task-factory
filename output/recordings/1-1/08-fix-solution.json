@@ -1,0 +1,12 @@
+{
+ "step": "fix-solution",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "4d37c1bd03805f047072ae6ca2d985c3a48c4f210a97ed4d84c500a703715ba2",
+ "seconds": 10.1,
+ "usage": {
+  "input_tokens": 73133,
+  "output_tokens": 814
+ },
+ "reply": "<edit path=\"src/click/core.py\">\n<search>        return {\n            \"name\": self.name,\n            \"param_type_name\": self.param_type_name,</search>\n<replace>        info: dict[str, t.Any] = {\n            \"name\": self.name,\n            \"param_type_name\": self.param_type_name,</replace>\n</edit>\n<edit path=\"src/click/core.py\">\n<search>            \"type_depends_on\": list(self.type_depends_on or ()),\n</search>\n<replace></replace>\n</edit>\n<edit path=\"src/click/core.py\">\n<search>            \"envvar\": self.envvar,\n            \"help\": self.help,\n        }\n\n    def __repr__(self) -> str:\n        return f\"<{self.__class__.__name__} {self.name}>\"\n\n    @abstractmethod</search>\n<replace>            \"envvar\": self.envvar,\n            \"help\": self.help,\n        }\n\n        if self.type_depends_on:\n            info[\"type_depends_on\"] = list(self.type_depends_on)\n\n        return info\n\n    def __repr__(self) -> str:\n        return f\"<{self.__class__.__name__} {self.name}>\"\n\n    @abstractmethod</replace>\n</edit>"
+}

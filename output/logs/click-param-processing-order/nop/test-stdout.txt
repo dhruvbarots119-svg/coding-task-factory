@@ -1,0 +1,3393 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF    [100%]
+=================================== FAILURES ===================================
+________________ test_context_default_param_order_is_invocation ________________
+
+    def test_context_default_param_order_is_invocation():
+        ctx = click.Context(_cmd([]))
+>       assert ctx.param_order == "invocation"
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'param_order'
+
+tests/test_param_processing_order.py:39: AttributeError
+_______ test_context_invalid_param_order_raises_value_error[Declaration] _______
+
+bad = 'Declaration'
+
+    @pytest.mark.parametrize("bad", ["Declaration", "", "dependency ", "random"])
+    def test_context_invalid_param_order_raises_value_error(bad):
+>       assert click.Context(_cmd([]), param_order="declaration").param_order == (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "declaration"
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:47: TypeError
+____________ test_context_invalid_param_order_raises_value_error[] _____________
+
+bad = ''
+
+    @pytest.mark.parametrize("bad", ["Declaration", "", "dependency ", "random"])
+    def test_context_invalid_param_order_raises_value_error(bad):
+>       assert click.Context(_cmd([]), param_order="declaration").param_order == (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "declaration"
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:47: TypeError
+_______ test_context_invalid_param_order_raises_value_error[dependency ] _______
+
+bad = 'dependency '
+
+    @pytest.mark.parametrize("bad", ["Declaration", "", "dependency ", "random"])
+    def test_context_invalid_param_order_raises_value_error(bad):
+>       assert click.Context(_cmd([]), param_order="declaration").param_order == (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "declaration"
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:47: TypeError
+_________ test_context_invalid_param_order_raises_value_error[random] __________
+
+bad = 'random'
+
+    @pytest.mark.parametrize("bad", ["Declaration", "", "dependency ", "random"])
+    def test_context_invalid_param_order_raises_value_error(bad):
+>       assert click.Context(_cmd([]), param_order="declaration").param_order == (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "declaration"
+        )
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:47: TypeError
+______ test_invalid_param_order_in_context_settings_raises_on_invocation _______
+
+    def test_invalid_param_order_in_context_settings_raises_on_invocation():
+        good = _cmd([], "declaration")
+>       assert CliRunner().invoke(good, []).exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+E        +    where <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")> = invoke(<Command cli>, [])
+E        +      where invoke = <click.testing.CliRunner object at 0xfc8720860260>.invoke
+E        +        where <click.testing.CliRunner object at 0xfc8720860260> = CliRunner()
+
+tests/test_param_processing_order.py:56: AssertionError
+__________ test_context_inherits_parent_param_order_unless_overridden __________
+
+    def test_context_inherits_parent_param_order_unless_overridden():
+        cmd = _cmd([])
+>       parent = click.Context(cmd, param_order="declaration")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:64: TypeError
+____________________ test_process_after_default_and_storage ____________________
+
+    def test_process_after_default_and_storage():
+>       assert click.Option(["--x"]).process_after == ()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Option' object has no attribute 'process_after'. Did you mean: 'process_value'?
+
+tests/test_param_processing_order.py:75: AttributeError
+___________________ test_process_after_must_be_a_tuple[user] ___________________
+
+bad = 'user'
+
+    @pytest.mark.parametrize("bad", ["user", ["user"], {"user"}])
+    def test_process_after_must_be_a_tuple(bad):
+>       assert click.Option(["--x"], process_after=("user",)).process_after == ("user",)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ec4d0>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('user',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+___________________ test_process_after_must_be_a_tuple[bad1] ___________________
+
+bad = ['user']
+
+    @pytest.mark.parametrize("bad", ["user", ["user"], {"user"}])
+    def test_process_after_must_be_a_tuple(bad):
+>       assert click.Option(["--x"], process_after=("user",)).process_after == ("user",)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef410>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('user',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+___________________ test_process_after_must_be_a_tuple[bad2] ___________________
+
+bad = {'user'}
+
+    @pytest.mark.parametrize("bad", ["user", ["user"], {"user"}])
+    def test_process_after_must_be_a_tuple(bad):
+>       assert click.Option(["--x"], process_after=("user",)).process_after == ("user",)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077b2c0>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('user',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______ test_invocation_mode_keeps_today_order_and_ignores_process_after _______
+
+    def test_invocation_mode_keeps_today_order_and_ignores_process_after():
+        log = []
+        cmd = _cmd(
+            [
+                _opt(log, "a"),
+                _opt(log, "b"),
+>               _opt(log, "c", process_after=("b",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ],
+            "invocation",
+        )
+
+tests/test_param_processing_order.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87208530b0>
+param_decls = ['--c'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc8720268fe0>, 'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+___________ test_default_mode_without_setting_ignores_process_after ____________
+
+    def test_default_mode_without_setting_ignores_process_after():
+        log = []
+>       cmd = _cmd([_opt(log, "a"), _opt(log, "b", process_after=("a",))])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef950>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87202699e0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____________ test_declaration_mode_processes_in_declaration_order _____________
+
+    def test_declaration_mode_processes_in_declaration_order():
+        log = []
+        cmd = _cmd([_opt(log, "a"), _opt(log, "b"), _opt(log, "c")], "declaration")
+        result = CliRunner().invoke(cmd, ["--c", "1", "--a", "1"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:139: AssertionError
+___________ test_declaration_mode_ignores_process_after_for_ordering ___________
+
+    def test_declaration_mode_ignores_process_after_for_ordering():
+        log = []
+>       cmd = _cmd([_opt(log, "b", process_after=("a",)), _opt(log, "a")], "declaration")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ede80>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e87c0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______ test_eager_parameters_first_in_every_mode[invocation-expected0] ________
+
+mode = 'invocation', expected = ['e', 'b', 'a']
+
+    @pytest.mark.parametrize(
+        ("mode", "expected"),
+        [
+            ("invocation", ["e", "b", "a"]),
+            ("declaration", ["e", "a", "b"]),
+            ("dependency", ["e", "a", "b"]),
+        ],
+    )
+    def test_eager_parameters_first_in_every_mode(mode, expected):
+        log = []
+        cmd = _cmd(
+            [_opt(log, "a"), _opt(log, "b"), _opt(log, "e", is_eager=True)],
+            mode,
+        )
+        result = CliRunner().invoke(cmd, ["--b", "1"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:165: AssertionError
+_______ test_eager_parameters_first_in_every_mode[declaration-expected1] _______
+
+mode = 'declaration', expected = ['e', 'a', 'b']
+
+    @pytest.mark.parametrize(
+        ("mode", "expected"),
+        [
+            ("invocation", ["e", "b", "a"]),
+            ("declaration", ["e", "a", "b"]),
+            ("dependency", ["e", "a", "b"]),
+        ],
+    )
+    def test_eager_parameters_first_in_every_mode(mode, expected):
+        log = []
+        cmd = _cmd(
+            [_opt(log, "a"), _opt(log, "b"), _opt(log, "e", is_eager=True)],
+            mode,
+        )
+        result = CliRunner().invoke(cmd, ["--b", "1"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:165: AssertionError
+_______ test_eager_parameters_first_in_every_mode[dependency-expected2] ________
+
+mode = 'dependency', expected = ['e', 'a', 'b']
+
+    @pytest.mark.parametrize(
+        ("mode", "expected"),
+        [
+            ("invocation", ["e", "b", "a"]),
+            ("declaration", ["e", "a", "b"]),
+            ("dependency", ["e", "a", "b"]),
+        ],
+    )
+    def test_eager_parameters_first_in_every_mode(mode, expected):
+        log = []
+        cmd = _cmd(
+            [_opt(log, "a"), _opt(log, "b"), _opt(log, "e", is_eager=True)],
+            mode,
+        )
+        result = CliRunner().invoke(cmd, ["--b", "1"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:165: AssertionError
+______________ test_help_option_is_last_in_its_group[declaration] ______________
+
+mode = 'declaration'
+
+    @pytest.mark.parametrize("mode", ["declaration", "dependency"])
+    def test_help_option_is_last_in_its_group(mode):
+        log = []
+        cmd = _cmd([_opt(log, "e1", is_eager=True), _opt(log, "n")], mode)
+        result = CliRunner().invoke(cmd, ["--help"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:174: AssertionError
+______________ test_help_option_is_last_in_its_group[dependency] _______________
+
+mode = 'dependency'
+
+    @pytest.mark.parametrize("mode", ["declaration", "dependency"])
+    def test_help_option_is_last_in_its_group(mode):
+        log = []
+        cmd = _cmd([_opt(log, "e1", is_eager=True), _opt(log, "n")], mode)
+        result = CliRunner().invoke(cmd, ["--help"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:174: AssertionError
+______________ test_dependency_moves_only_the_dependent_parameter ______________
+
+    def test_dependency_moves_only_the_dependent_parameter():
+        log = []
+        cmd = _cmd(
+            [
+>               _opt(log, "a", process_after=("c",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "b"),
+                _opt(log, "c"),
+                _opt(log, "d"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e6c90>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc872026bd80>, 'process_after': ('c',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+______________________ test_dependency_chain_is_reversed _______________________
+
+    def test_dependency_chain_is_reversed():
+        log = []
+        cmd = _cmd(
+            [
+>               _opt(log, "a", process_after=("b",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "b", process_after=("c",)),
+                _opt(log, "c"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e7bc0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87202699e0>, 'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+__________________ test_dependency_with_multiple_dependencies __________________
+
+    def test_dependency_with_multiple_dependencies():
+        log = []
+        cmd = _cmd(
+            [
+                _opt(log, "d"),
+>               _opt(log, "c", process_after=("a", "b")),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "a"),
+                _opt(log, "b"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef1d0>
+param_decls = ['--c'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9da0>, 'process_after': ('a', 'b')}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+______ test_dependency_sort_applies_inside_eager_group_and_keeps_boundary ______
+
+    def test_dependency_sort_applies_inside_eager_group_and_keeps_boundary():
+        log = []
+        cmd = _cmd(
+            [
+                _opt(log, "n1"),
+>               _opt(log, "e1", is_eager=True, process_after=("e2",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "e2", is_eager=True),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206edc40>
+param_decls = ['--e1'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9580>, 'is_eager': True, 'process_after': ('e2',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_________________ test_non_eager_may_depend_on_eager_parameter _________________
+
+    def test_non_eager_may_depend_on_eager_parameter():
+        log = []
+        cmd = _cmd(
+            [
+>               _opt(log, "n", process_after=("e",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "e", is_eager=True),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef860>
+param_decls = ['--n'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203ea3e0>, 'process_after': ('e',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_expose_value_false_dependency_is_honoured ________________
+
+    def test_expose_value_false_dependency_is_honoured():
+        log = []
+        seen = {}
+    
+        def cb_b(ctx, param, value):
+            log.append("b")
+            seen["b"] = tuple(ctx.params)
+            return value
+    
+        cmd = _cmd(
+            [
+>               click.Option(["--b"], callback=cb_b, process_after=("a",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "a", expose_value=False),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e8950>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function test_expose_value_false_dependency_is_honoured.<locals>.cb_b at 0xfc87203e8e00>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+______________________ test_argument_can_depend_on_option ______________________
+
+    def test_argument_can_depend_on_option():
+        log = []
+        cmd = _cmd(
+            [
+>               click.Argument(["val"], callback=_logger(log, "val"), process_after=("opt",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "opt"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xfc87206ed2e0>
+param_decls = ['val'], required = True, help = None
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9760>, 'process_after': ('opt',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3733: TypeError
+________ test_dependency_stable_topological_sort_cases[spec0-expected0] ________
+
+spec = [('a', ('d',)), ('b', ('d',)), ('c', ()), ('d', ())]
+expected = ['c', 'd', 'a', 'b']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ee030>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9620>, 'process_after': ('d',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec1-expected1] ________
+
+spec = [('b', ('a',)), ('a', ('d',)), ('c', ('a',)), ('d', ())]
+expected = ['d', 'a', 'b', 'c']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e6090>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203ea3e0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec2-expected2] ________
+
+spec = [('x', ('z',)), ('y', ('z',)), ('p', ('y',)), ('z', ())]
+expected = ['z', 'x', 'y', 'p']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e9550>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e96c0>, 'process_after': ('z',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec3-expected3] ________
+
+spec = [('p', ('y',)), ('q', ()), ('y', ('z',)), ('r', ()), ('z', ())]
+expected = ['q', 'r', 'z', 'y', 'p']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720858470>
+param_decls = ['--p'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9d00>, 'process_after': ('y',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec4-expected4] ________
+
+spec = [('a', ('b', 'c')), ('b', ('c',)), ('c', ()), ('d', ())]
+expected = ['c', 'b', 'a', 'd']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720862f30>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9da0>, 'process_after': ('b', 'c')}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec5-expected5] ________
+
+spec = [('m', ()), ('a', ('c',)), ('b', ('a',)), ('c', ()), ('d', ())]
+expected = ['m', 'c', 'a', 'b', 'd']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87208610a0>
+param_decls = ['--m'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9080>, 'process_after': ()}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec6-expected6] ________
+
+spec = [('a', ('c',)), ('b', ('a',)), ('c', ()), ('d', ())]
+expected = ['c', 'a', 'b', 'd']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e6720>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e9580>, 'process_after': ('c',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_dependency_stable_topological_sort_cases[spec7-expected7] ________
+
+spec = [('a', ('d',)), ('b', ()), ('c', ('a',)), ('e', ()), ('d', ())]
+expected = ['b', 'e', 'd', 'a', 'c']
+
+    @pytest.mark.parametrize(("spec", "expected"), _SORT_CASES)
+    def test_dependency_stable_topological_sort_cases(spec, expected):
+        log = []
+        cmd = _cmd(
+>           [_opt(log, n, process_after=deps) for n, deps in spec],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef5f0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203e96c0>, 'process_after': ('d',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+______________ test_dependency_sort_released_group_in_eager_group ______________
+
+    def test_dependency_sort_released_group_in_eager_group():
+        log = []
+        cmd = _cmd(
+            [
+                _opt(log, "n"),
+>               _opt(log, "e1", is_eager=True, process_after=("e3",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "e2", is_eager=True, process_after=("e1",)),
+                _opt(log, "e3", is_eager=True),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206df9b0>
+param_decls = ['--e1'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87203ea980>, 'is_eager': True, 'process_after': ('e3',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+______________ test_dependency_sort_callbacks_see_params_in_order ______________
+
+    def test_dependency_sort_callbacks_see_params_in_order():
+        seen = {}
+    
+        def mk(name):
+            def cb(ctx, param, value):
+                seen[name] = tuple(ctx.params)
+                return value
+    
+            return cb
+    
+        cmd = _cmd(
+            [
+>               click.Option(["--a"], callback=mk("a"), process_after=("c",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--b"], callback=mk("b"), process_after=("a",)),
+                click.Option(["--c"], callback=mk("c")),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206de960>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function test_dependency_sort_callbacks_see_params_in_order.<locals>.mk.<locals>.cb at 0xfc87203eb060>, 'process_after': ('c',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_unknown_process_after_name_raises_type_error[invocation] _________
+
+mode = 'invocation'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_unknown_process_after_name_raises_type_error(mode):
+>       opt = click.Option(["--home"], process_after=("nope",))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872083a2d0>
+param_decls = ['--home'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('nope',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_unknown_process_after_name_raises_type_error[declaration] ________
+
+mode = 'declaration'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_unknown_process_after_name_raises_type_error(mode):
+>       opt = click.Option(["--home"], process_after=("nope",))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ddfa0>
+param_decls = ['--home'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('nope',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_unknown_process_after_name_raises_type_error[dependency] _________
+
+mode = 'dependency'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_unknown_process_after_name_raises_type_error(mode):
+>       opt = click.Option(["--home"], process_after=("nope",))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206dc560>
+param_decls = ['--home'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('nope',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________ test_validation_happens_at_command_construction_for_subclasses ________
+
+    def test_validation_happens_at_command_construction_for_subclasses():
+>       opt = click.Option(["--a"], process_after=("zzz",))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e8800>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('zzz',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______________ test_eager_parameter_cannot_depend_on_non_eager ________________
+
+    def test_eager_parameter_cannot_depend_on_non_eager():
+        with pytest.raises(ValueError):
+            _cmd(
+                [
+                    click.Option(["--n"]),
+>                   click.Option(["--e"], is_eager=True, process_after=("n",)),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                ],
+                "dependency",
+            )
+
+tests/test_param_processing_order.py:397: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720861640>
+param_decls = ['--e'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'is_eager': True, 'process_after': ('n',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______________________ test_two_parameter_cycle_message _______________________
+
+    def test_two_parameter_cycle_message():
+>       a = click.Option(["--a"], process_after=("b",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:404: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077a5a0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_________________________ test_self_cycle_is_reported __________________________
+
+    def test_self_cycle_is_reported():
+>       a = click.Option(["--a"], process_after=("a",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:412: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077a4e0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_________________ test_three_parameter_cycle_names_all_members _________________
+
+    def test_three_parameter_cycle_names_all_members():
+>       a = click.Option(["--a"], process_after=("b",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206ef170>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_cycle_detected_in_every_mode[invocation] _________________
+
+mode = 'invocation'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_cycle_detected_in_every_mode(mode):
+>       a = click.Option(["--a"], process_after=("b",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206dcf20>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_cycle_detected_in_every_mode[declaration] ________________
+
+mode = 'declaration'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_cycle_detected_in_every_mode(mode):
+>       a = click.Option(["--a"], process_after=("b",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077b020>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_cycle_detected_in_every_mode[dependency] _________________
+
+mode = 'dependency'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_cycle_detected_in_every_mode(mode):
+>       a = click.Option(["--a"], process_after=("b",))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720779670>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______________ test_cycle_behind_acyclic_parameters_is_detected _______________
+
+    def test_cycle_behind_acyclic_parameters_is_detected():
+        ok = click.Option(["--ok"])
+>       a = click.Option(["--a"], process_after=("ok", "b"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:442: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077a000>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('ok', 'b')}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____________ test_callbacks_see_only_parameters_processed_before ______________
+
+    def test_callbacks_see_only_parameters_processed_before():
+        seen = {}
+    
+        def mk(name):
+            def cb(ctx, param, value):
+                seen[name] = tuple(ctx.params)
+                return value
+    
+            return cb
+    
+        cmd = _cmd(
+            [
+                click.Option(["--a"], callback=mk("a")),
+                click.Option(["--b"], callback=mk("b")),
+                click.Option(["--c"], callback=mk("c")),
+            ],
+            "declaration",
+        )
+>       assert CliRunner().invoke(cmd, ["--c", "3"]).exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+E        +    where <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")> = invoke(<Command cli>, ['--c', '3'])
+E        +      where invoke = <click.testing.CliRunner object at 0xfc8720779e20>.invoke
+E        +        where <click.testing.CliRunner object at 0xfc8720779e20> = CliRunner()
+
+tests/test_param_processing_order.py:471: AssertionError
+______________ test_prompts_and_callbacks_follow_dependency_order ______________
+
+    def test_prompts_and_callbacks_follow_dependency_order():
+        @click.command(context_settings={"param_order": "dependency"})
+>       @click.option(
+            "--home",
+            prompt=True,
+            default="",
+            process_after=("user",),
+            callback=lambda ctx, p, v: v or f"/home/{ctx.params['user']}",
+        )
+
+tests/test_param_processing_order.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077e1e0>
+param_decls = ('--home',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'default': '', 'process_after': ('user',), 'callback': <function test_prompts_and_callbacks_follow_dependency_order.<locals>.<lambda> at 0xfc87200044a0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_issue_example_with_value_on_command_line _________________
+
+    def test_issue_example_with_value_on_command_line():
+        @click.command(context_settings={"param_order": "dependency"})
+        @click.option("--user", prompt=True)
+>       @click.option(
+            "--home",
+            prompt=True,
+            process_after=("user",),
+            callback=lambda ctx, p, v: v or f"/home/{ctx.params['user']}",
+        )
+
+tests/test_param_processing_order.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077ade0>
+param_decls = ('--home',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('user',), 'callback': <function test_issue_example_with_value_on_command_line.<locals>.<lambda> at 0xfc87203eb920>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+____________________ test_three_prompts_in_dependency_order ____________________
+
+    def test_three_prompts_in_dependency_order():
+        @click.command(context_settings={"param_order": "dependency"})
+        @click.option("--a", prompt=True)
+>       @click.option("--b", prompt=True, process_after=("c",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:515: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720779fa0>
+param_decls = ('--b',), show_default = None, prompt = True
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('c',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____ test_every_value_source_is_processed_at_its_position[commandline-2] ______
+
+source = 'commandline', expected = <ParameterSource.COMMANDLINE: 2>
+
+    @pytest.mark.parametrize(
+        ("source", "expected"),
+        [
+            ("commandline", click.ParameterSource.COMMANDLINE),
+            ("environment", click.ParameterSource.ENVIRONMENT),
+            ("default_map", click.ParameterSource.DEFAULT_MAP),
+            ("default", click.ParameterSource.DEFAULT),
+        ],
+    )
+    def test_every_value_source_is_processed_at_its_position(source, expected):
+        seen = {}
+        captured = {}
+    
+        def cb_b(ctx, param, value):
+            seen["params"] = tuple(ctx.params)
+            return value
+    
+        settings = {}
+        if source == "default_map":
+            settings["default_map"] = {"b": "dm"}
+>       b = click.Option(
+            ["--b"],
+            envvar="PARAM_ORDER_TEST_B",
+            default="dflt",
+            callback=cb_b,
+            process_after=("a",),
+        )
+
+tests/test_param_processing_order.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206e5f70>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'PARAM_ORDER_TEST_B', 'default': 'dflt', 'callback': <function test_every_value_source_is_processed_at_its_position.<locals>.cb_b at 0xfc87200047c0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____ test_every_value_source_is_processed_at_its_position[environment-3] ______
+
+source = 'environment', expected = <ParameterSource.ENVIRONMENT: 3>
+
+    @pytest.mark.parametrize(
+        ("source", "expected"),
+        [
+            ("commandline", click.ParameterSource.COMMANDLINE),
+            ("environment", click.ParameterSource.ENVIRONMENT),
+            ("default_map", click.ParameterSource.DEFAULT_MAP),
+            ("default", click.ParameterSource.DEFAULT),
+        ],
+    )
+    def test_every_value_source_is_processed_at_its_position(source, expected):
+        seen = {}
+        captured = {}
+    
+        def cb_b(ctx, param, value):
+            seen["params"] = tuple(ctx.params)
+            return value
+    
+        settings = {}
+        if source == "default_map":
+            settings["default_map"] = {"b": "dm"}
+>       b = click.Option(
+            ["--b"],
+            envvar="PARAM_ORDER_TEST_B",
+            default="dflt",
+            callback=cb_b,
+            process_after=("a",),
+        )
+
+tests/test_param_processing_order.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077df10>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'PARAM_ORDER_TEST_B', 'default': 'dflt', 'callback': <function test_every_value_source_is_processed_at_its_position.<locals>.cb_b at 0xfc8720004a40>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____ test_every_value_source_is_processed_at_its_position[default_map-4] ______
+
+source = 'default_map', expected = <ParameterSource.DEFAULT_MAP: 4>
+
+    @pytest.mark.parametrize(
+        ("source", "expected"),
+        [
+            ("commandline", click.ParameterSource.COMMANDLINE),
+            ("environment", click.ParameterSource.ENVIRONMENT),
+            ("default_map", click.ParameterSource.DEFAULT_MAP),
+            ("default", click.ParameterSource.DEFAULT),
+        ],
+    )
+    def test_every_value_source_is_processed_at_its_position(source, expected):
+        seen = {}
+        captured = {}
+    
+        def cb_b(ctx, param, value):
+            seen["params"] = tuple(ctx.params)
+            return value
+    
+        settings = {}
+        if source == "default_map":
+            settings["default_map"] = {"b": "dm"}
+>       b = click.Option(
+            ["--b"],
+            envvar="PARAM_ORDER_TEST_B",
+            default="dflt",
+            callback=cb_b,
+            process_after=("a",),
+        )
+
+tests/test_param_processing_order.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206df7a0>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'PARAM_ORDER_TEST_B', 'default': 'dflt', 'callback': <function test_every_value_source_is_processed_at_its_position.<locals>.cb_b at 0xfc8720004cc0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_______ test_every_value_source_is_processed_at_its_position[default-5] ________
+
+source = 'default', expected = <ParameterSource.DEFAULT: 5>
+
+    @pytest.mark.parametrize(
+        ("source", "expected"),
+        [
+            ("commandline", click.ParameterSource.COMMANDLINE),
+            ("environment", click.ParameterSource.ENVIRONMENT),
+            ("default_map", click.ParameterSource.DEFAULT_MAP),
+            ("default", click.ParameterSource.DEFAULT),
+        ],
+    )
+    def test_every_value_source_is_processed_at_its_position(source, expected):
+        seen = {}
+        captured = {}
+    
+        def cb_b(ctx, param, value):
+            seen["params"] = tuple(ctx.params)
+            return value
+    
+        settings = {}
+        if source == "default_map":
+            settings["default_map"] = {"b": "dm"}
+>       b = click.Option(
+            ["--b"],
+            envvar="PARAM_ORDER_TEST_B",
+            default="dflt",
+            callback=cb_b,
+            process_after=("a",),
+        )
+
+tests/test_param_processing_order.py:545: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87207785f0>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'envvar': 'PARAM_ORDER_TEST_B', 'default': 'dflt', 'callback': <function test_every_value_source_is_processed_at_its_position.<locals>.cb_b at 0xfc8720005080>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+___________________ test_no_state_leaks_between_invocations ____________________
+
+    def test_no_state_leaks_between_invocations():
+        log = []
+        cmd = _cmd(
+            [
+>               _opt(log, "home", process_after=("user",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                _opt(log, "user"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:570: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077f2c0>
+param_decls = ['--home'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc87200047c0>, 'process_after': ('user',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____________ test_missing_required_error_follows_processing_order _____________
+
+    def test_missing_required_error_follows_processing_order():
+        cmd = _cmd(
+            [
+>               click.Option(["--a"], required=True, process_after=("b",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--b"], required=True),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872077e0c0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'required': True, 'process_after': ('b',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_____________ test_subcommand_inherits_or_overrides_parent_setting _____________
+
+    def test_subcommand_inherits_or_overrides_parent_setting():
+        log = []
+        s1 = _cmd([_opt(log, "x"), _opt(log, "y")], name="s1")
+        s2 = _cmd(
+            [_opt(log, "x"), _opt(log, "y")],
+            "invocation",
+            name="s2",
+        )
+        root = click.Group(
+            "root",
+            commands={"s1": s1, "s2": s2},
+            context_settings={"param_order": "declaration"},
+        )
+        runner = CliRunner()
+>       assert runner.invoke(root, ["s1", "--y", "1", "--x", "1"]).exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+E        +    where <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")> = invoke(<Group root>, ['s1', '--y', '1', '--x', '1'])
+E        +      where invoke = <click.testing.CliRunner object at 0xfc87207689b0>.invoke
+
+tests/test_param_processing_order.py:617: AssertionError
+________________ test_chained_commands_apply_order_per_command _________________
+
+    def test_chained_commands_apply_order_per_command():
+        log = []
+        c1 = _cmd([_opt(log, "x"), _opt(log, "y")], "declaration", name="c1")
+        c2 = _cmd([_opt(log, "p"), _opt(log, "q")], name="c2")
+        root = click.Group("root", chain=True, commands={"c1": c1, "c2": c2})
+        result = CliRunner().invoke(
+            root, ["c1", "--y", "1", "--x", "1", "c2", "--q", "1", "--p", "1"]
+        )
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_order'")>.exit_code
+
+tests/test_param_processing_order.py:632: AssertionError
+____________________ test_resilient_parsing_uses_the_order _____________________
+
+    def test_resilient_parsing_uses_the_order():
+        log = []
+        cmd = _cmd(
+>           [_opt(log, "b", process_after=("a",)), _opt(log, "a")],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:642: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_param_processing_order.py:18: in _opt
+    return click.Option([f"--{name}"], callback=_logger(log, name), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720693860>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function _logger.<locals>.cb at 0xfc8720005da0>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+___________ test_shell_completion_runs_callbacks_in_dependency_order ___________
+
+    def test_shell_completion_runs_callbacks_in_dependency_order():
+        log = []
+    
+        def mk(name):
+            def cb(ctx, param, value):
+                log.append((name, tuple(ctx.params)))
+                return value
+    
+            return cb
+    
+        cmd = _cmd(
+            [
+>               click.Option(["--b"], callback=mk("b"), process_after=("a",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--a"], callback=mk("a")),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:662: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc872076ba40>
+param_decls = ['--b'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function test_shell_completion_runs_callbacks_in_dependency_order.<locals>.mk.<locals>.cb at 0xfc8720006020>, 'process_after': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+_ test_shell_completion_completes_arguments_in_declaration_position[invocation] _
+
+mode = 'invocation'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_shell_completion_completes_arguments_in_declaration_position(mode):
+        # Positional arguments are matched by declaration order, so the first
+        # argument is the one being completed whatever the processing order is.
+>       a = click.Argument(
+            ["a"],
+            process_after=("b",),
+            shell_complete=lambda ctx, param, incomplete: ["from-a"],
+        )
+
+tests/test_param_processing_order.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xfc872077f4a0>
+param_decls = ['a'], required = True, help = None
+attrs = {'process_after': ('b',), 'shell_complete': <function test_shell_completion_completes_arguments_in_declaration_position.<locals>.<lambda> at 0xfc8720005f80>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3733: TypeError
+_ test_shell_completion_completes_arguments_in_declaration_position[declaration] _
+
+mode = 'declaration'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_shell_completion_completes_arguments_in_declaration_position(mode):
+        # Positional arguments are matched by declaration order, so the first
+        # argument is the one being completed whatever the processing order is.
+>       a = click.Argument(
+            ["a"],
+            process_after=("b",),
+            shell_complete=lambda ctx, param, incomplete: ["from-a"],
+        )
+
+tests/test_param_processing_order.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xfc872077ede0>
+param_decls = ['a'], required = True, help = None
+attrs = {'process_after': ('b',), 'shell_complete': <function test_shell_completion_completes_arguments_in_declaration_position.<locals>.<lambda> at 0xfc87200054e0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3733: TypeError
+_ test_shell_completion_completes_arguments_in_declaration_position[dependency] _
+
+mode = 'dependency'
+
+    @pytest.mark.parametrize("mode", MODES)
+    def test_shell_completion_completes_arguments_in_declaration_position(mode):
+        # Positional arguments are matched by declaration order, so the first
+        # argument is the one being completed whatever the processing order is.
+>       a = click.Argument(
+            ["a"],
+            process_after=("b",),
+            shell_complete=lambda ctx, param, incomplete: ["from-a"],
+        )
+
+tests/test_param_processing_order.py:684: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xfc872083a7e0>
+param_decls = ['a'], required = True, help = None
+attrs = {'process_after': ('b',), 'shell_complete': <function test_shell_completion_completes_arguments_in_declaration_position.<locals>.<lambda> at 0xfc8720004d60>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3733: TypeError
+__________ test_help_output_keeps_declaration_order_and_is_unchanged ___________
+
+    def test_help_output_keeps_declaration_order_and_is_unchanged():
+        dep = _cmd(
+            [
+>               click.Option(["--home"], help="h", process_after=("user",)),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                click.Option(["--user"], help="u"),
+            ],
+            "dependency",
+        )
+
+tests/test_param_processing_order.py:714: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc87206911c0>
+param_decls = ['--home'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'h', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('user',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+________________ test_context_to_info_dict_keeps_original_keys _________________
+
+    def test_context_to_info_dict_keeps_original_keys():
+        cmd = _cmd([click.Option(["--x"])])
+        original_keys = {
+            "command",
+            "info_name",
+            "allow_extra_args",
+            "allow_interspersed_args",
+            "ignore_unknown_options",
+            "auto_envvar_prefix",
+        }
+>       ctx = click.Context(cmd, param_order="declaration")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'param_order'
+
+tests/test_param_processing_order.py:739: TypeError
+________ test_parameter_to_info_dict_process_after_only_when_non_empty _________
+
+    def test_parameter_to_info_dict_process_after_only_when_non_empty():
+        plain = click.Option(["--x"]).to_info_dict()
+        assert "process_after" not in plain
+>       with_edges = click.Option(["--x"], process_after=("y", "z")).to_info_dict()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_param_processing_order.py:752: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xfc8720691100>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'process_after': ('y', 'z')}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'process_after'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_param_processing_order.py::test_context_default_param_order_is_invocation
+FAILED tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[Declaration]
+FAILED tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[]
+FAILED tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[dependency ]
+FAILED tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[random]
+FAILED tests/test_param_processing_order.py::test_invalid_param_order_in_context_settings_raises_on_invocation
+FAILED tests/test_param_processing_order.py::test_context_inherits_parent_param_order_unless_overridden
+FAILED tests/test_param_processing_order.py::test_process_after_default_and_storage
+FAILED tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[user]
+FAILED tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad1]
+FAILED tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad2]
+FAILED tests/test_param_processing_order.py::test_invocation_mode_keeps_today_order_and_ignores_process_after
+FAILED tests/test_param_processing_order.py::test_default_mode_without_setting_ignores_process_after
+FAILED tests/test_param_processing_order.py::test_declaration_mode_processes_in_declaration_order
+FAILED tests/test_param_processing_order.py::test_declaration_mode_ignores_process_after_for_ordering
+FAILED tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[invocation-expected0]
+FAILED tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[declaration-expected1]
+FAILED tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[dependency-expected2]
+FAILED tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[declaration]
+FAILED tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[dependency]
+FAILED tests/test_param_processing_order.py::test_dependency_moves_only_the_dependent_parameter
+FAILED tests/test_param_processing_order.py::test_dependency_chain_is_reversed
+FAILED tests/test_param_processing_order.py::test_dependency_with_multiple_dependencies
+FAILED tests/test_param_processing_order.py::test_dependency_sort_applies_inside_eager_group_and_keeps_boundary
+FAILED tests/test_param_processing_order.py::test_non_eager_may_depend_on_eager_parameter
+FAILED tests/test_param_processing_order.py::test_expose_value_false_dependency_is_honoured
+FAILED tests/test_param_processing_order.py::test_argument_can_depend_on_option
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec0-expected0]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec1-expected1]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec2-expected2]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec3-expected3]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec4-expected4]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec5-expected5]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec6-expected6]
+FAILED tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec7-expected7]
+FAILED tests/test_param_processing_order.py::test_dependency_sort_released_group_in_eager_group
+FAILED tests/test_param_processing_order.py::test_dependency_sort_callbacks_see_params_in_order
+FAILED tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[invocation]
+FAILED tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[declaration]
+FAILED tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[dependency]
+FAILED tests/test_param_processing_order.py::test_validation_happens_at_command_construction_for_subclasses
+FAILED tests/test_param_processing_order.py::test_eager_parameter_cannot_depend_on_non_eager
+FAILED tests/test_param_processing_order.py::test_two_parameter_cycle_message
+FAILED tests/test_param_processing_order.py::test_self_cycle_is_reported - Ty...
+FAILED tests/test_param_processing_order.py::test_three_parameter_cycle_names_all_members
+FAILED tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[invocation]
+FAILED tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[declaration]
+FAILED tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[dependency]
+FAILED tests/test_param_processing_order.py::test_cycle_behind_acyclic_parameters_is_detected
+FAILED tests/test_param_processing_order.py::test_callbacks_see_only_parameters_processed_before
+FAILED tests/test_param_processing_order.py::test_prompts_and_callbacks_follow_dependency_order
+FAILED tests/test_param_processing_order.py::test_issue_example_with_value_on_command_line
+FAILED tests/test_param_processing_order.py::test_three_prompts_in_dependency_order
+FAILED tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[commandline-2]
+FAILED tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[environment-3]
+FAILED tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default_map-4]
+FAILED tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default-5]
+FAILED tests/test_param_processing_order.py::test_no_state_leaks_between_invocations
+FAILED tests/test_param_processing_order.py::test_missing_required_error_follows_processing_order
+FAILED tests/test_param_processing_order.py::test_subcommand_inherits_or_overrides_parent_setting
+FAILED tests/test_param_processing_order.py::test_chained_commands_apply_order_per_command
+FAILED tests/test_param_processing_order.py::test_resilient_parsing_uses_the_order
+FAILED tests/test_param_processing_order.py::test_shell_completion_runs_callbacks_in_dependency_order
+FAILED tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[invocation]
+FAILED tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[declaration]
+FAILED tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[dependency]
+FAILED tests/test_param_processing_order.py::test_help_output_keeps_declaration_order_and_is_unchanged
+FAILED tests/test_param_processing_order.py::test_context_to_info_dict_keeps_original_keys
+FAILED tests/test_param_processing_order.py::test_parameter_to_info_dict_process_after_only_when_non_empty
+69 failed in 1.49s
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.68s
+{
+  "reward": 0.0,
+  "feature_tests": {
+    "passed": 0,
+    "total": 69,
+    "failed": [
+      "tests/test_param_processing_order.py::test_argument_can_depend_on_option",
+      "tests/test_param_processing_order.py::test_callbacks_see_only_parameters_processed_before",
+      "tests/test_param_processing_order.py::test_chained_commands_apply_order_per_command",
+      "tests/test_param_processing_order.py::test_context_default_param_order_is_invocation",
+      "tests/test_param_processing_order.py::test_context_inherits_parent_param_order_unless_overridden",
+      "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[Declaration]",
+      "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[]",
+      "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[dependency ]",
+      "tests/test_param_processing_order.py::test_context_invalid_param_order_raises_value_error[random]",
+      "tests/test_param_processing_order.py::test_context_to_info_dict_keeps_original_keys",
+      "tests/test_param_processing_order.py::test_cycle_behind_acyclic_parameters_is_detected",
+      "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[declaration]",
+      "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[dependency]",
+      "tests/test_param_processing_order.py::test_cycle_detected_in_every_mode[invocation]",
+      "tests/test_param_processing_order.py::test_declaration_mode_ignores_process_after_for_ordering",
+      "tests/test_param_processing_order.py::test_declaration_mode_processes_in_declaration_order",
+      "tests/test_param_processing_order.py::test_default_mode_without_setting_ignores_process_after",
+      "tests/test_param_processing_order.py::test_dependency_chain_is_reversed",
+      "tests/test_param_processing_order.py::test_dependency_moves_only_the_dependent_parameter",
+      "tests/test_param_processing_order.py::test_dependency_sort_applies_inside_eager_group_and_keeps_boundary",
+      "tests/test_param_processing_order.py::test_dependency_sort_callbacks_see_params_in_order",
+      "tests/test_param_processing_order.py::test_dependency_sort_released_group_in_eager_group",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec0-expected0]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec1-expected1]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec2-expected2]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec3-expected3]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec4-expected4]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec5-expected5]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec6-expected6]",
+      "tests/test_param_processing_order.py::test_dependency_stable_topological_sort_cases[spec7-expected7]",
+      "tests/test_param_processing_order.py::test_dependency_with_multiple_dependencies",
+      "tests/test_param_processing_order.py::test_eager_parameter_cannot_depend_on_non_eager",
+      "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[declaration-expected1]",
+      "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[dependency-expected2]",
+      "tests/test_param_processing_order.py::test_eager_parameters_first_in_every_mode[invocation-expected0]",
+      "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[commandline-2]",
+      "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default-5]",
+      "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[default_map-4]",
+      "tests/test_param_processing_order.py::test_every_value_source_is_processed_at_its_position[environment-3]",
+      "tests/test_param_processing_order.py::test_expose_value_false_dependency_is_honoured",
+      "tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[declaration]",
+      "tests/test_param_processing_order.py::test_help_option_is_last_in_its_group[dependency]",
+      "tests/test_param_processing_order.py::test_help_output_keeps_declaration_order_and_is_unchanged",
+      "tests/test_param_processing_order.py::test_invalid_param_order_in_context_settings_raises_on_invocation",
+      "tests/test_param_processing_order.py::test_invocation_mode_keeps_today_order_and_ignores_process_after",
+      "tests/test_param_processing_order.py::test_issue_example_with_value_on_command_line",
+      "tests/test_param_processing_order.py::test_missing_required_error_follows_processing_order",
+      "tests/test_param_processing_order.py::test_no_state_leaks_between_invocations",
+      "tests/test_param_processing_order.py::test_non_eager_may_depend_on_eager_parameter",
+      "tests/test_param_processing_order.py::test_parameter_to_info_dict_process_after_only_when_non_empty",
+      "tests/test_param_processing_order.py::test_process_after_default_and_storage",
+      "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad1]",
+      "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[bad2]",
+      "tests/test_param_processing_order.py::test_process_after_must_be_a_tuple[user]",
+      "tests/test_param_processing_order.py::test_prompts_and_callbacks_follow_dependency_order",
+      "tests/test_param_processing_order.py::test_resilient_parsing_uses_the_order",
+      "tests/test_param_processing_order.py::test_self_cycle_is_reported",
+      "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[declaration]",
+      "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[dependency]",
+      "tests/test_param_processing_order.py::test_shell_completion_completes_arguments_in_declaration_position[invocation]",
+      "tests/test_param_processing_order.py::test_shell_completion_runs_callbacks_in_dependency_order",
+      "tests/test_param_processing_order.py::test_subcommand_inherits_or_overrides_parent_setting",
+      "tests/test_param_processing_order.py::test_three_parameter_cycle_names_all_members",
+      "tests/test_param_processing_order.py::test_three_prompts_in_dependency_order",
+      "tests/test_param_processing_order.py::test_two_parameter_cycle_message",
+      "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[declaration]",
+      "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[dependency]",
+      "tests/test_param_processing_order.py::test_unknown_process_after_name_raises_type_error[invocation]",
+      "tests/test_param_processing_order.py::test_validation_happens_at_command_construction_for_subclasses"
+    ]
+  },
+  "regression_tests": {
+    "passed": 2434,
+    "total": 2434,
+    "failed": []
+  }
+}

@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[task]
+name = "taskfactory/click-error-reporter"
+version = "1.0.0"
+description = "Customizable error handling: a reusable ErrorReporter for usage errors and callback exceptions"
+keywords = ["python", "click", "feature-development"]
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repository_version = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+task_type = "feature-development"
+area = "usage errors and error reporting"
+kind = "a new reusable public class or function with several modes"
+requested_in = "https://github.com/pallets/click/issues/531"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0

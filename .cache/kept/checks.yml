@@ -1,0 +1,31 @@
+# Tests the pipeline and grades every sample task with Harbor on each push.
+name: checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[test]"
+      - run: python -m pytest
+
+  tasks:
+    name: harbor nop = 0.0, oracle = 1.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e .
+      - run: python -m taskfactory check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-logs
+          path: output/logs

@@ -1,0 +1,12 @@
+{
+ "step": "audit",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "89de52aaf5a71e6bae1115d222c313f0522def406b2f702b27036e6da41d4fdd",
+ "seconds": 57.6,
+ "usage": {
+  "input_tokens": 14008,
+  "output_tokens": 7505
+ },
+ "reply": "{\"gaps\": [\"`test_resilient_parsing_never_invokes_reporter` and `test_handler_receives_innermost_context` assert that a handler is called exactly once for one error (`len(calls) == 1`, `len(captured) == 1`). The requirement never says how many times a handler runs per error. An implementation could call it once to decide whether to intercept and again to build the report, and still follow every written rule.\"], \"requirement_changes\": \"Add to the Lookup section: during one reported error, each matching handler is called at most once, with the exception and the innermost context. Deciding whether to intercept and writing the report must share a single lookup result, so a handler that returns a message is never called a second time for the same error.\"}"
+}

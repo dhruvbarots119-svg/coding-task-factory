@@ -1,0 +1,12 @@
+{
+ "step": "fix-solution",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "1e9f999bbacf61b938a9d33063b33ec79d278e807ed3f3e8e1857b90888d8bc6",
+ "seconds": 6.0,
+ "usage": {
+  "input_tokens": 59130,
+  "output_tokens": 400
+ },
+ "reply": "<edit path=\"src/click/core.py\">\n<search>\n        return {\n            \"name\": self.name,\n            \"param_type_name\": self.param_type_name,\n            \"opts\": self.opts,\n            \"secondary_opts\": self.secondary_opts,\n            \"type\": self.type.to_info_dict(),\n            \"required\": self.required,\n            \"nargs\": self.nargs,\n            \"multiple\": self.multiple,\n            \"default\": self._hide_unset(self.default),\n            \"envvar\": self.envvar,\n            \"help\": self.help,\n            \"help_section\": self.help_section,\n        }\n</search>\n<replace>\n        info_dict = {\n            \"name\": self.name,\n            \"param_type_name\": self.param_type_name,\n            \"opts\": self.opts,\n            \"secondary_opts\": self.secondary_opts,\n            \"type\": self.type.to_info_dict(),\n            \"required\": self.required,\n            \"nargs\": self.nargs,\n            \"multiple\": self.multiple,\n            \"default\": self._hide_unset(self.default),\n            \"envvar\": self.envvar,\n            \"help\": self.help,\n        }\n\n        if self.help_section is not None:\n            info_dict[\"help_section\"] = self.help_section\n\n        return info_dict\n</replace>\n</edit>"
+}

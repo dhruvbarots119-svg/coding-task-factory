@@ -1,0 +1,12 @@
+{
+ "step": "fix-solution",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "2359d073be313f14ac87282a75d7b884f366bddad2ffaec46327769354d03429",
+ "seconds": 8.4,
+ "usage": {
+  "input_tokens": 58754,
+  "output_tokens": 705
+ },
+ "reply": "<edit path=\"src/click/core.py\">\n<search>\n        return {\n            \"command\": self.command.to_info_dict(self),\n            \"info_name\": self.info_name,\n            \"allow_extra_args\": self.allow_extra_args,\n            \"allow_interspersed_args\": self.allow_interspersed_args,\n            \"ignore_unknown_options\": self.ignore_unknown_options,\n            \"auto_envvar_prefix\": self.auto_envvar_prefix,\n            \"help_style\": self.effective_help_style,\n        }\n</search>\n<replace>\n        info: dict[str, t.Any] = {\n            \"command\": self.command.to_info_dict(self),\n            \"info_name\": self.info_name,\n            \"allow_extra_args\": self.allow_extra_args,\n            \"allow_interspersed_args\": self.allow_interspersed_args,\n            \"ignore_unknown_options\": self.ignore_unknown_options,\n            \"auto_envvar_prefix\": self.auto_envvar_prefix,\n        }\n        style_name = self.effective_help_style\n\n        if style_name is not None:\n            info[\"help_style\"] = style_name\n\n        return info\n</replace>\n</edit>\n<edit path=\"src/click/core.py\">\n<search>\n        return {\n            \"name\": self.name,\n            \"params\": [param.to_info_dict() for param in self.get_params(ctx)],\n            \"help\": self.help,\n            \"epilog\": self.epilog,\n            \"short_help\": self.short_help,\n            \"hidden\": self.hidden,\n            \"deprecated\": self.deprecated,\n            \"help_style\": ctx.effective_help_style,\n        }\n</search>\n<replace>\n        info: dict[str, t.Any] = {\n            \"name\": self.name,\n            \"params\": [param.to_info_dict() for param in self.get_params(ctx)],\n            \"help\": self.help,\n            \"epilog\": self.epilog,\n            \"short_help\": self.short_help,\n            \"hidden\": self.hidden,\n            \"deprecated\": self.deprecated,\n        }\n        style_name = ctx.effective_help_style\n\n        if style_name is not None:\n            info[\"help_style\"] = style_name\n\n        return info\n</replace>\n</edit>"
+}

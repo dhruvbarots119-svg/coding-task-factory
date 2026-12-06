@@ -1,0 +1,3365 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF      [100%]
+=================================== FAILURES ===================================
+____________ test_help_section_stripped_and_in_info_dict[<lambda>0] ____________
+
+make = <function <lambda> at 0xf9fb10f15940>
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    def test_help_section_stripped_and_in_info_dict(make):
+>       assert make(help_section="  Network \t").to_info_dict()["help_section"] == "Network"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:53: in <lambda>
+    lambda **kw: opt("--a", **kw),
+                 ^^^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11561520>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': '  Network \t'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________ test_help_section_stripped_and_in_info_dict[<lambda>1] ____________
+
+make = <function <lambda> at 0xf9fb10f159e0>
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    def test_help_section_stripped_and_in_info_dict(make):
+>       assert make(help_section="  Network \t").to_info_dict()["help_section"] == "Network"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:54: in <lambda>
+    lambda **kw: arg("a", **kw),
+                 ^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb1153bc20>
+param_decls = ['a'], required = True, help = None
+attrs = {'help_section': '  Network \t'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+_________ test_help_section_non_string_raises_type_error[5-<lambda>0] __________
+
+make = <function <lambda> at 0xf9fb10f15b20>, bad = 5
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+_________ test_help_section_non_string_raises_type_error[5-<lambda>1] __________
+
+make = <function <lambda> at 0xf9fb10f15bc0>, bad = 5
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+________ test_help_section_non_string_raises_type_error[bad1-<lambda>0] ________
+
+make = <function <lambda> at 0xf9fb10f15b20>, bad = ['x']
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+________ test_help_section_non_string_raises_type_error[bad1-<lambda>1] ________
+
+make = <function <lambda> at 0xf9fb10f15bc0>, bad = ['x']
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+_________ test_help_section_non_string_raises_type_error[x-<lambda>0] __________
+
+make = <function <lambda> at 0xf9fb10f15b20>, bad = b'x'
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+_________ test_help_section_non_string_raises_type_error[x-<lambda>1] __________
+
+make = <function <lambda> at 0xf9fb10f15bc0>, bad = b'x'
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+________ test_help_section_non_string_raises_type_error[True-<lambda>0] ________
+
+make = <function <lambda> at 0xf9fb10f15b20>, bad = True
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+________ test_help_section_non_string_raises_type_error[True-<lambda>1] ________
+
+make = <function <lambda> at 0xf9fb10f15bc0>, bad = True
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", [5, ["x"], b"x", True])
+    def test_help_section_non_string_raises_type_error(make, bad):
+        with pytest.raises(TypeError) as exc:
+            make(help_section=bad)
+>       assert str(exc.value) == "'help_section' must be a string."
+E       assert "Parameter.__...help_section'" == "'help_sectio... be a string."
+E         
+E         - 'help_section' must be a string.
+E         + Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+tests/test_named_help_sections.py:69: AssertionError
+____________ test_help_section_empty_raises_value_error[-<lambda>0] ____________
+
+make = <function <lambda> at 0xf9fb10f15d00>, bad = ''
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:73: in <lambda>
+    lambda **kw: opt("--a", **kw),
+                 ^^^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113eeba0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________ test_help_section_empty_raises_value_error[-<lambda>1] ____________
+
+make = <function <lambda> at 0xf9fb10f15da0>, bad = ''
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:74: in <lambda>
+    lambda **kw: arg("a", **kw),
+                 ^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb113ee1b0>
+param_decls = ['a'], required = True, help = None, attrs = {'help_section': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+__________ test_help_section_empty_raises_value_error[   -<lambda>0] ___________
+
+make = <function <lambda> at 0xf9fb10f15d00>, bad = '   '
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:73: in <lambda>
+    lambda **kw: opt("--a", **kw),
+                 ^^^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113efa70>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+__________ test_help_section_empty_raises_value_error[   -<lambda>1] ___________
+
+make = <function <lambda> at 0xf9fb10f15da0>, bad = '   '
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:74: in <lambda>
+    lambda **kw: arg("a", **kw),
+                 ^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb113e02c0>
+param_decls = ['a'], required = True, help = None
+attrs = {'help_section': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+__________ test_help_section_empty_raises_value_error[\t\n-<lambda>0] __________
+
+make = <function <lambda> at 0xf9fb10f15d00>, bad = '\t\n'
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:73: in <lambda>
+    lambda **kw: opt("--a", **kw),
+                 ^^^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e6de0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': '\t\n'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+__________ test_help_section_empty_raises_value_error[\t\n-<lambda>1] __________
+
+make = <function <lambda> at 0xf9fb10f15da0>, bad = '\t\n'
+
+    @pytest.mark.parametrize("make", [
+        lambda **kw: opt("--a", **kw),
+        lambda **kw: arg("a", **kw),
+    ])
+    @pytest.mark.parametrize("bad", ["", "   ", "\t\n"])
+    def test_help_section_empty_raises_value_error(make, bad):
+        with pytest.raises(ValueError) as exc:
+>           make(help_section=bad)
+
+tests/test_named_help_sections.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:74: in <lambda>
+    lambda **kw: arg("a", **kw),
+                 ^^^^^^^^^^^^^^
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb113e3e60>
+param_decls = ['a'], required = True, help = None
+attrs = {'help_section': '\t\n'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+__________________ test_info_dict_only_adds_help_section_key ___________________
+
+    def test_info_dict_only_adds_help_section_key():
+        plain = opt("--a", help="x").to_info_dict()
+>       sectioned = opt("--a", help="x", help_section="S").to_info_dict()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1261bb90>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'x', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+________ test_command_info_dict_contains_key_only_for_sectioned_params _________
+
+    def test_command_info_dict_contains_key_only_for_sectioned_params():
+>       c = cmd(opt("--a", help_section="S"), arg("n"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e8650>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________________ test_default_sections_and_row_content _____________________
+
+    def test_default_sections_and_row_content():
+        a = opt("-v", "--verbose", is_flag=True, help="More.")
+        n = arg("name", help="Target.")
+>       c = cmd(a, n, opt("--host", help_section="Net", help="H."))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ea0f0>
+param_decls = ['--host'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'H.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+__________ test_options_section_always_present_with_only_help_option ___________
+
+    def test_options_section_always_present_with_only_help_option():
+>       c = cmd(opt("--host", help_section="Net"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113de900>
+param_decls = ['--host'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_help_option_stays_in_renamed_default_section _______________
+
+    def test_help_option_stays_in_renamed_default_section():
+>       c = cmd(opt("--host", help_section="Net"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e9610>
+param_decls = ['--host'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___________ test_hidden_option_adds_no_row_and_empty_section_omitted ___________
+
+    def test_hidden_option_adds_no_row_and_empty_section_omitted():
+        c = cmd(
+>           opt("--secret", hidden=True, help_section="Hidden"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--shown", help_section="Shown"),
+            opt("--secret2", hidden=True),
+        )
+
+tests/test_named_help_sections.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e3f20>
+param_decls = ['--secret'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Hidden'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_interleaved_option_and_argument_share_a_title ______________
+
+    def test_interleaved_option_and_argument_share_a_title():
+        c = cmd(
+>           opt("--a", help_section="S"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            arg("x", help_section="S"),
+            opt("--b", help_section="S"),
+        )
+
+tests/test_named_help_sections.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e71a0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_________ test_arguments_without_section_all_get_rows_if_any_has_help __________
+
+    def test_arguments_without_section_all_get_rows_if_any_has_help():
+        c = cmd(arg("a", help="Doc."), arg("b"))
+        ctx = make_ctx(c)
+>       rows = dict(c.get_help_sections(ctx))["Positional arguments"]
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'get_help_sections'. Did you mean: 'get_help_option'?
+
+tests/test_named_help_sections.py:155: AttributeError
+________ test_default_argument_rule_ignores_explicit_section_arguments _________
+
+    def test_default_argument_rule_ignores_explicit_section_arguments():
+>       c = cmd(arg("a"), arg("b", help="Doc.", help_section="Files"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb115613a0>
+param_decls = ['b'], required = True, help = 'Doc.'
+attrs = {'help_section': 'Files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+__________ test_explicit_section_argument_without_help_still_has_row ___________
+
+    def test_explicit_section_argument_without_help_still_has_row():
+>       c = cmd(arg("x", help_section="Files"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb11560b60>
+param_decls = ['x'], required = True, help = None
+attrs = {'help_section': 'Files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+_______________ test_context_settings_inherited_by_child_context _______________
+
+    def test_context_settings_inherited_by_child_context():
+>       c = cmd(opt("--a", help_section="A"), opt("--b", help_section="B"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11561190>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'A'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_______________ test_child_value_replaces_parent_without_merging _______________
+
+    def test_child_value_replaces_parent_without_merging():
+>       c = cmd(opt("--a", help_section="A"), opt("--b", help_section="B"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e6630>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'A'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_nested_override_applies_to_own_children_only _______________
+
+    def test_nested_override_applies_to_own_children_only():
+        @click.group(context_settings={"help_section_order": ("B", "A")})
+        def root():
+            pass
+    
+        @root.group(context_settings={"help_section_order": ("A", "B")})
+        def sub():
+            pass
+    
+        def add(group, name):
+            @group.command(name)
+            @click.option("--a", help_section="A")
+            @click.option("--b", help_section="B")
+            def _f(a, b):
+                pass
+    
+>       add(sub, "leaf")
+
+tests/test_named_help_sections.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:218: in add
+    @click.option("--b", help_section="B")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ebfb0>
+param_decls = ('--b',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'B'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_____________ test_root_settings_apply_to_whole_tree_and_root_help _____________
+
+    def test_root_settings_apply_to_whole_tree_and_root_help():
+        @click.group(context_settings={
+            "help_section_order": ("Network", "Output"),
+            "help_section_titles": {"Options": "General"},
+        })
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.option("--host", help_section="Network", help="Server host.")
+        @click.option("--port", help_section="Network", help="Server port.")
+>       @click.option("--format", help_section="Output", help="Output format.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ecd40>
+param_decls = ('--format',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Output format.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Output'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_______________ test_chained_group_subcommand_sees_root_settings _______________
+
+    def test_chained_group_subcommand_sees_root_settings():
+        @click.group(chain=True, context_settings={"help_section_titles": {"Options": "General"}})
+        def cli():
+            pass
+    
+        @cli.command()
+>       @click.option("--x", help_section="X")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ec3e0>
+param_decls = ('--x',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'X'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________________ test_order_non_string_entry_raises ______________________
+
+    def test_order_non_string_entry_raises():
+        c = cmd()
+        with pytest.raises(TypeError) as exc:
+            make_ctx(c, help_section_order=("Network", 5))
+>       assert str(exc.value) == "'help_section_order' entries must be strings."
+E       assert "Context.__in...ection_order'" == "'help_sectio...t be strings."
+E         
+E         - 'help_section_order' entries must be strings.
+E         + Context.__init__() got an unexpected keyword argument 'help_section_order'
+
+tests/test_named_help_sections.py:275: AssertionError
+______________________ test_order_duplicate_entry_raises _______________________
+
+    def test_order_duplicate_entry_raises():
+        with pytest.raises(ValueError) as exc:
+>           make_ctx(cmd(), help_section_order=("Network", "Output", "Network"))
+
+tests/test_named_help_sections.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command = <Command run>
+ctx_kw = {'help_section_order': ('Network', 'Output', 'Network')}
+
+    def make_ctx(command, **ctx_kw):
+>       return click.Context(command, info_name="run", **ctx_kw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'help_section_order'
+
+tests/test_named_help_sections.py:21: TypeError
+________________ test_validation_also_through_context_settings _________________
+
+    def test_validation_also_through_context_settings():
+        c = cmd(context_settings={"help_section_order": ("A", "A")})
+        with pytest.raises(ValueError) as exc:
+>           c.make_context("run", [])
+
+tests/test_named_help_sections.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command run>, info_name = 'run', args = [], parent = None
+extra = {'help_section_order': ('A', 'A')}
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'help_section_order'
+
+src/click/core.py:1361: TypeError
+____ test_order_entries_matched_exactly_unmatched_ignored[order0-expected0] ____
+
+order = ('Network',), expected = ['Options', 'Network', 'Alpha']
+
+    @pytest.mark.parametrize("order,expected", [
+        (("Network",), ["Options", "Network", "Alpha"]),
+        ((" Network",), ["Options", "Alpha", "Network"]),
+        (("network",), ["Options", "Alpha", "Network"]),
+        (("Nope", "Network"), ["Options", "Network", "Alpha"]),
+    ])
+    def test_order_entries_matched_exactly_unmatched_ignored(order, expected):
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113eef30>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____ test_order_entries_matched_exactly_unmatched_ignored[order1-expected1] ____
+
+order = (' Network',), expected = ['Options', 'Alpha', 'Network']
+
+    @pytest.mark.parametrize("order,expected", [
+        (("Network",), ["Options", "Network", "Alpha"]),
+        ((" Network",), ["Options", "Alpha", "Network"]),
+        (("network",), ["Options", "Alpha", "Network"]),
+        (("Nope", "Network"), ["Options", "Network", "Alpha"]),
+    ])
+    def test_order_entries_matched_exactly_unmatched_ignored(order, expected):
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ec2c0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____ test_order_entries_matched_exactly_unmatched_ignored[order2-expected2] ____
+
+order = ('network',), expected = ['Options', 'Alpha', 'Network']
+
+    @pytest.mark.parametrize("order,expected", [
+        (("Network",), ["Options", "Network", "Alpha"]),
+        ((" Network",), ["Options", "Alpha", "Network"]),
+        (("network",), ["Options", "Alpha", "Network"]),
+        (("Nope", "Network"), ["Options", "Network", "Alpha"]),
+    ])
+    def test_order_entries_matched_exactly_unmatched_ignored(order, expected):
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11479bb0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____ test_order_entries_matched_exactly_unmatched_ignored[order3-expected3] ____
+
+order = ('Nope', 'Network'), expected = ['Options', 'Network', 'Alpha']
+
+    @pytest.mark.parametrize("order,expected", [
+        (("Network",), ["Options", "Network", "Alpha"]),
+        ((" Network",), ["Options", "Alpha", "Network"]),
+        (("network",), ["Options", "Alpha", "Network"]),
+        (("Nope", "Network"), ["Options", "Network", "Alpha"]),
+    ])
+    def test_order_entries_matched_exactly_unmatched_ignored(order, expected):
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147adb0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_________ test_help_section_whitespace_stripped_before_matching_order __________
+
+    def test_help_section_whitespace_stripped_before_matching_order():
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="  Network  "))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ecfb0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+________________ test_rename_defaults_and_ignore_unmatched_keys ________________
+
+    def test_rename_defaults_and_ignore_unmatched_keys():
+>       c = cmd(arg("x", help="d"), opt("--a", help_section="A"))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:311: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1153be60>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'A'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_____________ test_rename_to_existing_title_merges_in_param_order ______________
+
+    def test_rename_to_existing_title_merges_in_param_order():
+        c = cmd(
+>           opt("--h", help_section="Network"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--f", help_section="Output"),
+            opt("--p", help_section="Network"),
+        )
+
+tests/test_named_help_sections.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113e1d00>
+param_decls = ['--h'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+__________ test_merge_into_default_options_section_keeps_param_order ___________
+
+    def test_merge_into_default_options_section_keeps_param_order():
+>       c = cmd(opt("--h", help_section="Network"), opt("-v", is_flag=True))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147bd70>
+param_decls = ['--h'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________________ test_merge_positional_into_options ______________________
+
+    def test_merge_positional_into_options():
+        c = cmd(opt("--o"), arg("name", help="d"))
+>       s = sections(c, help_section_titles={"Positional arguments": "Options"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:25: in sections
+    ctx = make_ctx(command, **ctx_kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command = <Command run>
+ctx_kw = {'help_section_titles': {'Positional arguments': 'Options'}}
+
+    def make_ctx(command, **ctx_kw):
+>       return click.Context(command, info_name="run", **ctx_kw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'help_section_titles'
+
+tests/test_named_help_sections.py:21: TypeError
+___________ test_renamed_options_section_merged_away_still_rendered ____________
+
+    def test_renamed_options_section_merged_away_still_rendered():
+>       c = cmd(opt("--h", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:340: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147b620>
+param_decls = ['--h'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_____________________ test_order_refers_to_renamed_titles ______________________
+
+    def test_order_refers_to_renamed_titles():
+>       c = cmd(opt("--a", help_section="Alpha"), opt("--n", help_section="Network"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1153bfb0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Alpha'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___________ test_default_sections_first_then_listed_then_appearance ____________
+
+    def test_default_sections_first_then_listed_then_appearance():
+        c = cmd(
+            arg("x", help="d"),
+>           opt("--z", help_section="Zeta"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--a", help_section="Alpha"),
+            opt("--m", help_section="Mid"),
+        )
+
+tests/test_named_help_sections.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ec530>
+param_decls = ['--z'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Zeta'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________ test_listed_default_section_takes_listed_position _______________
+
+    def test_listed_default_section_takes_listed_position():
+        c = cmd(
+            arg("x", help="d"),
+>           opt("--z", help_section="Zeta"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--a", help_section="Alpha"),
+        )
+
+tests/test_named_help_sections.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147bce0>
+param_decls = ['--z'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Zeta'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______________________ test_exact_rendering_with_sections ______________________
+
+    def test_exact_rendering_with_sections():
+        c = cmd(
+>           opt("--host", help_section="Network", help="Server host."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("-v", "--verbose", is_flag=True, help="More output."),
+            arg("name", help="Target name."),
+        )
+
+tests/test_named_help_sections.py:387: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11478e00>
+param_decls = ['--host'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Server host.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+________ test_sections_between_help_text_and_epilog_and_before_commands ________
+
+    def test_sections_between_help_text_and_epilog_and_before_commands():
+        @click.group(help="Top help.", epilog="The epilog.")
+>       @click.option("--x", help_section="Net", help="X opt.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:410: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147f710>
+param_decls = ('--x',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'X opt.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+________________ test_epilog_follows_sections_on_plain_command _________________
+
+    def test_epilog_follows_sections_on_plain_command():
+>       c = cmd(opt("--x", help_section="Net", help="X."), help="Intro.", epilog="Bye.")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:426: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147c650>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'X.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+________________ test_description_column_shared_across_sections ________________
+
+    def test_description_column_shared_across_sections():
+        c = cmd(
+>           opt("--a", help_section="Network", help="Alpha text."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--longer-option-name", help_section="Output", help="Beta text."),
+        )
+
+tests/test_named_help_sections.py:433: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11478e30>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Alpha text.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_____________ test_description_column_cap_applies_across_sections ______________
+
+    def test_description_column_cap_applies_across_sections():
+        c = cmd(
+>           opt("--a", help_section="Network", help="Alpha text."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--" + "x" * 40, help_section="Output", help="Beta text."),
+        )
+
+tests/test_named_help_sections.py:444: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113ee600>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Alpha text.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_______________ test_usage_line_unchanged_with_sectioned_params ________________
+
+    def test_usage_line_unchanged_with_sectioned_params():
+>       c = cmd(opt("--a", help_section="S"), arg("name", help_section="Files", help="d"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:453: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147ea20>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____________ test_format_options_and_arguments_render_from_sections ____________
+
+    def test_format_options_and_arguments_render_from_sections():
+>       c = cmd(opt("--a", help_section="S", help="Aa."), arg("n", help="Nn."))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:460: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147ebd0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Aa.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_________________ test_wrapping_of_long_description_unchanged __________________
+
+    def test_wrapping_of_long_description_unchanged():
+        long = "word " * 40
+>       c = cmd(opt("--a", help_section="S", help=long.strip()))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1146b680>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None
+help = 'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_ test_split_format_calls_render_each_section_once_in_order_listed_before_options _
+
+    def test_split_format_calls_render_each_section_once_in_order_listed_before_options():
+        c = cmd(
+            arg("x", help="Xx."),
+>           opt("--a", help_section="Net", help="Aa."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--b", help_section="Out", help="Bb."),
+        )
+
+tests/test_named_help_sections.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1146bdd0>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Aa.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___ test_split_render_shares_column_across_sections_before_and_after_options ___
+
+    def test_split_render_shares_column_across_sections_before_and_after_options():
+        c = cmd(
+>           opt("--a-rather-long-name", help_section="Net", help="Aa text."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--b", help_section="Out", help="Bb text."),
+        )
+
+tests/test_named_help_sections.py:505: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1146bc80>
+param_decls = ['--a-rather-long-name'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Aa text.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Net'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_ test_full_help_with_options_section_listed_after_custom_section_and_commands_last _
+
+    def test_full_help_with_options_section_listed_after_custom_section_and_commands_last():
+        @click.group(context_settings={
+            "help_section_order": ("Net", "General"),
+            "help_section_titles": {"Options": "General"},
+        })
+        @click.option("--a-rather-long-name", help_section="Net", help="Net text.")
+>       @click.option("--v", help_section="Out", help="Out text.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:521: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147dd90>
+param_decls = ('--v',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Out text.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Out'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+____ test_positional_listed_after_custom_section_renders_in_returned_order _____
+
+    def test_positional_listed_after_custom_section_renders_in_returned_order():
+        c = cmd(
+            arg("x", help="Xx."),
+>           opt("--z", help_section="Zeta", help="Zz."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+tests/test_named_help_sections.py:541: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147aea0>
+param_decls = ['--z'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Zz.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'Zeta'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+______ test_column_shared_when_only_context_settings_are_used[settings0] _______
+
+settings = {'help_section_titles': {'Options': 'General'}}
+
+    @pytest.mark.parametrize("settings", [
+        {"help_section_titles": {"Options": "General"}},
+        {"help_section_order": ("Options", "Positional arguments")},
+    ])
+    def test_column_shared_when_only_context_settings_are_used(settings):
+        c = cmd(
+            opt("--longer-option-name", help="Beta text."),
+            arg("n", help="Alpha text."),
+            context_settings=settings,
+        )
+        out = CliRunner().invoke(c, ["--help"]).output
+>       cols = {col(out, "Alpha text."), col(out, "Beta text."),
+                ^^^^^^^^^^^^^^^^^^^^^^^
+                col(out, "Show this message and exit.")}
+
+tests/test_named_help_sections.py:564: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '', needle = 'Alpha text.'
+
+    def col(text, needle):
+        for line in text.splitlines():
+            if needle in line:
+                return line.index(needle)
+>       raise AssertionError(f"{needle!r} not found in help")
+E       AssertionError: 'Alpha text.' not found in help
+
+tests/test_named_help_sections.py:46: AssertionError
+______ test_column_shared_when_only_context_settings_are_used[settings1] _______
+
+settings = {'help_section_order': ('Options', 'Positional arguments')}
+
+    @pytest.mark.parametrize("settings", [
+        {"help_section_titles": {"Options": "General"}},
+        {"help_section_order": ("Options", "Positional arguments")},
+    ])
+    def test_column_shared_when_only_context_settings_are_used(settings):
+        c = cmd(
+            opt("--longer-option-name", help="Beta text."),
+            arg("n", help="Alpha text."),
+            context_settings=settings,
+        )
+        out = CliRunner().invoke(c, ["--help"]).output
+>       cols = {col(out, "Alpha text."), col(out, "Beta text."),
+                ^^^^^^^^^^^^^^^^^^^^^^^
+                col(out, "Show this message and exit.")}
+
+tests/test_named_help_sections.py:564: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '', needle = 'Alpha text.'
+
+    def col(text, needle):
+        for line in text.splitlines():
+            if needle in line:
+                return line.index(needle)
+>       raise AssertionError(f"{needle!r} not found in help")
+E       AssertionError: 'Alpha text.' not found in help
+
+tests/test_named_help_sections.py:46: AssertionError
+___________ test_values_from_every_source_unaffected_by_help_section ___________
+
+    def test_values_from_every_source_unaffected_by_help_section():
+        @click.command(context_settings={"default_map": {"port": "9"}})
+        @click.option("--host", envvar="HELP_SEC_HOST", help_section="Net", default="dflt")
+        @click.option("--port", help_section="Net")
+>       @click.argument("name", help_section="Files")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:576: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb113906b0>
+param_decls = ('name',), required = True, help = None
+attrs = {'help_section': 'Files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+________________ test_missing_required_argument_error_unchanged ________________
+
+    def test_missing_required_argument_error_unchanged():
+>       c = cmd(arg("name", help_section="Files"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb1153b380>
+param_decls = ['name'], required = True, help = None
+attrs = {'help_section': 'Files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+____________ test_required_and_default_extras_come_from_help_record ____________
+
+    def test_required_and_default_extras_come_from_help_record():
+        c = cmd(
+>           opt("--r", required=True, help_section="S", help="Req."),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            opt("--d", default=3, show_default=True, help_section="S", help="Dee."),
+        )
+
+tests/test_named_help_sections.py:597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb1147f050>
+param_decls = ['--r'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Req.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'required': True, 'help_section': 'S'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___________ test_get_help_sections_resilient_parsing_and_repeatable ____________
+
+    def test_get_help_sections_resilient_parsing_and_repeatable():
+>       c = cmd(arg("x", help_section="Files", required=True), opt("--a", help_section="S"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:609: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:13: in arg
+    return click.Argument([name], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xf9fb113908c0>
+param_decls = ['x'], required = True, help = None
+attrs = {'help_section': 'Files'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3733: TypeError
+_________ test_settings_do_not_leak_between_contexts_or_mutate_command _________
+
+    def test_settings_do_not_leak_between_contexts_or_mutate_command():
+>       c = cmd(opt("--a", help_section="A"), opt("--b", help_section="B"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_named_help_sections.py:9: in opt
+    return click.Option(list(decls), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb11392900>
+param_decls = ['--a'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': 'A'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+_________ test_deprecated_option_in_section_and_no_args_is_help_group __________
+
+    def test_deprecated_option_in_section_and_no_args_is_help_group():
+        @click.group(context_settings={"help_section_titles": {"Options": "General"}})
+>       @click.option("--old", deprecated=True, help_section="Legacy", help="Old.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_named_help_sections.py:629: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xf9fb113929c0>
+param_decls = ('--old',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Old.', hidden = False
+show_choices = True, show_envvar = False, deprecated = True
+attrs = {'help_section': 'Legacy'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>1]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\t\n-<lambda>0]
+FAILED tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\t\n-<lambda>1]
+FAILED tests/test_named_help_sections.py::test_info_dict_only_adds_help_section_key
+FAILED tests/test_named_help_sections.py::test_command_info_dict_contains_key_only_for_sectioned_params
+FAILED tests/test_named_help_sections.py::test_default_sections_and_row_content
+FAILED tests/test_named_help_sections.py::test_options_section_always_present_with_only_help_option
+FAILED tests/test_named_help_sections.py::test_help_option_stays_in_renamed_default_section
+FAILED tests/test_named_help_sections.py::test_hidden_option_adds_no_row_and_empty_section_omitted
+FAILED tests/test_named_help_sections.py::test_interleaved_option_and_argument_share_a_title
+FAILED tests/test_named_help_sections.py::test_arguments_without_section_all_get_rows_if_any_has_help
+FAILED tests/test_named_help_sections.py::test_default_argument_rule_ignores_explicit_section_arguments
+FAILED tests/test_named_help_sections.py::test_explicit_section_argument_without_help_still_has_row
+FAILED tests/test_named_help_sections.py::test_context_settings_inherited_by_child_context
+FAILED tests/test_named_help_sections.py::test_child_value_replaces_parent_without_merging
+FAILED tests/test_named_help_sections.py::test_nested_override_applies_to_own_children_only
+FAILED tests/test_named_help_sections.py::test_root_settings_apply_to_whole_tree_and_root_help
+FAILED tests/test_named_help_sections.py::test_chained_group_subcommand_sees_root_settings
+FAILED tests/test_named_help_sections.py::test_order_non_string_entry_raises
+FAILED tests/test_named_help_sections.py::test_order_duplicate_entry_raises
+FAILED tests/test_named_help_sections.py::test_validation_also_through_context_settings
+FAILED tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order0-expected0]
+FAILED tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order1-expected1]
+FAILED tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order2-expected2]
+FAILED tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order3-expected3]
+FAILED tests/test_named_help_sections.py::test_help_section_whitespace_stripped_before_matching_order
+FAILED tests/test_named_help_sections.py::test_rename_defaults_and_ignore_unmatched_keys
+FAILED tests/test_named_help_sections.py::test_rename_to_existing_title_merges_in_param_order
+FAILED tests/test_named_help_sections.py::test_merge_into_default_options_section_keeps_param_order
+FAILED tests/test_named_help_sections.py::test_merge_positional_into_options
+FAILED tests/test_named_help_sections.py::test_renamed_options_section_merged_away_still_rendered
+FAILED tests/test_named_help_sections.py::test_order_refers_to_renamed_titles
+FAILED tests/test_named_help_sections.py::test_default_sections_first_then_listed_then_appearance
+FAILED tests/test_named_help_sections.py::test_listed_default_section_takes_listed_position
+FAILED tests/test_named_help_sections.py::test_exact_rendering_with_sections
+FAILED tests/test_named_help_sections.py::test_sections_between_help_text_and_epilog_and_before_commands
+FAILED tests/test_named_help_sections.py::test_epilog_follows_sections_on_plain_command
+FAILED tests/test_named_help_sections.py::test_description_column_shared_across_sections
+FAILED tests/test_named_help_sections.py::test_description_column_cap_applies_across_sections
+FAILED tests/test_named_help_sections.py::test_usage_line_unchanged_with_sectioned_params
+FAILED tests/test_named_help_sections.py::test_format_options_and_arguments_render_from_sections
+FAILED tests/test_named_help_sections.py::test_wrapping_of_long_description_unchanged
+FAILED tests/test_named_help_sections.py::test_split_format_calls_render_each_section_once_in_order_listed_before_options
+FAILED tests/test_named_help_sections.py::test_split_render_shares_column_across_sections_before_and_after_options
+FAILED tests/test_named_help_sections.py::test_full_help_with_options_section_listed_after_custom_section_and_commands_last
+FAILED tests/test_named_help_sections.py::test_positional_listed_after_custom_section_renders_in_returned_order
+FAILED tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings0]
+FAILED tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings1]
+FAILED tests/test_named_help_sections.py::test_values_from_every_source_unaffected_by_help_section
+FAILED tests/test_named_help_sections.py::test_missing_required_argument_error_unchanged
+FAILED tests/test_named_help_sections.py::test_required_and_default_extras_come_from_help_record
+FAILED tests/test_named_help_sections.py::test_get_help_sections_resilient_parsing_and_repeatable
+FAILED tests/test_named_help_sections.py::test_settings_do_not_leak_between_contexts_or_mutate_command
+FAILED tests/test_named_help_sections.py::test_deprecated_option_in_section_and_no_args_is_help_group
+67 failed in 1.60s
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.......s................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.85s
+{
+  "reward": 0.0,
+  "feature_tests": {
+    "passed": 0,
+    "total": 67,
+    "failed": [
+      "tests/test_named_help_sections.py::test_arguments_without_section_all_get_rows_if_any_has_help",
+      "tests/test_named_help_sections.py::test_chained_group_subcommand_sees_root_settings",
+      "tests/test_named_help_sections.py::test_child_value_replaces_parent_without_merging",
+      "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings0]",
+      "tests/test_named_help_sections.py::test_column_shared_when_only_context_settings_are_used[settings1]",
+      "tests/test_named_help_sections.py::test_command_info_dict_contains_key_only_for_sectioned_params",
+      "tests/test_named_help_sections.py::test_context_settings_inherited_by_child_context",
+      "tests/test_named_help_sections.py::test_default_argument_rule_ignores_explicit_section_arguments",
+      "tests/test_named_help_sections.py::test_default_sections_and_row_content",
+      "tests/test_named_help_sections.py::test_default_sections_first_then_listed_then_appearance",
+      "tests/test_named_help_sections.py::test_deprecated_option_in_section_and_no_args_is_help_group",
+      "tests/test_named_help_sections.py::test_description_column_cap_applies_across_sections",
+      "tests/test_named_help_sections.py::test_description_column_shared_across_sections",
+      "tests/test_named_help_sections.py::test_epilog_follows_sections_on_plain_command",
+      "tests/test_named_help_sections.py::test_exact_rendering_with_sections",
+      "tests/test_named_help_sections.py::test_explicit_section_argument_without_help_still_has_row",
+      "tests/test_named_help_sections.py::test_format_options_and_arguments_render_from_sections",
+      "tests/test_named_help_sections.py::test_full_help_with_options_section_listed_after_custom_section_and_commands_last",
+      "tests/test_named_help_sections.py::test_get_help_sections_resilient_parsing_and_repeatable",
+      "tests/test_named_help_sections.py::test_help_option_stays_in_renamed_default_section",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[   -<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\\t\\n-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_empty_raises_value_error[\\t\\n-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[5-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[True-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[bad1-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_non_string_raises_type_error[x-<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>0]",
+      "tests/test_named_help_sections.py::test_help_section_stripped_and_in_info_dict[<lambda>1]",
+      "tests/test_named_help_sections.py::test_help_section_whitespace_stripped_before_matching_order",
+      "tests/test_named_help_sections.py::test_hidden_option_adds_no_row_and_empty_section_omitted",
+      "tests/test_named_help_sections.py::test_info_dict_only_adds_help_section_key",
+      "tests/test_named_help_sections.py::test_interleaved_option_and_argument_share_a_title",
+      "tests/test_named_help_sections.py::test_listed_default_section_takes_listed_position",
+      "tests/test_named_help_sections.py::test_merge_into_default_options_section_keeps_param_order",
+      "tests/test_named_help_sections.py::test_merge_positional_into_options",
+      "tests/test_named_help_sections.py::test_missing_required_argument_error_unchanged",
+      "tests/test_named_help_sections.py::test_nested_override_applies_to_own_children_only",
+      "tests/test_named_help_sections.py::test_options_section_always_present_with_only_help_option",
+      "tests/test_named_help_sections.py::test_order_duplicate_entry_raises",
+      "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order0-expected0]",
+      "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order1-expected1]",
+      "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order2-expected2]",
+      "tests/test_named_help_sections.py::test_order_entries_matched_exactly_unmatched_ignored[order3-expected3]",
+      "tests/test_named_help_sections.py::test_order_non_string_entry_raises",
+      "tests/test_named_help_sections.py::test_order_refers_to_renamed_titles",
+      "tests/test_named_help_sections.py::test_positional_listed_after_custom_section_renders_in_returned_order",
+      "tests/test_named_help_sections.py::test_rename_defaults_and_ignore_unmatched_keys",
+      "tests/test_named_help_sections.py::test_rename_to_existing_title_merges_in_param_order",
+      "tests/test_named_help_sections.py::test_renamed_options_section_merged_away_still_rendered",
+      "tests/test_named_help_sections.py::test_required_and_default_extras_come_from_help_record",
+      "tests/test_named_help_sections.py::test_root_settings_apply_to_whole_tree_and_root_help",
+      "tests/test_named_help_sections.py::test_sections_between_help_text_and_epilog_and_before_commands",
+      "tests/test_named_help_sections.py::test_settings_do_not_leak_between_contexts_or_mutate_command",
+      "tests/test_named_help_sections.py::test_split_format_calls_render_each_section_once_in_order_listed_before_options",
+      "tests/test_named_help_sections.py::test_split_render_shares_column_across_sections_before_and_after_options",
+      "tests/test_named_help_sections.py::test_usage_line_unchanged_with_sectioned_params",
+      "tests/test_named_help_sections.py::test_validation_also_through_context_settings",
+      "tests/test_named_help_sections.py::test_values_from_every_source_unaffected_by_help_section",
+      "tests/test_named_help_sections.py::test_wrapping_of_long_description_unchanged"
+    ]
+  },
+  "regression_tests": {
+    "passed": 2434,
+    "total": 2434,
+    "failed": []
+  }
+}

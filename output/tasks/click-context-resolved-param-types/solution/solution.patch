@@ -1,0 +1,307 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57c4284..dc507d2fb81d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -168,7 +168,65 @@ def iter_params_for_processing(
+ 
+         return not item.is_eager, idx
+ 
+-    return sorted(declaration_order, key=sort_key)
++    base = sorted(declaration_order, key=sort_key)
++
++    if not any(param.type_depends_on for param in base):
++        return base
++
++    # Stable topological sort: repeatedly pick the first parameter, in the
++    # order computed above, whose type dependencies are all already placed.
++    by_name: dict[str, list[int]] = {}
++
++    for i, param in enumerate(base):
++        by_name.setdefault(param.name, []).append(i)
++
++    deps: list[set[int]] = []
++
++    for i, param in enumerate(base):
++        found: set[int] = set()
++
++        for dep_name in param.type_depends_on or ():
++            for j in by_name.get(dep_name, ()):
++                if j != i:
++                    found.add(j)
++
++        if param.is_eager:
++            for j in found:
++                if not base[j].is_eager:
++                    raise RuntimeError(
++                        f"The eager parameter {param.name!r} cannot depend on"
++                        f" the non-eager parameter {base[j].name!r}."
++                    )
++
++        deps.append(found)
++
++    placed: set[int] = set()
++    result: list[Parameter] = []
++    remaining = list(range(len(base)))
++
++    while remaining:
++        for i in remaining:
++            if deps[i] <= placed:
++                break
++        else:
++            path: list[int] = []
++            cur = remaining[0]
++
++            while cur not in path:
++                path.append(cur)
++                cur = min(deps[cur] - placed)
++
++            cycle = [base[k].name for k in path[path.index(cur) :]]
++            cycle.append(base[cur].name)
++            raise RuntimeError(
++                f"Circular type dependency between parameters: {' -> '.join(cycle)}."
++            )
++
++        result.append(base[i])
++        placed.add(i)
++        remaining.remove(i)
++
++    return result
+ 
+ 
+ class ParameterSource(enum.IntEnum):
+@@ -341,6 +399,7 @@ class Context:
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+     _exit_stack: ExitStack
++    _resolved_types: dict[Parameter, types.ParamType[t.Any]]
+ 
+     def __init__(
+         self,
+@@ -515,6 +574,9 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        # Cache of the types resolved by ``Parameter.type_from_context``, so the
++        # callable runs at most once per parameter and per context.
++        self._resolved_types = {}
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -1354,6 +1416,8 @@ class Command:
+         .. versionchanged:: 8.0
+             Added the :attr:`context_class` attribute.
+         """
++        self._validate_type_dependencies()
++
+         for key, value in self.context_settings.items():
+             if key not in extra:
+                 extra[key] = value
+@@ -1364,6 +1428,37 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _validate_type_dependencies(self) -> None:
++        """Check the ``type_from_context`` and ``type_depends_on`` declarations
++        of the parameters of this command.
++
++        :raises RuntimeError: If a declaration is inconsistent.
++        """
++        names = {param.name for param in self.params}
++
++        for param in self.params:
++            deps = param.type_depends_on
++
++            if param.type_from_context is not None and not deps:
++                raise RuntimeError(
++                    f"The parameter {param.name!r} sets 'type_from_context' but"
++                    " does not declare 'type_depends_on'."
++                )
++
++            for dep in deps or ():
++                if dep == param.name:
++                    raise RuntimeError(
++                        f"The parameter {param.name!r} cannot depend on itself"
++                        " in 'type_depends_on'."
++                    )
++
++                if dep not in names:
++                    raise RuntimeError(
++                        f"The parameter {param.name!r} declares {dep!r} in"
++                        " 'type_depends_on', but the command has no such"
++                        " parameter."
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -2255,6 +2350,16 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param type_from_context: a callable taking the :class:`Context` and
++        returning the type to use for this parameter, built from the values of
++        the parameters listed in ``type_depends_on``. It may return a
++        :class:`ParamType`, anything accepted by :func:`~click.types.convert_type`
++        or ``None`` to use the static ``type``.
++    :param type_depends_on: names of the parameters of the same command that
++        ``type_from_context`` reads. They are processed before this parameter.
++
++    .. versionchanged:: 8.6.0
++        Added ``type_from_context`` and ``type_depends_on``.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2429,8 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    type_from_context: t.Callable[[Context], t.Any] | None
++    type_depends_on: tuple[str, ...] | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2459,8 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        type_from_context: t.Callable[[Context], t.Any] | None = None,
++        type_depends_on: tuple[str, ...] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2491,8 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.type_from_context = type_from_context
++        self.type_depends_on = type_depends_on
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2426,7 +2537,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info: dict[str, t.Any] = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2440,6 +2551,11 @@ class Parameter(ABC):
+             "help": self.help,
+         }
+ 
++        if self.type_depends_on:
++            info["type_depends_on"] = list(self.type_depends_on)
++
++        return info
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+@@ -2573,6 +2689,9 @@ class Parameter(ABC):
+             else:
+                 return value
+ 
++        # Use the type resolved by :meth:`resolve_type` for this context, if any.
++        type_ = ctx._resolved_types.get(self, self.type)
++
+         def check_iter(value: t.Any) -> cabc.Iterator[t.Any]:
+             try:
+                 return _check_iter(value)
+@@ -2589,12 +2708,12 @@ class Parameter(ABC):
+         if self.nargs == 1 or self.type.is_composite:
+ 
+             def convert(value: t.Any) -> t.Any:
+-                return self.type(value, param=self, ctx=ctx)
++                return type_(value, param=self, ctx=ctx)
+ 
+         elif self.nargs == -1:
+ 
+             def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+-                return tuple(self.type(x, self, ctx) for x in check_iter(value))
++                return tuple(type_(x, self, ctx) for x in check_iter(value))
+ 
+         else:  # nargs > 1
+ 
+@@ -2612,13 +2731,49 @@ class Parameter(ABC):
+                         param=self,
+                     )
+ 
+-                return tuple(self.type(x, self, ctx) for x in value)
++                return tuple(type_(x, self, ctx) for x in value)
+ 
+         if self.multiple:
+             return tuple(convert(x) for x in check_iter(value))
+ 
+         return convert(value)
+ 
++    def resolve_type(self, ctx: Context) -> types.ParamType[t.Any]:
++        """Return the type to use for this parameter in the given context.
++
++        Without ``type_from_context`` this is the static :attr:`type`. Otherwise
++        the callable is run once per context and its result is cached. The
++        :attr:`type` attribute itself is never modified.
++
++        :param ctx: Current context, whose ``params`` hold the values of the
++            parameters already processed.
++        :raises BadParameter: If the callable raises ``ValueError`` or
++            ``LookupError``.
++
++        .. versionadded:: 8.6.0
++        """
++        if self.type_from_context is None:
++            return self.type
++
++        cached = ctx._resolved_types.get(self)
++
++        if cached is not None:
++            return cached
++
++        try:
++            rv = self.type_from_context(ctx)
++        except (ValueError, LookupError) as exc:
++            message = str(exc.args[0]) if exc.args else ""
++
++            if not message:
++                message = str(exc)
++
++            raise BadParameter(message, ctx=ctx, param=self) from exc
++
++        resolved = self.type if rv is None else types.convert_type(rv)
++        ctx._resolved_types[self] = resolved
++        return resolved
++
+     def value_is_missing(self, value: t.Any) -> bool:
+         """A value is considered missing if:
+ 
+@@ -2659,6 +2814,9 @@ class Parameter(ABC):
+             if self.multiple or self.nargs == -1:
+                 value = ()
+         else:
++            # Resolve the type first so that conversion uses it. ``ctx.params`` is passed
++            # to the callable as stored, so a missing dependency may be ``UNSET``.
++            self.resolve_type(ctx)
+             value = self.type_cast_value(ctx, value)
+ 
+         if self.required and self.value_is_missing(value):
+@@ -2885,7 +3043,18 @@ class Parameter(ABC):
+ 
+             return t.cast("list[CompletionItem]", results)
+ 
+-        return self.type.shell_complete(ctx, self, incomplete)
++        type_ = self.type
++
++        if self.type_from_context is not None:
++            # Fall back to the static type if a dependency is not parsed yet or
++            # the callable fails: completion must never crash.
++            try:
++                if all(name in ctx.params for name in self.type_depends_on or ()):
++                    type_ = self.resolve_type(ctx)
++            except Exception:
++                type_ = self.type
++
++        return type_.shell_complete(ctx, self, incomplete)
+ 
+ 
+ class Option(Parameter):

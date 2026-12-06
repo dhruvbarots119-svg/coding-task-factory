@@ -1,19 +1,14 @@
-# Reproducible environment for the Coding Task Factory.
+# Runs the factory itself. It starts sibling containers through the host's Docker:
 #   docker build -t taskfactory .
-#   docker run --rm -v "$PWD/out:/app/out" taskfactory            # full demo
-#   docker run --rm taskfactory python -m pytest -q                 # factory's own tests
-FROM python:3.12-slim
+#   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+#       -v "$PWD:$PWD" -w "$PWD" taskfactory check
+FROM docker:29-cli AS docker
 
-RUN apt-get update && apt-get install -y --no-install-recommends git \
+FROM python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
     && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
-COPY pyproject.toml README.md ./
-COPY taskfactory ./taskfactory
-COPY targets ./targets
-COPY tests ./tests
-COPY scripts ./scripts
-RUN pip install --no-cache-dir -e . \
-    && useradd -m factory && chown -R factory /app
-USER factory
-ENV PYTHONHASHSEED=0
-CMD ["bash", "scripts/run_demo.sh"]
+COPY --from=docker /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+RUN pip install --no-cache-dir "harbor==0.25.*" "anthropic>=2,<3" ruff==0.17.6 && git config --system safe.directory '*'
+ENTRYPOINT ["python", "-m", "taskfactory"]
+CMD ["check"]

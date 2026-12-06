@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Architecture</title>
+<style>
+  body { margin: 0; background: #fff; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; }
+  .page { width: 1280px; height: 640px; box-sizing: border-box; padding: 26px 30px; display: grid;
+          grid-template-columns: 210px 1fr 220px; gap: 26px; align-items: stretch; }
+  h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; margin: 0 0 10px; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .box { border: 2px solid #1d1d1f; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.3; background: #fff; }
+  .box b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .in { border-color: #2457d6; background: #f1f5ff; }
+  .out { border-color: #e07b1f; background: #fff6ec; }
+  .gate { border-color: #1a8f4c; background: #effaf3; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 24px; position: relative; }
+  .arrow { font-size: 26px; color: #6e6e73; text-align: center; line-height: 1; }
+  .note { margin-top: 12px; font-size: 14px; color: #3a3a3c; border-top: 1px solid #d2d2d7; padding-top: 10px; }
+  .side { align-self: center; font-size: 34px; color: #6e6e73; }
+</style></head>
+<body><div class="page">
+  <div class="col">
+    <h2>Inputs</h2>
+    <div class="box in"><b>click 8.5.1</b>local clone at commit cf19179e, untouched</div>
+    <div class="box in"><b>Open user requests</b>snapshot of click's issue tracker</div>
+    <div class="box in"><b>Model access</b>Claude Code CLI or API key; every reply recorded</div>
+  </div>
+  <div>
+    <h2>Pipeline (python -m taskfactory generate)</h2>
+    <div class="flow">
+      <div class="box"><b>1 Plan</b>seeded area of click, one request</div>
+      <div class="box"><b>2 Novelty</b>code, branches, changelog, full docs</div>
+      <div class="box"><b>3 Requirement</b>written from the request</div>
+      <div class="box"><b>4 Solution + tests</b>separate authors, never see each other</div>
+      <div class="box gate"><b>5 Docker checks</b>fail before, pass after, 2,434 old tests pass</div>
+      <div class="box"><b>6 Reviewer</b>fixes requirement, solution or tests</div>
+      <div class="box gate"><b>7 Mutation testing</b>tests must catch broken solutions</div>
+      <div class="box gate"><b>8 Hard mode</b>small AI tries it in Harbor; sharper tests</div>
+      <div class="box gate"><b>9 Stability</b>5 more runs, then editing</div>
+      <div class="box"><b>10 Blind attempt</b>solve from requirement only</div>
+      <div class="box gate"><b>11 Harbor</b>nop = 0.0, oracle = 1.0</div>
+      <div class="box"><b>Rejected?</b>next request is tried</div>
+    </div>
+    <div class="note">All test runs happen in the same Docker image the task ships with. A run that stops (usage limit, network, Docker) resumes from its recordings; <b>--replay</b> rebuilds identical packages with no model at all.</div>
+  </div>
+  <div class="col">
+    <h2>Outputs</h2>
+    <div class="box out"><b>5 Harbor packages</b>instruction.md, solution/, tests/, environment/, task.toml</div>
+    <div class="box out"><b>Evidence</b>REPORT.md, run.json, Harbor logs</div>
+    <div class="box out"><b>Recordings</b>every model reply, for replay</div>
+  </div>
+</div></body></html>

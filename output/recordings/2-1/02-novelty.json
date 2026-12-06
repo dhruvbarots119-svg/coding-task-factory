@@ -1,0 +1,12 @@
+{
+ "step": "novelty",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "f6d719f9bac7462e3afeba75049f0c70527a32a5dfe4b49c03fb2529e73a913a",
+ "seconds": 9.1,
+ "usage": {
+  "input_tokens": 107875,
+  "output_tokens": 206
+ },
+ "reply": "{\"exists\": false, \"where\": \"\"}"
+}

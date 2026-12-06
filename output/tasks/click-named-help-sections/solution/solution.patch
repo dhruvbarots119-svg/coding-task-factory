@@ -1,0 +1,283 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57c4284..7ad92a3d8fc2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -336,6 +336,8 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    help_section_order: tuple[str, ...] | None
++    help_section_titles: cabc.Mapping[str, str] | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +362,8 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_section_order: cabc.Sequence[str] | None = None,
++        help_section_titles: cabc.Mapping[str, str] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +511,34 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if help_section_order is None:
++            order: tuple[str, ...] | None = (
++                parent.help_section_order if parent is not None else None
++            )
++        else:
++            order = tuple(help_section_order)
++            seen: set[str] = set()
++
++            for title in order:
++                if not isinstance(title, str):
++                    raise TypeError("'help_section_order' entries must be strings.")
++
++                if title in seen:
++                    raise ValueError(
++                        f"Duplicate title {title!r} in 'help_section_order'."
++                    )
++
++                seen.add(title)
++
++        #: Titles of help sections shown after the default ones, in order.
++        self.help_section_order = order
++
++        if help_section_titles is None and parent is not None:
++            help_section_titles = parent.help_section_titles
++
++        #: Mapping of help section titles to their replacement titles.
++        self.help_section_titles = help_section_titles
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1293,30 +1325,112 @@ class Command:
+             with formatter.indentation():
+                 formatter.write_text(text)
+ 
++    def _resolve_help_sections(
++        self, ctx: Context
++    ) -> tuple[list[tuple[str, list[tuple[str, str]]]], str]:
++        """Build the ordered help sections and return them with the
++        (renamed) title of the default options section.
++
++        :meta private:
++        """
++        renames = ctx.help_section_titles or {}
++        base_args = _("Positional arguments")
++        base_opts = _("Options")
++        default_args = renames.get(
++            "Positional arguments", renames.get(base_args, base_args)
++        )
++        default_opts = renames.get("Options", renames.get(base_opts, base_opts))
++        explicit_order = ctx.help_section_order or ()
++        params = self.get_params(ctx)
++        args_documented = any(
++            p.help is not None
++            for p in params
++            if isinstance(p, Argument) and p.help_section is None
++        )
++        sections: dict[str, list[tuple[str, str]]] = {}
++
++        for param in params:
++            if param.help_section is not None:
++                title = renames.get(param.help_section, param.help_section)
++            elif isinstance(param, Argument):
++                if not args_documented:
++                    continue
++
++                title = default_args
++            else:
++                title = default_opts
++
++            record = param.get_help_record(ctx)
++
++            if record is not None:
++                sections.setdefault(title, []).append(record)
++
++        if self.get_help_option(ctx) is not None:
++            sections.setdefault(default_opts, [])
++
++        ordered: list[str] = []
++
++        for title in (default_args, default_opts):
++            if (
++                title in sections
++                and title not in explicit_order
++                and title not in ordered
++            ):
++                ordered.append(title)
++
++        for title in explicit_order:
++            if title in sections and title not in ordered:
++                ordered.append(title)
++
++        for title in sections:
++            if title not in ordered:
++                ordered.append(title)
++
++        return [(title, sections[title]) for title in ordered], default_opts
++
++    def get_help_sections(
++        self, ctx: Context
++    ) -> list[tuple[str, list[tuple[str, str]]]]:
++        """Returns the ordered ``(title, rows)`` pairs of the help page,
++        built from the parameters' help records, their ``help_section``,
++        and the context's ``help_section_order`` and ``help_section_titles``.
++
++        .. versionadded:: 8.5.1
++        """
++        return self._resolve_help_sections(ctx)[0]
++
++    def _split_help_sections(
++        self, ctx: Context
++    ) -> tuple[
++        list[tuple[str, list[tuple[str, str]]]],
++        list[tuple[str, list[tuple[str, str]]]],
++        list[tuple[str, str]],
++    ]:
++        sections, default_opts = self._resolve_help_sections(ctx)
++        titles = [title for title, _rows in sections]
++        start = titles.index(default_opts) if default_opts in titles else len(titles)
++        all_rows = [row for _title, rows in sections for row in rows]
++        return sections[:start], sections[start:], all_rows
++
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
+-        opts = []
+-        for param in self.get_params(ctx):
+-            rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++        """Writes the default options section and the sections that follow
++        it into the formatter.
++        """
++        _before, after, all_rows = self._split_help_sections(ctx)
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++        for title, rows in after:
++            with formatter.section(title):
++                formatter.write_dl(rows, measure_rows=all_rows)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all arguments into the formatter, if at least one is documented.
+-
+-        An argument with no help gets an empty description, the same way an option
+-        with no help does. That keeps the section an exhaustive list of the
+-        positional arguments, matching the usage line.
++        """Writes the help sections that precede the default options
++        section, such as the positional arguments.
+         """
+-        args = [param for param in self.get_params(ctx) if isinstance(param, Argument)]
++        before, _after, all_rows = self._split_help_sections(ctx)
+ 
+-        if any(arg.help is not None for arg in args):
+-            with formatter.section(_("Positional arguments")):
+-                formatter.write_dl([arg.get_help_record(ctx) for arg in args])
++        for title, rows in before:
++            with formatter.section(title):
++                formatter.write_dl(rows, measure_rows=all_rows)
+ 
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+@@ -2255,6 +2369,8 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param help_section: title of the help section this parameter is listed
++        in. Defaults to the options or positional arguments section.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2440,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    help_section: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2469,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        help_section: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2392,6 +2510,17 @@ class Parameter(ABC):
+ 
+         self.help = help
+ 
++        if help_section is not None:
++            if not isinstance(help_section, str):
++                raise TypeError("'help_section' must be a string.")
++
++            help_section = help_section.strip()
++
++            if not help_section:
++                raise ValueError("'help_section' cannot be empty.")
++
++        self.help_section = help_section
++
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+                 raise ValueError(
+@@ -2426,7 +2555,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2440,6 +2569,11 @@ class Parameter(ABC):
+             "help": self.help,
+         }
+ 
++        if self.help_section is not None:
++            info_dict["help_section"] = self.help_section
++
++        return info_dict
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de571a1..23c42e08b74f 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -231,6 +231,7 @@ class HelpFormatter:
+         rows: cabc.Iterable[tuple[str, str]],
+         col_max: int = 30,
+         col_spacing: int = 2,
++        measure_rows: cabc.Iterable[tuple[str, str]] | None = None,
+     ) -> None:
+         """Writes a definition list into the buffer.  This is how options
+         and commands are usually formatted.
+@@ -239,12 +240,18 @@ class HelpFormatter:
+         :param col_max: the maximum width of the first column.
+         :param col_spacing: the number of spaces between the first and
+                             second column.
++        :param measure_rows: rows used to measure the first column instead
++                             of ``rows``, so several lists can share one
++                             column width.
+         """
+         rows = list(rows)
+         widths = measure_table(rows)
+         if len(widths) != 2:
+             raise TypeError("Expected two columns for definition list")
+ 
++        if measure_rows is not None:
++            widths = measure_table(measure_rows)
++
+         first_col = min(widths[0], col_max) + col_spacing
+ 
+         for first, second in iter_rows(rows, len(widths)):

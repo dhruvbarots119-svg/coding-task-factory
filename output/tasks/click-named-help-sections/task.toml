@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[task]
+name = "taskfactory/click-named-help-sections"
+version = "1.0.0"
+description = "Equivalent of argparse's add_argument_group, help sections"
+keywords = ["python", "click", "feature-development"]
+
+[metadata]
+repository = "https://github.com/pallets/click"
+repository_version = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+task_type = "feature-development"
+area = "help and usage output"
+kind = "a behaviour that changes how two existing features interact"
+requested_in = "https://github.com/pallets/click/issues/373"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0

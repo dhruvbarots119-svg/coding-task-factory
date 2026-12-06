@@ -1,0 +1,12 @@
+{
+ "step": "audit",
+ "provider": "claude-cli",
+ "model": "claude-sonnet-5-5",
+ "prompt_sha256": "0d2d5bc1ca6275cd8715e756a36b654b758e224379ffc6c86c208419c0d14d37",
+ "seconds": 21.6,
+ "usage": {
+  "input_tokens": 13637,
+  "output_tokens": 2316
+ },
+ "reply": "{\"gaps\": [\"test_export_closes_the_contexts_it_creates: after export_command_tree returns, every context it created (root and children) must already be closed, so that callbacks registered with ctx.call_on_close during parameter conversion have all run. The requirement never says the contexts are closed, or when.\"], \"requirement_changes\": \"Every context created by export_command_tree, for the root and for each child, must be closed (its call_on_close callbacks run) before export_command_tree returns. This also applies when a child becomes an error node. The dump callback uses the same behaviour.\"}"
+}
